@@ -8,9 +8,6 @@
     window.ME_CHAT_API_URL ??
     "https://creative-muse-backend.vercel.app/api/me-chat";
 
-  const PREMIUM_API_KEY =
-    window.ME_CHAT_PREMIUM_KEY ?? "RnQkpbJ_VIpaFTFfSAequ2-omhqj9N4L-1FegDV6NCM";
-
   const STORAGE_KEY = "portfolio-me-chat-history-v1";
   const AVATAR_SRC = "assets/img/icon.png";
   const MAX_STORED_TURNS = 20;
@@ -33,6 +30,30 @@
   let editingIndex = null;
   /** Guards against overlapping requests (double-click / stacked handlers). */
   let isGenerating = false;
+
+  /** Wait time the backend asks for, from its JSON body or the header. */
+  function retryAfterSeconds(res, data) {
+    if (typeof data?.retryAfter === "number" && data.retryAfter > 0) {
+      return Math.round(data.retryAfter);
+    }
+    const header = Number.parseInt(res.headers.get("Retry-After") ?? "", 10);
+    return Number.isFinite(header) && header > 0 ? header : null;
+  }
+
+  /** Sentence shown when the caller is over the backend quota. */
+  function rateLimitMessage(res, data) {
+    const seconds = retryAfterSeconds(res, data);
+    if (seconds === null) {
+      return translate(
+        "ux_rate_limited_chat_generic",
+        "Too many messages. Please slow down."
+      );
+    }
+    return translate(
+      "ux_rate_limited_chat",
+      "Too many messages. Try again in {seconds} s."
+    ).replace("{seconds}", String(seconds));
+  }
 
   function translate(key, fallback) {
     if (typeof t === "function") {
@@ -269,25 +290,30 @@
 
       const res = await fetch(API_URL, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "X-Premium-Key": PREMIUM_API_KEY,
-        },
+        // No API key here on purpose: anything this file sends is readable in
+        // the page source. The backend authorises this chat by Origin and
+        // throttles it per caller instead.
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ message, history: contextHistory }),
       });
 
       const data = await res.json().catch(() => ({}));
 
+      // 403 now means the backend did not recognise this page's origin — no
+      // API key is involved any more.
       if (res.status === 401 || res.status === 403) {
         if (window.SamaUx) {
           window.SamaUx.showPermissionDenied(
-            translate(
-              "ux_permission_chat",
-              "This chat action is not authorized. The API key may be missing or invalid."
-            )
+            translate("ux_permission_chat", "This chat is not available from here.")
           );
         }
         throw Object.assign(new Error(data.error ?? `HTTP ${res.status}`), {
+          status: res.status,
+        });
+      }
+
+      if (res.status === 429) {
+        throw Object.assign(new Error(rateLimitMessage(res, data)), {
           status: res.status,
         });
       }
