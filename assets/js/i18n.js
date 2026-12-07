@@ -309,6 +309,7 @@ const I18N = {
     code_lang_python: "Python",
     code_lang_dart: "Dart",
     code_lang_typescript: "TypeScript",
+    code_lang_javascript: "JavaScript",
     repo_sort_updated: "Updated",
     repo_sort_name: "Name",
 
@@ -478,6 +479,9 @@ const I18N = {
     proj_samakod_cat: "Web / Utility / Zero Backend",
     proj_samakod_title: "SAMAKOD: URL → QR Generator",
     proj_samakod_desc: '<strong>Problem:</strong> Quick QR codes need a tool with no signup, no backend, and offline use.<br><strong>Architecture:</strong> Static HTML/CSS/JS with vendored QR library , paste URL, preview on canvas, download PNG.<br><strong>Outcome:</strong> Live at <a href="https://sama-ndari.github.io/samakod/" target="_blank" rel="noopener noreferrer">sama-ndari.github.io/samakod</a>, works offline.',
+    proj_dropcode_cat: "Web / Utility / Zero Backend",
+    proj_dropcode_title: "Dropcode: Peer-to-Peer Handoff by 4-Digit Code",
+    proj_dropcode_desc: '<strong>Problem:</strong> Moving a long URL from one machine to another usually means emailing it to yourself, and every \u201cquick share\u201d tool wants an account.<br><strong>Architecture:</strong> Static HTML/CSS/JS on GitHub Pages with zero backend: the 4-digit code names a rendezvous room, the two browsers find each other through public Nostr relays, and the payload travels straight between them over end-to-end encrypted WebRTC. Bilingual EN/FR, light/dark with view transitions.<br><strong>Outcome:</strong> Live at <a href="https://www.samandari.dev/dropcode/" target="_blank" rel="noopener noreferrer">samandari.dev/dropcode</a>, which works between countries and stores nothing on any server.',
 
     proj_chatgptmd_cat: "VS Code Extension / TypeScript / ChatGPT",
     proj_chatgptmd_title: "chatgpt-md-export",
@@ -864,6 +868,7 @@ const I18N = {
     code_lang_python: "Python",
     code_lang_dart: "Dart",
     code_lang_typescript: "TypeScript",
+    code_lang_javascript: "JavaScript",
     repo_sort_updated: "Mis \u00e0 jour",
     repo_sort_name: "Nom",
 
@@ -1035,6 +1040,9 @@ const I18N = {
     proj_samakod_cat: "Web / Utilitaire / Sans Backend",
     proj_samakod_title: "SAMAKOD : G\u00e9n\u00e9rateur URL \u2192 QR",
     proj_samakod_desc: '<strong>Probl\u00e8me :</strong> Les QR codes rapides n\u00e9cessitent un outil sans inscription, sans backend et utilisable hors ligne.<br><strong>Architecture :</strong> HTML/CSS/JS statique avec librairie QR int\u00e9gr\u00e9e \u2014 coller l\u2019URL, pr\u00e9visualiser sur canvas, t\u00e9l\u00e9charger en PNG.<br><strong>R\u00e9sultat :</strong> En ligne sur <a href="https://sama-ndari.github.io/samakod/" target="_blank" rel="noopener noreferrer">sama-ndari.github.io/samakod</a>, fonctionne hors ligne.',
+    proj_dropcode_cat: "Web / Utilitaire / Sans Backend",
+    proj_dropcode_title: "Dropcode : transfert pair-\u00e0-pair par code \u00e0 4 chiffres",
+    proj_dropcode_desc: '<strong>Probl\u00e8me :</strong> D\u00e9placer une URL longue d\u2019une machine \u00e0 une autre oblige \u00e0 se l\u2019envoyer par e-mail, et chaque outil de partage rapide exige un compte.<br><strong>Architecture :</strong> HTML/CSS/JS statique sur GitHub Pages, sans aucun backend : le code \u00e0 4 chiffres d\u00e9signe un salon de rendez-vous, les deux navigateurs se trouvent via des relais Nostr publics, et le contenu passe directement de l\u2019un \u00e0 l\u2019autre en WebRTC chiffr\u00e9 de bout en bout. Bilingue FR/EN, th\u00e8mes clair/sombre avec transitions.<br><strong>R\u00e9sultat :</strong> En ligne sur <a href="https://www.samandari.dev/dropcode/" target="_blank" rel="noopener noreferrer">samandari.dev/dropcode</a>, fonctionne entre pays, ne stocke rien sur aucun serveur.',
 
     proj_chatgptmd_cat: "Extension VS Code / TypeScript / ChatGPT",
     proj_chatgptmd_title: "chatgpt-md-export",

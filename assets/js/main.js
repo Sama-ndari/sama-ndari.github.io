@@ -607,6 +607,7 @@
       proj_aiclone_title: { language: "Python", type: "AI", status: "repo_status_learning", tags: ["tag_ai", "tag_rag"], order: 17, githubRepo: "personal-ai-clone" },
       proj_llmsem_title: { language: "Python", type: "AI", status: "repo_status_research", tags: ["tag_nlp", "tag_research"], order: 18, githubRepo: "llm-semantic-drift-analysis" },
       proj_samakod_title: { language: "TypeScript", type: "Web", status: "repo_status_deployed", tags: ["tag_utility", "tag_deployed", "tag_open_source"], order: 19, githubRepo: "samakod" },
+      proj_dropcode_title: { language: "JavaScript", type: "Web", status: "repo_status_deployed", tags: ["tag_utility", "tag_free", "tag_deployed", "tag_open_source"], order: 20, githubRepo: "dropcode" },
       proj_samaapps_title: { language: "Dart", type: "Mobile", status: "repo_status_deployed", tags: ["tag_flutter", "tag_saas", "tag_deployed"], order: 98, githubRepo: null },
       proj_samaweb_title: { language: "TypeScript", type: "Web", status: "repo_status_deployed", tags: ["tag_saas", "tag_deployed"], order: 99, githubRepo: null }
     };

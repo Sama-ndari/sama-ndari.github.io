@@ -19,6 +19,7 @@
     // "proj_esama_title", // temporarily hidden while unpublished on Play Store
     "proj_tasky_title",
     "proj_samakod_title",
+    "proj_dropcode_title",
     "proj_velora_title",
     "proj_fabwash_title",
     "proj_contrib_title",
