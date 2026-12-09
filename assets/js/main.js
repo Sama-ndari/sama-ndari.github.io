@@ -594,6 +594,7 @@
       proj_notifspy_title: { language: "Dart", type: "Mobile", status: "repo_status_dev", tags: ["tag_mobile", "tag_flutter", "tag_utility"], order: 5, githubRepo: "NotifSpy" },
       proj_contrib_title: { language: "TypeScript", type: "Web", status: "repo_status_deployed", tags: ["tag_ai", "tag_data_eng"], order: 6, githubRepo: "kirundi-contribution-app" },
       proj_langid_title: { language: "Python", type: "AI", status: "repo_status_deployed", tags: ["tag_nlp", "tag_classification"], order: 7, githubRepo: null },
+      proj_bball_title: { language: "Python", type: "AI", status: "repo_status_research", tags: ["tag_computer_vision", "tag_testing", "tag_open_source"], order: 7.5, githubRepo: "bballcoach" },
       proj_tasky_title: { language: "TypeScript", type: "Web", status: "repo_status_deployed", tags: ["tag_browser_ext"], order: 8, githubRepo: null },
       proj_chatgptmd_title: { language: "TypeScript", type: "Web", status: "repo_status_deployed", tags: ["tag_utility", "tag_open_source", "tag_ai"], order: 8.5, githubRepo: "chatgpt-md-export" },
       proj_interview_title: { language: "Python", type: "AI", status: "repo_status_deployed", tags: ["tag_ai", "tag_chatbot", "tag_hr_tech"], order: 9, githubRepo: "Interview-tool" },

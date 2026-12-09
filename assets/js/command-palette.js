@@ -32,6 +32,7 @@
     "proj_scholarship_title",
     "proj_ade_title",
     "proj_sentinel_title",
+    "proj_bball_title",
     "proj_llmsem_title",
     "proj_aiclone_title",
     "proj_interview_title",
