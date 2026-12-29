@@ -1,0 +1,112 @@
+/* ==========================================================================
+   Skeletons: on a slow line the page shows its own shape, each text, icon and
+   picture keeping its place until it arrives. States are set by page-boot.js
+   (and impact.js for the numbers). They wait a moment before showing, so a
+   fast line never sees them.
+   ========================================================================== */
+
+:root {
+  --skeleton: #262c36;
+}
+
+[data-theme="light"] {
+  --skeleton: #e4e8ec;
+}
+
+/* ----- Texts ----- */
+/* !important: a skeleton has to win over the colours of any button, link or badge. */
+.is-copy-loading :is([data-i18n], [data-i18n-text]),
+.impact-github-section .is-loading {
+  border-radius: 4px;
+  background: var(--skeleton) !important;
+  color: transparent !important;
+  animation: skeleton-appear 0.2s 0.15s backwards, skeleton-pulse 1.4s 0.35s ease-in-out infinite;
+}
+
+.is-copy-loading :is([data-i18n], [data-i18n-text]) * {
+  visibility: hidden;
+}
+
+/* Texts that run over several lines: one bar per line. */
+.is-copy-loading :is(p, li, h1, h2, h3, h4, dd, figcaption, blockquote):is([data-i18n], [data-i18n-text]) {
+  background: repeating-linear-gradient(transparent 0 0.2lh, var(--skeleton) 0.2lh 0.8lh, transparent 0.8lh 1lh) !important;
+}
+
+/* No text yet: the size of a short label, or of a small paragraph. */
+.is-copy-loading :is([data-i18n], [data-i18n-text]):empty::before,
+.impact-github-section .is-loading::before {
+  content: "\00a0";
+  display: inline-block;
+  width: 9ch;
+  max-width: 100%;
+}
+
+.is-copy-loading p:is([data-i18n], [data-i18n-text]):empty {
+  min-height: 3lh;
+}
+
+/* ----- Icons ----- */
+.is-icons-loading .bi[class*="bi-"]::before {
+  content: "";
+  width: 1em;
+  height: 1em;
+  border-radius: 3px;
+  background: var(--skeleton);
+}
+
+/* ----- Pictures: no pulse, they draw themselves little by little ----- */
+.is-image-loading {
+  background: var(--skeleton);
+  color: transparent;
+}
+
+/* ----- GitHub calendar: the empty year, before its days are known ----- */
+.impact-grid:empty {
+  width: calc(53 * 14px - 3px);
+  height: calc(7 * 14px - 3px);
+  background: linear-gradient(90deg, var(--skeleton) 11px, transparent 0) 0 0 / 14px 14px;
+  -webkit-mask: linear-gradient(#000 11px, transparent 0) 0 0 / 14px 14px;
+  mask: linear-gradient(#000 11px, transparent 0) 0 0 / 14px 14px;
+  animation: skeleton-appear 0.2s 0.15s backwards, skeleton-pulse 1.4s 0.35s ease-in-out infinite;
+}
+
+/* The six years beside it. */
+.impact-year-nav:empty {
+  width: 54px;
+  height: 200px;
+  border-radius: 6px;
+  background: repeating-linear-gradient(transparent 0 9px, var(--skeleton) 9px 22px, transparent 22px 34px) content-box;
+  padding: 0 11px;
+}
+
+/* ----- Home: a flat line until the heartbeat is known ----- */
+.home-pulse__line:empty {
+  background: linear-gradient(var(--skeleton), var(--skeleton)) center / 100% 2px no-repeat;
+}
+
+/* ----- Header: the search field is only an icon on small screens ----- */
+@media (max-width: 1199.98px) {
+  input.gh-search::placeholder {
+    color: transparent;
+  }
+}
+
+@media (max-width: 576px) {
+  .impact-year-nav:empty {
+    width: 100%;
+    height: 32px;
+    background: none;
+  }
+}
+
+@keyframes skeleton-appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes skeleton-pulse {
+  50% {
+    opacity: 0.5;
+  }
+}

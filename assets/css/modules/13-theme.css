@@ -38,12 +38,6 @@
    Light theme: hardcoded-colour overrides (values that bypass the variables)
    -------------------------------------------------------------------------- */
 
-/* Splash / preloader: the loader bars are white — recolour them for the
-   light-mode white backdrop so the splash stays visible. */
-[data-theme="light"] .loader {
-  color: var(--accent);
-}
-
 /* Overview code blob + legacy hero code: GitHub light syntax palette */
 [data-theme="light"] .tok-k,
 [data-theme="light"] .code-keyword {

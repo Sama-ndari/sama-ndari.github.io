@@ -3,6 +3,7 @@
 <head>
   <style id="sama-gate-boot">html.sama-gate-checking body{visibility:hidden!important}html.sama-gate-blocked body>*:not(#sama-access-gate){display:none!important}</style>
   <script src="assets/js/access-gate.js"></script>
+  <script src="assets/js/page-boot.js"></script>
 <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
   <title>Samandari | Talk to my clone</title>
@@ -38,9 +39,6 @@
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.samandari.dev/"},{"@type":"ListItem","position":2,"name":"Talk to my clone","item":"https://www.samandari.dev/ai.html"}]}
   </script>
-  <script src="assets/js/i18n.js"></script>
-  <script src="assets/js/i18n-clone.js"></script>
-  <script>applyI18nHead();</script>
 </head>
 <body class="page-ai-clone">
   <a href="#main" class="skip-to-content" data-i18n="skip_to_content">Skip to content</a>
@@ -135,6 +133,10 @@
     </main>
   </div>
 
+  <!-- The texts first: everything after them can wait. -->
+  <script src="assets/js/i18n.js" fetchpriority="high"></script>
+  <script src="assets/js/i18n-clone.js" fetchpriority="high"></script>
+  <script>applyI18n();</script>
   <script defer src="assets/js/command-palette.js"></script>
   <script defer src="assets/js/ux-shell.js"></script>
   <script defer src="assets/js/main.js"></script>

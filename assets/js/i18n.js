@@ -368,9 +368,9 @@ const I18N = {
     gh_avatar_flag_aria: "Burundi flag",
     gh_achievements_title: "Achievements",
     gh_achievement_sama_apps: "SamaApps",
-    gh_sama_apps_count: "+<span class='sama-apps-catalog-badge'>10</span>",
+    gh_sama_apps_count: "+<span class='sama-apps-catalog-badge'>4</span>",
     gh_achievement_sama_web: "SamaWeb",
-    gh_sama_web_sites: "+<span class='sama-web-site-badge'>5</span>",
+    gh_sama_web_sites: "+<span class='sama-web-site-badge'>2</span>",
     gh_achievement_yim: "YIMBurundi",
     gh_orgs_title: "Organizations",
     gh_org_ijwi: "Ijwi ry'Ikirundi AI",
@@ -921,9 +921,9 @@ const I18N = {
     gh_avatar_flag_aria: "Drapeau du Burundi",
     gh_achievements_title: "R\u00e9compenses",
     gh_achievement_sama_apps: "SamaApps",
-    gh_sama_apps_count: "+<span class='sama-apps-catalog-badge'>10</span>",
+    gh_sama_apps_count: "+<span class='sama-apps-catalog-badge'>4</span>",
     gh_achievement_sama_web: "SamaWeb",
-    gh_sama_web_sites: "+<span class='sama-web-site-badge'>5</span>",
+    gh_sama_web_sites: "+<span class='sama-web-site-badge'>2</span>",
     gh_achievement_yim: "YIMBurundi",
     gh_orgs_title: "Organisations",
     gh_org_ijwi: "Ijwi ry'Ikirundi AI",
@@ -1146,42 +1146,6 @@ try {
   if (typeof window !== "undefined") window.applyI18nHead = applyI18nHead;
 } catch (_e) {}
 
-/* --------------------------------------------------------------------------
-   Color theme (light / dark). Applied before paint to avoid a flash.
-   -------------------------------------------------------------------------- */
-function getTheme() {
-  const stored = safeStorage("sama-theme");
-  if (stored === "light" || stored === "dark") return stored;
-  try {
-    if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) {
-      return "light";
-    }
-  } catch (_e) {
-    /* matchMedia unavailable */
-  }
-  return "dark";
-}
-
-function setTheme(theme) {
-  const value = theme === "light" ? "light" : "dark";
-  safeStorage("sama-theme", value);
-  applyThemeHead();
-}
-
-function applyThemeHead() {
-  if (typeof document === "undefined") return;
-  document.documentElement.setAttribute("data-theme", getTheme());
-}
-
-try {
-  if (typeof window !== "undefined") {
-    window.getTheme = getTheme;
-    window.setTheme = setTheme;
-    window.applyThemeHead = applyThemeHead;
-  }
-  applyThemeHead();
-} catch (_e) {}
-
 function applyI18n() {
   applyI18nHead();
 
@@ -1230,5 +1194,5 @@ function applyI18n() {
       desc.setAttribute("content", t("meta_desc_ai"));
     }
   }
-
+  document.documentElement.classList.remove("is-copy-loading");
 }

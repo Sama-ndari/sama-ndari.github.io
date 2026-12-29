@@ -3,6 +3,7 @@
 <head>
   <style id="sama-gate-boot">html.sama-gate-checking body{visibility:hidden!important}html.sama-gate-blocked body>*:not(#sama-access-gate){display:none!important}</style>
   <script src="../../assets/js/access-gate.js"></script>
+  <script src="../../assets/js/page-boot.js"></script>
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
   <title>Samandari | Why Africa Needs Offline-First AI</title>
@@ -17,13 +18,12 @@
   <link href="../../assets/img/apple-touch-icon.png" rel="apple-touch-icon">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
   <link href="../../assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="preload" as="style" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"></noscript>
   <link href="../../assets/css/style.css" rel="stylesheet">
-  <script src="../../assets/js/i18n.js"></script>
-  <script src="../../assets/js/i18n-pages.js"></script>
-  <script>applyI18nHead();</script>
 </head>
 <body>
   <a href="#main" class="skip-to-content" data-i18n="skip_to_content">Skip to content</a>
@@ -162,6 +162,10 @@
 
   <a href="#" class="back-to-top d-flex align-items-center justify-content-center" data-i18n-aria-label="nav_back_to_top_aria"><i class="bi bi-arrow-up-short" aria-hidden="true"></i></a>
 
+  <!-- The texts first: everything after them can wait. -->
+  <script src="../../assets/js/i18n.js" fetchpriority="high"></script>
+  <script src="../../assets/js/i18n-pages.js" fetchpriority="high"></script>
+  <script>applyI18n();</script>
   <script defer src="../../assets/js/command-palette.js"></script>
   <script defer src="../../assets/js/ux-shell.js"></script>
   <script defer src="../../assets/js/site-footer.js"></script>

@@ -3,6 +3,7 @@
   <head>
   <style id="sama-gate-boot">html.sama-gate-checking body{visibility:hidden!important}html.sama-gate-blocked body>*:not(#sama-access-gate){display:none!important}</style>
   <script src="../../../assets/js/access-gate.js"></script>
+  <script src="../../../assets/js/page-boot.js"></script>
 <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <title>Samandari | Ijwi ry'Ikirundi AI - Fellowship</title>
@@ -10,16 +11,16 @@
 
     <link href="../../../assets/img/favicon.ico" rel="icon" />
     <link href="../../../assets/img/apple-touch-icon.png" rel="apple-touch-icon" />
-    <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700|Raleway:300,400,500,600,700|Poppins:300,400,500,600,700" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700|Raleway:300,400,500,600,700|Poppins:300,400,500,600,700" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700|Raleway:300,400,500,600,700|Poppins:300,400,500,600,700" rel="stylesheet"></noscript>
     <link href="../../../assets/vendor/aos/aos.css" rel="stylesheet" />
     <link href="../../../assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+    <link rel="preload" as="style" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"></noscript>
     <link href="../../../assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet" />
     <link href="../../../assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet" />
     <link href="../../../assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet" />
     <link href="../../../assets/css/style.css" rel="stylesheet" />
-    <script src="../../../assets/js/i18n.js"></script>
-    <script>applyI18nHead();</script>
   <script>if (window.self !== window.top) document.documentElement.classList.add("is-embedded");</script>
   </head>
 
@@ -123,21 +124,23 @@
       </div>
     </main>
   </div>
-    <div id="preloader"></div>
     <a href="#" class="back-to-top d-flex align-items-center justify-content-center" data-i18n-aria-label="nav_back_to_top_aria"><i class="bi bi-arrow-up-short" aria-hidden="true"></i></a>
 
-    <script src="../../../assets/vendor/aos/aos.js"></script>
-    <script src="../../../assets/vendor/glightbox/js/glightbox.min.js"></script>
-    <script src="../../../assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
-    <script src="../../../assets/vendor/swiper/swiper-bundle.min.js"></script>
-    <script src="../../../assets/vendor/typed.js/typed.umd.js"></script>
-    <script src="../../../assets/js/i18n-kirundi.js"></script>
-    <script src="../../../assets/js/i18n-pages.js"></script>
-    <script src="../../../assets/js/command-palette.js"></script>
-    <script src="../../../assets/js/site-footer.js"></script>
-    <script src="../../../assets/js/main.js"></script>
-    <script src="../../../assets/js/sticky-aside.js"></script>
-    <script src="../../../assets/js/project-page.js"></script>
+  <!-- The texts first: everything after them can wait. -->
+  <script src="../../../assets/js/i18n.js" fetchpriority="high"></script>
+  <script src="../../../assets/js/i18n-kirundi.js" fetchpriority="high"></script>
+  <script src="../../../assets/js/i18n-pages.js" fetchpriority="high"></script>
+  <script>applyI18n();</script>
+    <script defer src="../../../assets/vendor/aos/aos.js"></script>
+    <script defer src="../../../assets/vendor/glightbox/js/glightbox.min.js"></script>
+    <script defer src="../../../assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+    <script defer src="../../../assets/vendor/swiper/swiper-bundle.min.js"></script>
+    <script defer src="../../../assets/vendor/typed.js/typed.umd.js"></script>
+    <script defer src="../../../assets/js/command-palette.js"></script>
+    <script defer src="../../../assets/js/site-footer.js"></script>
+    <script defer src="../../../assets/js/main.js"></script>
+    <script defer src="../../../assets/js/sticky-aside.js"></script>
+    <script defer src="../../../assets/js/project-page.js"></script>
 
   <script defer src="../../../assets/js/kirundi-live.js"></script>
 

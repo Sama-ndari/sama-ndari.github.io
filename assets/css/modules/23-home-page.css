@@ -124,6 +124,9 @@
 
 .home-pulse__line {
   height: 120px;
+}
+
+.home-pulse__line:not(:empty) {
   animation: home-pulse-draw 2.2s cubic-bezier(0.45, 0, 0.3, 1) 0.3s both;
 }
 
@@ -489,11 +492,5 @@
 
   .home-quotes blockquote {
     font-size: 17px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .home-pulse__line {
-    animation: none;
   }
 }

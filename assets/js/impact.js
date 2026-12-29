@@ -34,88 +34,39 @@
     });
   }
 
-  function markImpactMetricsLoading(root) {
-    [
-      ".impact-stat-sentences",
-      ".impact-stat-projects",
-      ".impact-stat-repos",
-      ".impact-stat-downloads"
-    ].forEach(function (selector) {
-      var el = root.querySelector(selector);
-      if (el) {
-        el.textContent = "";
-        el.classList.add("is-loading");
-      }
-    });
-  }
-
-  /** Placeholder grid shown while the real contribution data loads. */
-  function renderHeatmapSkeleton(mount) {
-    mount.innerHTML = "";
-    var total = 53 * 7;
-    var i;
-    for (i = 0; i < total; i++) {
-      var div = document.createElement("div");
-      div.className = "impact-cell impact-cell--skeleton";
-      mount.appendChild(div);
-    }
-  }
-
-  /** GitHub user API runs alone so HF/CSV slowness never blocks public_repos. */
-  function fetchGitHubPublicRepoCount(root) {
-    fetch(GH_USER_API, { headers: { Accept: "application/vnd.github+json" } })
-      .then(function (res) {
-        if (!res.ok) return Promise.reject(res);
-        return res.json();
-      })
-      .then(function (data) {
-        var raw = data && data.public_repos;
-        var n = typeof raw === "number" ? raw : Number(raw);
-        if (Number.isFinite(n)) {
-          setImpactMetric(root, ".impact-stat-repos", n);
-        } else {
-          setImpactMetric(root, ".impact-stat-repos", null);
-        }
+  /** Reads a figure somewhere; one that cannot be read shows a dash, never a skeleton for ever. */
+  function loadImpactMetric(root, selector, url, readFigure) {
+    fetch(url)
+      .then(function (response) {
+        return response.ok ? readFigure(response) : null;
       })
       .catch(function () {
-        setImpactMetric(root, ".impact-stat-repos", null);
+        return null;
+      })
+      .then(function (figure) {
+        setImpactMetric(root, selector, Number.isFinite(figure) ? figure : null);
       });
   }
 
+  function countSentences(response) {
+    return response.text().then(function (csv) {
+      var lines = csv.split("\n").filter(function (line) {
+        return line.trim().length > 0;
+      });
+      return Math.max(0, lines.length - 1);
+    });
+  }
+
   function fetchImpactOverviewMetrics(root) {
-    markImpactMetricsLoading(root);
     var pc = root.getAttribute("data-project-count");
     if (pc) setImpactMetric(root, ".impact-stat-projects", Number(pc));
-
-    fetchGitHubPublicRepoCount(root);
-
-    Promise.allSettled([fetch(HF_METADATA_CSV), fetch(HF_DATASET_API)])
-      .then(function (results) {
-        var r0 = results[0];
-        if (r0.status === "fulfilled" && r0.value.ok) {
-          r0.value
-            .text()
-            .then(function (text) {
-              var lines = text.split("\n").filter(function (l) {
-                return l.trim().length > 0;
-              });
-              setImpactMetric(root, ".impact-stat-sentences", Math.max(0, lines.length - 1));
-            })
-            .catch(function () {});
-        }
-        var r1 = results[1];
-        if (r1.status === "fulfilled" && r1.value.ok) {
-          r1.value
-            .json()
-            .then(function (hf) {
-              if (hf && typeof hf.downloads === "number") {
-                setImpactMetric(root, ".impact-stat-downloads", hf.downloads);
-              }
-            })
-            .catch(function () {});
-        }
-      })
-      .catch(function () {});
+    loadImpactMetric(root, ".impact-stat-repos", GH_USER_API, function (response) {
+      return response.json().then(function (user) { return user.public_repos; });
+    });
+    loadImpactMetric(root, ".impact-stat-sentences", HF_METADATA_CSV, countSentences);
+    loadImpactMetric(root, ".impact-stat-downloads", HF_DATASET_API, function (response) {
+      return response.json().then(function (dataset) { return dataset.downloads; });
+    });
   }
 
   function capitalizeMonthLine(str) {
@@ -250,21 +201,16 @@
     var gridMount = root.querySelector("#impactGridMount");
     if (!intro || !monthRow || !gridMount) return;
     setYearNavActive(nav, year);
-    intro.textContent = "\u2026";
-    renderHeatmapSkeleton(gridMount);
+    intro.textContent = "";
+    intro.classList.add("is-loading");
+    gridMount.innerHTML = "";
     fetch(CONTRIB_API + GH_USER + "?y=" + year)
       .then(function (r) {
         return r.ok ? r.json() : null;
       })
       .then(function (data) {
-        if (!data || !data.contributions) {
-          intro.textContent = t("impact_contributions_intro")
-            .replace("{{n}}", "0")
-            .replace("{{year}}", String(year));
-          monthRow.innerHTML = "";
-          gridMount.innerHTML = "";
-          return;
-        }
+        if (!data || !data.contributions) throw new Error("GitHub contributions: no data for " + year);
+        intro.classList.remove("is-loading");
         var total = contribTotal(data, year);
         intro.textContent = t("impact_contributions_intro")
           .replace("{{n}}", String(total.toLocaleString()))
@@ -278,6 +224,7 @@
         );
       })
       .catch(function () {
+        intro.classList.remove("is-loading");
         intro.textContent = t("impact_fetch_error");
         monthRow.innerHTML = "";
         gridMount.innerHTML =

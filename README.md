@@ -19,7 +19,8 @@ Static multi-page portfolio (GitHub-style layout) for **Jules Cesar Junior Ndayi
 - **Clone question field** - Floating field on every page except the clone (`clone-launcher.js`, `26-clone-launcher.css`): three questions per page (`clone_ask_*` keys in `i18n-pages.js`), then `ai-chat.js` asks the chosen one in a new conversation.
 - **Footer** - One footer for every page except the clone, written by `assets/js/site-footer.js` (loaded before `main.js`); styles in `07-footer-utils.css`.
 - **Motion** - `motion.js` draws the step cubes (`data-cube`, `31-step-cube.css`) and starts a drawing when it is seen (`data-reveal`, or `SamaMotion.revealOnce`): essay figures, Kirundi architecture, GitHub calendar and numbers, project curves, resume branches. Everything is complete and still with reduced motion.
-- **Preloader** - Shown on first visit per tab; later navigations in the same tab can skip it via `sessionStorage` (see `main.js`).
+- **404** - `404.html`, served by GitHub Pages for any wrong address: a monitor line that writes 404 then goes flat, the address asked for, and ways out (`33-not-found.css`, `not-found.js`). Its `<base>` keeps the links right at any depth.
+- **Skeletons** - On a slow line the page shows its own shape instead of a splash screen: texts, icons, pictures, GitHub numbers and calendar keep their place until they arrive. `page-boot.js` (first script of every page, also sets the theme) puts the states on `<html>`, `32-skeleton.css` draws them, `applyI18n()` removes the text one. The `i18n*.js` files come first at the end of `<body>`, before every deferred script. A figure that cannot be read shows a dash.
 
 ## Tech stack
 

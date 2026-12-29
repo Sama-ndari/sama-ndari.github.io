@@ -7,6 +7,9 @@
   if (!packs) return;
 
   Object.assign(packs.en, {
+    not_found_title: "No pulse here.",
+    not_found_text: "This page does not exist, or it has moved. The rest of the site is doing fine.",
+    not_found_home: "Back to the home page",
     essay_toc: "In this essay",
     essay_more: "The other essays",
     essay_reply: "Reply to me",
@@ -150,6 +153,9 @@
   });
 
   Object.assign(packs.fr, {
+    not_found_title: "Pas de pouls ici.",
+    not_found_text: "Cette page n'existe pas, ou elle a changé d'adresse. Le reste du site va bien.",
+    not_found_home: "Retour à l'accueil",
     essay_toc: "Dans cet essai",
     essay_more: "Les autres essais",
     essay_reply: "Me répondre",

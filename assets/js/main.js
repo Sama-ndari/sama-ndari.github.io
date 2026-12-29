@@ -99,50 +99,6 @@
     }
   });
 
-  // After the first full load in this tab, skip the preloader on later navigations (MPA).
-  window.addEventListener(
-    "load",
-    () => {
-      try {
-        sessionStorage.setItem("sama_booted", "1");
-      } catch (_e) {
-        /* private mode or quota */
-      }
-    },
-    { once: true }
-  );
-
-  function shouldSkipPreloader() {
-    try {
-      const nav = performance.getEntriesByType("navigation")[0];
-      if (nav && nav.type === "reload") return false;
-      return sessionStorage.getItem("sama_booted") === "1";
-    } catch (_e) {
-      return false;
-    }
-  }
-
-  // Preloader with safety timeout
-  let preloader = select("#preloader");
-  if (preloader) {
-    const remove = () => {
-      if (preloader.parentNode) preloader.remove();
-    };
-    if (shouldSkipPreloader()) {
-      remove();
-    } else {
-      if (!preloader.querySelector(".loader")) {
-        const loader = document.createElement("span");
-        loader.className = "loader";
-        loader.setAttribute("aria-hidden", "true");
-        preloader.appendChild(loader);
-      }
-      // Hide when the full page load finishes; if that never fires, force-remove after 4s max.
-      window.addEventListener("load", remove);
-      setTimeout(remove, 4000);
-    }
-  }
-
   // Typed.js hero: deferred to DOMContentLoaded via the init block below
   function reinitHeroRoleTyped() {
     if (typeof Typed === "undefined" || typeof t !== "function") return;

@@ -2,18 +2,21 @@
    Site header: one row (logo, pages, search, theme, language).
    Under 992px the pages, theme and language move into a full-screen menu.
    ========================================================================== */
-.gh-topbar {
+:root {
   --pulse: #f47067;
+}
+
+[data-theme="light"] {
+  --pulse: #cf222e;
+}
+
+.gh-topbar {
   position: fixed;
   inset: 0 0 auto;
   z-index: 9998;
   height: var(--navbar-height);
   background: var(--bg);
   border-bottom: 1px solid var(--border);
-}
-
-[data-theme="light"] .gh-topbar {
-  --pulse: #cf222e;
 }
 
 .gh-topbar-inner {

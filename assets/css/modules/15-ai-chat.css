@@ -39,8 +39,7 @@ body.page-ai-clone {
   --clone-danger: #c0302a;
 }
 
-body.page-ai-clone .back-to-top,
-body.page-ai-clone #preloader {
+body.page-ai-clone .back-to-top {
   display: none !important;
 }
 

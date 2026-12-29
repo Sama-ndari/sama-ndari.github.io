@@ -1,0 +1,80 @@
+/* ==========================================================================
+   404: a monitor line writes the number, then goes flat.
+   ========================================================================== */
+
+.not-found {
+  padding-block: 56px 96px;
+}
+
+.not-found__line {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 40px;
+  overflow: visible;
+}
+
+.not-found__line path {
+  fill: none;
+  stroke: var(--pulse);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  animation: not-found-write 3.2s 0.2s cubic-bezier(0.4, 0, 0.4, 1) both;
+}
+
+.not-found h1 {
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.not-found__text {
+  max-width: 56ch;
+  margin: 14px 0 0;
+  font-size: 1.125rem;
+  text-wrap: pretty;
+  color: var(--text-secondary);
+}
+
+.not-found__address {
+  width: fit-content;
+  max-width: 100%;
+  margin: 20px 0 0;
+  padding: 6px 12px;
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  overflow-wrap: anywhere;
+  color: var(--text-secondary);
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+@keyframes not-found-write {
+  from {
+    stroke-dashoffset: 1;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* On a phone the beats before the number would make it too small: start at the number. */
+@media (max-width: 767.98px) {
+  .not-found {
+    padding-block: 32px 72px;
+  }
+
+  .not-found__line {
+    width: 235%;
+    max-width: none;
+    margin: 0 0 28px -78%;
+  }
+
+  .gh-app:has(.not-found) {
+    overflow-x: clip;
+  }
+}

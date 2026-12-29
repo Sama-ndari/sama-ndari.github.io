@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- A wrong address can be at any depth: every link starts from the root of the site, or from this folder when the file is opened directly. -->
+  <base href="/">
+  <script>if (location.protocol === "file:") document.querySelector("base").href = location.href;</script>
+  <style id="sama-gate-boot">html.sama-gate-checking body{visibility:hidden!important}html.sama-gate-blocked body>*:not(#sama-access-gate){display:none!important}</style>
+  <script src="assets/js/access-gate.js"></script>
+  <script src="assets/js/page-boot.js"></script>
+<meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Samandari | Page not found</title>
+  <meta name="description" content="This page does not exist or has moved.">
+  <meta name="robots" content="noindex">
+  <link rel="manifest" href="manifest.json">
+  <link href="assets/img/favicon.ico" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="dns-prefetch" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="preload" as="style" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"></noscript>
+  <link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body>
+  <a href="#main" class="skip-to-content" data-i18n="skip_to_content">Skip to content</a>
+  <header class="gh-topbar">
+    <div class="gh-topbar-inner container-lg">
+      <a href="index.html" class="gh-logo" data-i18n-title="gh_logo_home"><img src="assets/img/icon.png" alt="" data-i18n-alt="img_alt_site_logo" width="34" height="34" loading="eager"><span class="gh-logo__name">Samandari</span><span class="gh-logo__page">404</span></a>
+      <nav class="gh-tabs" id="navbar" data-i18n-aria-label="nav_primary_aria">
+        <div class="gh-tabs-inner">
+          <a href="index.html" class="gh-tab"><span data-i18n="gh_tab_overview">Overview</span></a>
+          <a href="projects.html" class="gh-tab"><span data-i18n="nav_projects">Projects</span></a>
+          <a href="resume.html" class="gh-tab"><span data-i18n="nav_resume">Resume</span></a>
+          <a href="services.html" class="gh-tab"><span data-i18n="nav_services">Services</span></a>
+          <a href="contact.html" class="gh-tab"><span data-i18n="nav_contact">Contact</span></a>
+        </div>
+      </nav>
+      <input type="search" class="gh-search" data-i18n-placeholder="gh_search_placeholder" placeholder="Search" aria-label="Open command palette">
+      <div class="gh-topbar-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" data-i18n-title="theme_toggle_title" data-i18n-aria-label="theme_toggle_aria"><i class="bi bi-sun" aria-hidden="true"></i><span class="theme-toggle__label"></span></button>
+        <button class="lang-toggle" id="langToggle" type="button" data-i18n-title="lang_toggle_title"><span class="lang-toggle__option" data-lang="fr"><span class="lang-toggle__short">FR</span><span class="lang-toggle__long">Français</span></span><span class="lang-toggle__option" data-lang="en"><span class="lang-toggle__short">EN</span><span class="lang-toggle__long">English</span></span></button>
+      </div>
+      <button class="mobile-nav-toggle bi bi-list" type="button" aria-expanded="false" aria-controls="navbar" data-i18n-aria-label="nav_mobile_menu_aria"></button>
+    </div>
+  </header>
+  <div class="gh-app">
+    <main id="main" class="gh-page">
+      <section class="container-lg not-found">
+        <!-- One stroke, like a monitor: two beats, 4, 0, 4, then nothing. -->
+        <svg class="not-found__line" viewBox="0 0 1200 240" role="img" aria-label="404">
+          <path pathLength="1" d="M0 160H60l12-9 10 9h12l6 9 12-88 14 110 10-31h18l14-13 14 13H260l12-9 10 9h12l6 9 12-88 14 110 10-31h18l14-13 14 13h28L510 30V220V160H410h190V85a50 50 0 0 1 100 0v85a50 50 0 0 1-100 0v-10v10a50 50 0 0 0 100 0v-10h60L860 30V220V160H760H1200"/>
+        </svg>
+        <h1 data-i18n="not_found_title">No pulse here.</h1>
+        <p class="not-found__text" data-i18n="not_found_text">This page does not exist, or it has moved. The rest of the site is doing fine.</p>
+        <p class="not-found__address" id="notFoundAddress" hidden></p>
+        <div class="home-hero__actions">
+          <a href="index.html" class="is-primary" data-i18n="not_found_home">Back to the home page</a>
+          <a href="projects.html" data-i18n="gh_cta_projects">View Projects</a>
+          <a href="contact.html" data-i18n="nav_get_in_touch">Get in touch</a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+
+  <!-- The texts first: everything after them can wait. -->
+  <script src="assets/js/i18n.js" fetchpriority="high"></script>
+  <script src="assets/js/i18n-pages.js" fetchpriority="high"></script>
+  <script>applyI18n();</script>
+  <a href="#" class="back-to-top d-flex align-items-center justify-content-center" data-i18n-aria-label="nav_back_to_top_aria"><i class="bi bi-arrow-up-short" aria-hidden="true"></i></a>
+
+  <script defer src="assets/js/command-palette.js"></script>
+  <script defer src="assets/js/ux-shell.js"></script>
+  <script defer src="assets/js/site-footer.js"></script>
+  <script defer src="assets/js/main.js"></script>
+  <script defer src="assets/js/not-found.js"></script>
+
+  <script defer src="assets/js/clone-launcher.js"></script>
+</body>
+</html>

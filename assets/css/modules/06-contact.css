@@ -90,7 +90,7 @@
   margin: 0 10px -6px 0;
   border: 3px solid var(--accent);
   border-top-color: transparent;
-  animation: animate-preloader 0.8s linear infinite;
+  animation: spin 0.8s linear infinite;
 }
 
 .contact .php-email-form input,
