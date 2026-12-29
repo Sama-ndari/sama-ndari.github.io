@@ -1,0 +1,233 @@
+/* --------------------------------------------------------------------------
+   Contact page: GitHub "new issue" layout
+   -------------------------------------------------------------------------- */
+.gh-contact-page {
+  padding: 8px 0 48px;
+}
+
+.gh-contact-page .gh-contact-head {
+  margin: 8px 0 24px;
+}
+
+.gh-contact-page .gh-contact-lead {
+  color: var(--text-secondary);
+  max-width: 44rem;
+  margin: 0;
+}
+
+/* Service picker */
+.ct-service {
+  margin: 0;
+  padding: 16px 20px 18px;
+  background: var(--bg-surface);
+  border: 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.ct-service legend {
+  float: left;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--text-primary);
+}
+
+.ct-service__list {
+  display: flex;
+  flex-wrap: wrap;
+  clear: both;
+  gap: 8px;
+  padding-top: 8px;
+}
+
+.ct-pick {
+  position: relative;
+  cursor: pointer;
+}
+
+.ct-pick input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.ct-pick > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 14px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.ct-pick:hover > span {
+  color: var(--text-primary);
+  border-color: var(--text-tertiary);
+}
+
+.ct-pick input:checked + span {
+  color: var(--text-primary);
+  border-color: var(--gh-link);
+  box-shadow: inset 0 0 0 1px var(--gh-link);
+}
+
+.ct-pick input:checked + span .bi {
+  color: var(--gh-link);
+}
+
+.ct-pick input:focus-visible + span {
+  outline: 2px solid var(--gh-link);
+  outline-offset: 2px;
+}
+
+/* Fields */
+.ct-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  padding: 20px;
+}
+
+.ct-fields__wide {
+  grid-column: 1 / -1;
+}
+
+.gh-contact-form-panel .php-email-form .form-group {
+  padding-bottom: 0;
+}
+
+.ct-fields label {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.gh-contact-form-panel .php-email-form input,
+.gh-contact-form-panel .php-email-form textarea {
+  background: var(--bg-inset);
+  border-color: var(--border);
+}
+
+.gh-contact-form-panel .php-email-form input:focus,
+.gh-contact-form-panel .php-email-form textarea:focus {
+  border-color: var(--gh-link);
+  box-shadow: 0 0 0 3px rgba(56, 139, 253, 0.3);
+}
+
+.ct-submit {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.gh-contact-form-panel .php-email-form button[type="submit"] {
+  min-width: 140px;
+  padding: 10px 24px;
+  color: #fff;
+  background: #238636;
+  border: 1px solid #2ea043;
+  border-radius: var(--radius-sm);
+}
+
+.gh-contact-form-panel .php-email-form button[type="submit"]:hover {
+  background: #2ea043;
+  box-shadow: none;
+  transform: none;
+}
+
+/* Direct contact details */
+.ct-aside-title {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.gh-contact-info__row {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--border-muted);
+}
+
+.gh-contact-info__row:last-of-type {
+  border-bottom: none;
+}
+
+.gh-contact-info__icon {
+  flex-shrink: 0;
+  width: 22px;
+  font-size: 1.1rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+}
+
+.gh-contact-info__body {
+  min-width: 0;
+}
+
+.gh-contact-info__body h3 {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.gh-contact-info__body p {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--text-primary);
+}
+
+.gh-contact-info__body a {
+  color: var(--gh-link);
+}
+
+.gh-contact-info__body a:hover {
+  text-decoration: underline;
+}
+
+.gh-contact-map {
+  margin-top: 12px;
+  overflow: hidden;
+  background: var(--bg-inset);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.gh-contact-map iframe {
+  display: block;
+  width: 100%;
+  height: 240px;
+  border: 0;
+}
+
+@media (max-width: 575.98px) {
+  .ct-fields {
+    grid-template-columns: 1fr;
+    padding: 16px;
+  }
+
+  .ct-service {
+    padding: 14px 16px 16px;
+  }
+
+  .gh-contact-form-panel .php-email-form button[type="submit"] {
+    width: 100%;
+  }
+}

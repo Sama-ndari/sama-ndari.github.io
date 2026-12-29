@@ -143,91 +143,6 @@
   background: var(--bg-surface);
 }
 
-.gh-readme-panel {
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  background: var(--bg-surface);
-  overflow: hidden;
-  margin-bottom: 24px;
-}
-
-.gh-readme-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 10px 16px;
-  background: var(--bg-surface);
-  border-bottom: 1px solid var(--border);
-}
-
-.gh-readme-title {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--text-primary);
-}
-
-.gh-readme-title span {
-  color: var(--gh-link);
-}
-
-.overview-hero-text {
-  padding: 24px 16px 8px;
-}
-
-.overview-hero-text h1 {
-  font-size: clamp(1.75rem, 4vw, 2.25rem);
-  margin-bottom: 12px;
-}
-
-.overview-hero-text .text-secondary strong {
-  color: var(--text-primary);
-  font-weight: 700;
-}
-
-.overview-hero-sub {
-  line-height: 1.65;
-}
-
-.overview-hero-text .hero-role-line {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 6px;
-  min-height: 1.35em;
-  margin-bottom: 4px;
-  padding: 5px 12px 5px 10px;
-  font-family: var(--font-mono);
-  font-size: 0.9rem;
-  background: var(--bg-inset);
-  border: 1px solid var(--border-muted);
-  border-radius: var(--radius-sm);
-}
-
-.overview-hero-text .hero-role-line::before {
-  content: "\276F";
-  color: var(--accent);
-  font-weight: 700;
-  align-self: center;
-}
-
-.overview-hero-text .hero-role-prefix {
-  font-weight: 500;
-  color: var(--text-tertiary);
-}
-
-.overview-hero-text .hero-role-typed {
-  color: var(--text-primary);
-  font-weight: 600;
-}
-
-.overview-hero-text .hero-role-typed .typed-cursor {
-  color: var(--gh-link);
-}
-
-.thinking-essay-lang-banner {
-  border-bottom: 1px solid var(--border-muted, #30363d);
-  background: var(--bg-surface, #161b22);
-}
-
 .gh-blob {
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
@@ -429,30 +344,10 @@
 }
 
 @media (max-width: 991px) {
-  .gh-tabs-inner {
-    display: none;
-    flex-direction: column;
-    padding-bottom: 12px;
-  }
-
-  .mobile-nav-active .gh-tabs-inner {
-    display: flex;
-  }
-
-  .gh-app {
-    padding-top: 96px;
-  }
-
   .gh-sidebar {
     position: static;
     text-align: center;
     margin-bottom: 1.25rem;
-  }
-
-  .gh-avatar {
-    max-width: 240px;
-    margin-left: auto;
-    margin-right: auto;
   }
 
   .gh-line-gutter {

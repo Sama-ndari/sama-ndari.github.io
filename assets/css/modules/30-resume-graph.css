@@ -1,0 +1,111 @@
+/* ==========================================================================
+   Resume page: the git history draws itself while the page scrolls
+   (resume-page.js adds .will-reveal and .is-seen), then a light keeps
+   travelling up the branches, from the first years to today.
+   ========================================================================== */
+
+/* Position of each branch on the 2017 to 2026 line */
+.path-branches__bar--ai::after {
+  left: 80%;
+}
+
+.path-branches__bar--software::after {
+  left: 40%;
+}
+
+.path-branches__bar--care::after {
+  right: 55%;
+}
+
+.path-branches__bar::after {
+  animation: path-draw-right 0.9s cubic-bezier(0.3, 0.7, 0.2, 1) backwards;
+}
+
+.is-software .path-branches__bar::after {
+  animation-delay: 0.35s;
+}
+
+.is-ai .path-branches__bar::after {
+  animation-delay: 0.7s;
+}
+
+/* The light is placed on the window, not on each step: it stays in one piece from step to step */
+.path-line {
+  background:
+    linear-gradient(0deg, transparent, color-mix(in srgb, var(--branch) 25%, #fff) 80%, transparent)
+      no-repeat 0 -30vh / 100% 90px fixed,
+    var(--branch);
+  animation: path-light 6s linear infinite;
+}
+
+@keyframes path-light {
+  from {
+    background-position: 0 110vh, 0 0;
+  }
+
+  to {
+    background-position: 0 -30vh, 0 0;
+  }
+}
+
+.will-reveal .path-line {
+  clip-path: inset(0 -1px 100%);
+  transition: clip-path 0.7s ease-out;
+}
+
+.will-reveal .path-curve path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.5s ease-out 0.5s;
+}
+
+.will-reveal .path-dot {
+  transform: scale(0);
+  transition: transform 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) 0.15s;
+}
+
+.will-reveal.is-seen .path-line {
+  clip-path: inset(0 -1px);
+}
+
+.will-reveal.is-seen .path-curve path {
+  stroke-dashoffset: 0;
+}
+
+.will-reveal.is-seen .path-dot {
+  transform: none;
+}
+
+/* Jobs still running today */
+.path-step.is-current .path-dot::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: "";
+  border: 2px solid var(--branch);
+  border-radius: 50%;
+  opacity: 0;
+  animation: path-halo 2.4s ease-out infinite;
+}
+
+@keyframes path-halo {
+  from {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+
+@keyframes path-draw-right {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}

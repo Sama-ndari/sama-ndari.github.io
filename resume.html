@@ -42,6 +42,7 @@
   {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.samandari.dev/"},{"@type":"ListItem","position":2,"name":"Resume","item":"https://www.samandari.dev/resume.html"}]}
   </script>
   <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/i18n-pages.js"></script>
   <script>applyI18nHead();</script>
 </head>
 
@@ -49,214 +50,289 @@
   <a href="#main" class="skip-to-content" data-i18n="skip_to_content">Skip to content</a>
 
   <header class="gh-topbar">
-    <div class="gh-topbar-inner">
-      <a href="index.html" class="gh-logo" data-i18n-title="gh_logo_home"><img src="assets/img/icon.png" alt="" data-i18n-alt="img_alt_site_logo" width="32" height="32" loading="eager"></a>
-      <div class="gh-breadcrumb"><span class="gh-crumb-user">Sama-ndari</span></div>
-      <input type="search" class="gh-search" data-i18n-placeholder="gh_search_placeholder" aria-label="Open command palette">
+    <div class="gh-topbar-inner container-lg">
+      <a href="index.html" class="gh-logo" data-i18n-title="gh_logo_home"><img src="assets/img/icon.png" alt="" data-i18n-alt="img_alt_site_logo" width="34" height="34" loading="eager"><span class="gh-logo__name">Samandari</span><span class="gh-logo__page" data-i18n="nav_resume">Resume</span></a>
+      <nav class="gh-tabs" id="navbar" data-i18n-aria-label="nav_primary_aria">
+        <div class="gh-tabs-inner">
+          <a href="index.html" class="gh-tab"><span data-i18n="gh_tab_overview">Overview</span></a>
+          <a href="projects.html" class="gh-tab"><span data-i18n="nav_projects">Projects</span></a>
+          <a href="resume.html" class="gh-tab is-active" aria-current="page"><span data-i18n="nav_resume">Resume</span><svg class="gh-tab-pulse" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path class="gh-tab-pulse__mask" d="M0 17H100"/><path d="M0 17H34l5-3 4 3h4l2 3 4-18 4 22 3-7h5l5-4 5 4H100"/></svg></a>
+          <a href="services.html" class="gh-tab"><span data-i18n="nav_services">Services</span></a>
+          <a href="contact.html" class="gh-tab"><span data-i18n="nav_contact">Contact</span></a>
+        </div>
+      </nav>
+      <input type="search" class="gh-search" data-i18n-placeholder="gh_search_placeholder" placeholder="Search" aria-label="Open command palette">
       <div class="gh-topbar-actions">
-        <button class="theme-toggle" id="themeToggle" type="button" data-i18n-title="theme_toggle_title" data-i18n-aria-label="theme_toggle_aria"><i class="bi bi-sun-fill" aria-hidden="true"></i></button>
-        <button class="lang-toggle" id="langToggle" type="button" data-i18n-title="lang_toggle_title">EN</button>
+        <button class="theme-toggle" id="themeToggle" type="button" data-i18n-title="theme_toggle_title" data-i18n-aria-label="theme_toggle_aria"><i class="bi bi-sun" aria-hidden="true"></i><span class="theme-toggle__label"></span></button>
+        <button class="lang-toggle" id="langToggle" type="button" data-i18n-title="lang_toggle_title"><span class="lang-toggle__option" data-lang="fr"><span class="lang-toggle__short">FR</span><span class="lang-toggle__long">Français</span></span><span class="lang-toggle__option" data-lang="en"><span class="lang-toggle__short">EN</span><span class="lang-toggle__long">English</span></span></button>
       </div>
-      <button class="mobile-nav-toggle d-lg-none bi bi-list" type="button" aria-expanded="false" aria-controls="navbar" data-i18n-aria-label="nav_mobile_menu_aria"></button>
+      <button class="mobile-nav-toggle bi bi-list" type="button" aria-expanded="false" aria-controls="navbar" data-i18n-aria-label="nav_mobile_menu_aria"></button>
     </div>
   </header>
 
-  <nav class="gh-tabs" id="navbar" data-i18n-aria-label="nav_primary_aria">
-    <div class="gh-tabs-inner">
-      <a href="index.html" class="gh-tab">
-        <i class="bi bi-book gh-tab-icon" aria-hidden="true"></i>
-        <span data-i18n="gh_tab_overview">Overview</span>
-      </a>
-      <a href="projects.html" class="gh-tab">
-        <i class="bi bi-kanban gh-tab-icon" aria-hidden="true"></i>
-        <span data-i18n="nav_projects">Projects</span>
-      </a>
-      <a href="resume.html" class="gh-tab is-active">
-        <i class="bi bi-file-earmark-text gh-tab-icon" aria-hidden="true"></i>
-        <span data-i18n="nav_resume">Resume</span>
-      </a>
-      <a href="services.html" class="gh-tab">
-        <i class="bi bi-briefcase gh-tab-icon" aria-hidden="true"></i>
-        <span data-i18n="nav_services">Services</span>
-      </a>
-      <a href="contact.html" class="gh-tab">
-        <i class="bi bi-envelope gh-tab-icon" aria-hidden="true"></i>
-        <span data-i18n="nav_contact">Contact</span>
-      </a>
-    </div>
-  </nav>
-
   <div class="gh-app">
-    <main id="main" class="gh-page">
-      <div class="container-lg gh-page-content resume py-4">
-        <h1 class="visually-hidden" data-i18n="resume_title">Resume</h1>
-        <div class="gh-readme-panel mb-4">
-          <div class="gh-readme-head">
-            <span class="gh-readme-title"><span>Sama-ndari</span> / <span data-i18n="resume_title">Resume</span><span class="text-secondary">.md</span></span>
+    <main id="main" class="portfolio-details pj resume-page">
+      <header class="pj-head">
+        <div class="pj-head__row">
+          <span class="pj-head__icon"><i class="bi bi-git" aria-hidden="true"></i></span>
+          <h1 class="pj-head__name"><span class="pj-head__owner">Sama-ndari /</span> <span data-i18n="resume_title">Resume</span></h1>
+          <div class="pj-head__actions">
+          <button type="button" class="gh-cta-btn gh-cta-btn--primary" data-media-open data-media-id="cv-fr"><i class="bi bi-file-earmark-text" aria-hidden="true"></i> <span data-i18n="resume_cv_fr">CV (FR)</span></button>
+          <button type="button" class="gh-cta-btn gh-cta-btn--outline" data-media-open data-media-id="cv-en"><i class="bi bi-translate" aria-hidden="true"></i> <span data-i18n="resume_cv_en">View CV (EN)</span></button>
+          </div>
+        </div>
+        <p class="path-lead">
+          <span><span data-i18n="resume_subtitle_1">From Full-Stack Development to</span> <strong data-i18n="resume_subtitle_ai">AI Architecture</strong> <span data-i18n="resume_subtitle_2">to founding</span>
+          <strong data-i18n="resume_subtitle_org">Ijwi ry'Ikirundi AI</strong><span data-i18n="resume_subtitle_3">, my journey is defined by building systems that solve real-world problems at scale, with a focus on low-resource language preservation and production-grade AI.</span></span>
+        </p>
+        <div class="pj-tabs" role="group" data-i18n-aria-label="resume_filter_aria">
+          <button type="button" class="pj-tab is-active" data-step-filter="all" aria-pressed="true"><i class="bi bi-git" aria-hidden="true"></i> <span data-i18n="resume_all">All</span> <span class="path-count">12</span></button>
+          <button type="button" class="pj-tab" data-step-filter="exp" aria-pressed="false"><i class="bi bi-briefcase" aria-hidden="true"></i> <span data-i18n="resume_experience">Professional Experience</span> <span class="path-count">4</span></button>
+          <button type="button" class="pj-tab" data-step-filter="edu" aria-pressed="false"><i class="bi bi-mortarboard" aria-hidden="true"></i> <span data-i18n="resume_education">Education</span> <span class="path-count">2</span></button>
+          <button type="button" class="pj-tab" data-step-filter="train" aria-pressed="false"><i class="bi bi-award" aria-hidden="true"></i> <span data-i18n="resume_training">Specialized Training & Technical Deep-Dives</span> <span class="path-count">4</span></button>
+          <button type="button" class="pj-tab" data-step-filter="pub" aria-pressed="false"><i class="bi bi-puzzle" aria-hidden="true"></i> <span data-i18n="resume_published">Published Extensions</span> <span class="path-count">2</span></button>
+        </div>
+      </header>
+
+      <div class="pj-grid">
+        <div class="pj-main">
+          <div class="gh-box">
+            <div class="gh-box__head"><i class="bi bi-clock-history" aria-hidden="true"></i> <strong data-i18n="resume_steps">12 steps on 3 branches</strong> <span data-i18n="resume_steps_order">From the latest to the first</span></div>
+            <ol class="path-list" id="resumeSteps">
+              <li class="path-step is-head" data-step-type="pub">
+                <div class="path-rail" aria-hidden="true"><i class="path-line path-line--2 is-software path-line--start"></i><span class="path-dot path-line--2 is-software"><i class="bi bi-puzzle" aria-hidden="true"></i></span></div>
+                <p class="path-date" data-i18n="resume_pub_1_period">Nov 2026</p>
+                <div class="path-body">
+                  <div class="path-head">
+                    <h2 data-i18n="resume_pub_1_title">ChatGPT Markdown Export</h2>
+                    <span class="path-branch is-software"><i class="bi bi-git" aria-hidden="true"></i> <span data-i18n="resume_branch_software">software</span></span>
+                    <span class="path-type" data-i18n="resume_type_pub">Published extension</span>
+                  </div>
+                  <p class="path-place" data-i18n="resume_pub_1_platform"><a href="https://marketplace.visualstudio.com/items?itemName=samandari.chatgpt-md-export-vscode" target="_blank" rel="noopener noreferrer">Visual Studio Code Marketplace</a> | <a href="https://open-vsx.org/extension/samandari/chatgpt-md-export-vscode" target="_blank" rel="noopener noreferrer">Open VSX</a> | <a href="https://github.com/Sama-ndari/chatgpt-md-export" target="_blank" rel="noopener noreferrer">Open source</a></p>
+                  <ul>
+                    <li data-i18n="resume_pub_1_li1">VS Code extension that exports a ChatGPT conversation to Markdown, HTML and its attachments, from a link or from the official data export archive.</li>
+                    <li data-i18n="resume_pub_1_li2">TypeScript monorepo sharing one core between the extension and a CLI; token kept in the OS keychain; released by GitHub Actions to the Visual Studio Marketplace and Open VSX through Trusted Publishing over OIDC, with no credential stored in the repository.</li>
+                  </ul>
+                </div>
+              </li>
+              <li class="path-step is-head is-current" data-step-type="exp">
+                <div class="path-rail" aria-hidden="true"><i class="path-line path-line--2 is-software"></i><i class="path-line path-line--3 is-ai path-line--start"></i><span class="path-dot path-line--3 is-ai"><i class="bi bi-briefcase" aria-hidden="true"></i></span></div>
+                <p class="path-date" data-i18n="resume_exp_1_period">Nov 2025 - Present</p>
+                <div class="path-body">
+                  <div class="path-head">
+                    <h2 data-i18n="resume_exp_1_title">Founder &amp; Technical Lead</h2>
+                    <span class="path-branch is-ai"><i class="bi bi-git" aria-hidden="true"></i> <span data-i18n="resume_branch_ai">ai</span></span>
+                    <span class="path-type" data-i18n="resume_type_exp">Experience</span>
+                  </div>
+                  <p class="path-place" data-i18n="resume_exp_1_company"><a href="https://github.com/Ijwi-ry-Ikirundi-AI" target="_blank">Ijwi ry'Ikirundi AI</a> | Remote</p>
+                  <ul>
+                    <li data-i18n="resume_exp_1_li1">Architected a full-stack data pipeline for low-resource language acquisition using Python, Hugging Face, and Git LFS.</li>
+                    <li data-i18n="resume_exp_1_li2">Designed a zero-cost serverless contribution platform using GitHub Pages and Google Apps Script (GAS) as a backend API.</li>
+                    <li data-i18n="resume_exp_1_li3">Managing a dataset of <span class="live-sentences">4,500</span>+ sentences and audio clips, implementing automated cleaning scripts (Pandas/RegEx) and CI/CD workflows.</li>
+                    <li data-i18n="resume_exp_1_li4">Leading a community of open-source contributors to preserve the Kirundi language for the AI era.</li>
+                  </ul>
+                </div>
+              </li>
+              <li class="path-step" data-step-type="train">
+                <div class="path-rail" aria-hidden="true"><i class="path-line path-line--2 is-software"></i><i class="path-line path-line--3 is-ai"></i><span class="path-dot path-line--3 is-ai"><i class="bi bi-award" aria-hidden="true"></i></span></div>
+                <p class="path-date">2025</p>
+                <div class="path-body">
+                  <div class="path-head">
+                    <h2 data-i18n="resume_train_1_title">Agentic AI Engineering</h2>
+                    <span class="path-branch is-ai"><i class="bi bi-git" aria-hidden="true"></i> <span data-i18n="resume_branch_ai">ai</span></span>
+                    <span class="path-type" data-i18n="resume_type_train">Training</span>
+                  </div>
+                  <p class="path-place" data-i18n="resume_train_1_sub"><a href="https://www.udemy.com/course/the-complete-agentic-ai-engineering-course/" target="_blank" rel="noopener noreferrer">Udemy · Ed Donner</a> · 6 weeks · OpenAI Agents SDK, CrewAI, LangGraph, AutoGen, MCP</p>
+                  <p data-i18n="resume_train_1_desc">Built production-style multi-agent systems and autonomous decision loops across hands-on projects, with focus on tool calling, state management, and <strong>MCP</strong>.</p>
+                  <ul>
+                    <li data-i18n="resume_train_1_li1">Built <strong><a href="https://github.com/Sama-ndari/dev-swarm-autonomous-agency" target="_blank" rel="noopener noreferrer">Dev Swarm</a></strong>: multi-agent coding team with Dockerized sandboxed execution.</li>
+                    <li data-i18n="resume_train_1_li2">Engineered <strong><a href="https://github.com/Sama-ndari/autonomous-sdr-agent" target="_blank" rel="noopener noreferrer">Autonomous SDR</a></strong>: self-healing sales agent that manages email threads and state.</li>
+                    <li data-i18n="resume_train_1_li3">Developed <strong><a href="https://github.com/Sama-ndari/ai-operations-manager-agent" target="_blank" rel="noopener noreferrer">AI Ops Manager</a></strong>: internal tool coordinating workflows inside Jupyter Notebooks.</li>
+                    <li data-i18n="resume_train_1_li4">Capstone: Autonomous Trading Floor with 4 AI trader agents, 6 MCP servers / 44+ tools, knowledge-graph memory, and a real-time Gradio dashboard.</li>
+                  </ul>
+                </div>
+              </li>
+              <li class="path-step" data-step-type="train">
+                <div class="path-rail" aria-hidden="true"><i class="path-line path-line--2 is-software"></i><i class="path-line path-line--3 is-ai"></i><span class="path-dot path-line--3 is-ai"><i class="bi bi-award" aria-hidden="true"></i></span></div>
+                <p class="path-date">2025</p>
+                <div class="path-body">
+                  <div class="path-head">
+                    <h2 data-i18n="resume_train_2_title">AI Engineer Bootcamp</h2>
+                    <span class="path-branch is-ai"><i class="bi bi-git" aria-hidden="true"></i> <span data-i18n="resume_branch_ai">ai</span></span>
+                    <span class="path-type" data-i18n="resume_type_train">Training</span>
+                  </div>
+                  <p class="path-place" data-i18n="resume_train_2_sub"><a href="https://www.udemy.com/course/the-ai-engineer-course-complete-ai-engineer-bootcamp/" target="_blank" rel="noopener noreferrer">Udemy · 365 Careers</a> · Python, NLP, LLMs, LangChain, Hugging Face</p>
+                  <p data-i18n="resume_train_2_desc">End-to-end AI engineering track: Python for NLP, Transformers and LLMs, LangChain apps, vector search with <strong>Pinecone</strong> (RAG), and speech-to-text with <strong>Whisper</strong>.</p>
+                </div>
+              </li>
+              <li class="path-step is-current" data-step-type="exp">
+                <div class="path-rail" aria-hidden="true"><i class="path-line path-line--2 is-software"></i><i class="path-line path-line--3 is-ai path-line--leave"></i><svg class="path-curve path-curve--2 is-ai" viewBox="0 0 30 64"><path pathLength="1" d="M28 0C28 38 2 26 2 64"/></svg><span class="path-dot path-line--3 is-ai"><i class="bi bi-briefcase" aria-hidden="true"></i></span></div>
+                <p class="path-date" data-i18n="resume_exp_2_period">Feb 2025 - Present</p>
+                <div class="path-body">
+                  <div class="path-head">
+                    <h2 data-i18n="resume_exp_2_title">AI Developer &amp; Software Engineer</h2>
+                    <span class="path-branch is-ai"><i class="bi bi-git" aria-hidden="true"></i> <span data-i18n="resume_branch_ai">ai</span></span>
+                    <span class="path-type" data-i18n="resume_type_exp">Experience</span>
+                  </div>
+                  <p class="path-place" data-i18n="resume_exp_2_company"><a href="https://waangu.com/" target="_blank">Asyst Resources LTD</a> | Bujumbura</p>
+                  <ul>
+                    <li data-i18n="resume_exp_2_li1">Working on AI initiatives, architecting intelligent solutions using <strong>Python, NestJS, FastAPI, Vector Databases, OpenAI, Swagger</strong></li>
+                    <li data-i18n="resume_exp_2_li2">Designing REST APIs and microservices for scalable backend infrastructure.</li>
+                    <li data-i18n="resume_exp_2_li3">Building advanced chatbots and AI assistants that integrate LLMs with backend systems for real-time conversational experiences.</li>
+                    <li data-i18n="resume_exp_2_li4">Developing AI-powered tools including interview simulators and intelligent automation systems.</li>
+                  </ul>
+                  <div class="path-docs">
+                    <button type="button" class="path-doc" data-media-open data-media-id="asyst-attestation"><span class="path-doc__pdf"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i></span><span data-i18n="resume_exp_2_proof">Service attestation</span><i class="bi bi-patch-check" aria-hidden="true"></i></button>
+                  </div>
+                </div>
+              </li>
+              <li class="path-step" data-step-type="pub">
+                <div class="path-rail" aria-hidden="true"><i class="path-line path-line--2 is-software"></i><span class="path-dot path-line--2 is-software"><i class="bi bi-puzzle" aria-hidden="true"></i></span></div>
+                <p class="path-date" data-i18n="resume_pub_2_period">2024</p>
+                <div class="path-body">
+                  <div class="path-head">
+                    <h2 data-i18n="resume_pub_2_title">Samandari Tasky</h2>
+                    <span class="path-branch is-software"><i class="bi bi-git" aria-hidden="true"></i> <span data-i18n="resume_branch_software">software</span></span>
+                    <span class="path-type" data-i18n="resume_type_pub">Published extension</span>
+                  </div>
+                  <p class="path-place" data-i18n="resume_pub_2_platform"><a href="https://addons.mozilla.org/en-US/firefox/addon/samandari-tasky/" target="_blank" rel="noopener noreferrer">Firefox Add-ons</a> | Chrome Web Store</p>
+                  <ul>
+                    <li data-i18n="resume_pub_2_li1">Browser extension for lightweight task management, built on the browser storage APIs with a custom interface.</li>
+                  </ul>
+                </div>
+              </li>
+              <li class="path-step" data-step-type="exp">
+                <div class="path-rail" aria-hidden="true"><i class="path-line path-line--2 is-software"></i><span class="path-dot path-line--2 is-software"><i class="bi bi-briefcase" aria-hidden="true"></i></span></div>
+                <p class="path-date" data-i18n="resume_exp_3_period">2022 - 2024</p>
+                <div class="path-body">
+                  <div class="path-head">
+                    <h2 data-i18n="resume_exp_3_title">Software Engineer (Full Stack)</h2>
+                    <span class="path-branch is-software"><i class="bi bi-git" aria-hidden="true"></i> <span data-i18n="resume_branch_software">software</span></span>
+                    <span class="path-type" data-i18n="resume_type_exp">Experience</span>
+                  </div>
+                  <p class="path-place" data-i18n="resume_exp_3_company">Freelance / Various Clients</p>
+                  <ul>
+                    <li data-i18n="resume_exp_3_li1">Developed robust web applications including <a href="https://ibanga.samandari.dev" target="_blank" rel="noopener noreferrer">Secure Chat Systems</a> and <a href="https://github.com/Sama-ndari/Task_Manager" target="_blank" rel="noopener noreferrer">Productivity Tools</a>.</li>
+                    <li data-i18n="resume_exp_3_li2"><strong>Election Management System:</strong> Architected a database solution for managing voter registers and election logbooks, improving data accuracy for local teams.</li>
+                    <li data-i18n="resume_exp_3_li3"><strong>Enterprise Invoicing:</strong> Created custom invoicing software ("Facturer") to streamline billing processes for local businesses.</li>
+                    <li data-i18n="resume_exp_3_li4">Developed and published browser extensions <a href="https://addons.mozilla.org/en-US/firefox/addon/samandari-tasky/">Chrome/Firefox Addon</a> for productivity and task management.</li>
+                  </ul>
+                </div>
+              </li>
+              <li class="path-step" data-step-type="edu">
+                <div class="path-rail" aria-hidden="true"><i class="path-line path-line--2 is-software"></i><span class="path-dot path-line--2 is-software"><i class="bi bi-mortarboard" aria-hidden="true"></i></span></div>
+                <p class="path-date">2021 - 2024</p>
+                <div class="path-body">
+                  <div class="path-head">
+                    <h2 data-i18n="resume_edu_1_title">Bachelor in Software Engineering</h2>
+                    <span class="path-branch is-software"><i class="bi bi-git" aria-hidden="true"></i> <span data-i18n="resume_branch_software">software</span></span>
+                    <span class="path-type" data-i18n="resume_type_edu">Education</span>
+                  </div>
+                  <p class="path-place" data-i18n="resume_edu_1_school">Lake Tanganyika University, Campus Kigobe, Bujumbura</p>
+                  <p data-i18n="resume_edu_1_desc">Completed with a focus on Software Architecture, Distributed Systems, and Advanced Database Management.</p>
+                </div>
+              </li>
+              <li class="path-step" data-step-type="train">
+                <div class="path-rail" aria-hidden="true"><i class="path-line path-line--2 is-software"></i><span class="path-dot path-line--2 is-software"><i class="bi bi-award" aria-hidden="true"></i></span></div>
+                <p class="path-date">2023</p>
+                <div class="path-body">
+                  <div class="path-head">
+                    <h2 data-i18n="resume_train_3_title">Embedded Systems</h2>
+                    <span class="path-branch is-software"><i class="bi bi-git" aria-hidden="true"></i> <span data-i18n="resume_branch_software">software</span></span>
+                    <span class="path-type" data-i18n="resume_type_train">Training</span>
+                  </div>
+                  <p class="path-place" data-i18n="resume_train_3_sub">TME Education</p>
+                  <p data-i18n="resume_train_3_desc">Earned a <a href="#" class="cert-inline-link" data-media-open data-media-id="embedded-systems">certificate<i class="bi bi-patch-check" aria-hidden="true"></i></a> in Embedded Systems, bridging software logic with hardware constraints.</p>
+                  <div class="path-docs">
+                    <button type="button" class="path-doc" data-media-open data-media-id="embedded-systems"><img src="assets/img/dossiers/es.webp" alt="" loading="lazy" width="52" height="40"><span data-i18n="resume_cert_es_title">Embedded Systems Certificate</span><i class="bi bi-patch-check" aria-hidden="true"></i></button>
+                  </div>
+                </div>
+              </li>
+              <li class="path-step" data-step-type="train">
+                <div class="path-rail" aria-hidden="true"><i class="path-line path-line--2 is-software path-line--leave"></i><svg class="path-curve path-curve--1 is-software" viewBox="0 0 30 64"><path pathLength="1" d="M28 0C28 38 2 26 2 64"/></svg><span class="path-dot path-line--2 is-software"><i class="bi bi-award" aria-hidden="true"></i></span></div>
+                <p class="path-date">2022</p>
+                <div class="path-body">
+                  <div class="path-head">
+                    <h2 data-i18n="resume_train_4_title">Leadership Training</h2>
+                    <span class="path-branch is-software"><i class="bi bi-git" aria-hidden="true"></i> <span data-i18n="resume_branch_software">software</span></span>
+                    <span class="path-type" data-i18n="resume_type_train">Training</span>
+                  </div>
+                  <p class="path-place" data-i18n="resume_train_4_sub">Africa Youth Leadership Forum</p>
+                  <p data-i18n="resume_train_4_desc">Earned a <a href="#" class="cert-inline-link" data-media-open data-media-id="leadership">certificate<i class="bi bi-patch-check" aria-hidden="true"></i></a> focused on team management, strategic vision, and community building.</p>
+                  <div class="path-docs">
+                    <button type="button" class="path-doc" data-media-open data-media-id="leadership"><img src="assets/img/dossiers/leadership.webp" alt="" loading="lazy" width="52" height="40"><span data-i18n="resume_cert_leadership_title">Leadership Training Certificate</span><i class="bi bi-patch-check" aria-hidden="true"></i></button>
+                  </div>
+                </div>
+              </li>
+              <li class="path-step is-head" data-step-type="exp">
+                <div class="path-rail" aria-hidden="true"><i class="path-line path-line--1 is-care"></i><span class="path-dot path-line--1 is-care"><i class="bi bi-briefcase" aria-hidden="true"></i></span></div>
+                <p class="path-date" data-i18n="resume_exp_4_period">2017 - 2021</p>
+                <div class="path-body">
+                  <div class="path-head">
+                    <h2 data-i18n="resume_exp_4_title">Medical Staff (A2 Nurse)</h2>
+                    <span class="path-branch is-care"><i class="bi bi-git" aria-hidden="true"></i> <span data-i18n="resume_branch_care">care</span></span>
+                    <span class="path-type" data-i18n="resume_type_exp">Experience</span>
+                  </div>
+                  <p class="path-place" data-i18n="resume_exp_4_company">Various Local Hospitals, Burundi</p>
+                  <ul>
+                    <li data-i18n="resume_exp_4_li1">Developed high-pressure decision-making skills in Emergency and Surgery departments.</li>
+                    <li data-i18n="resume_exp_4_li2">Managed patient care workflows, proving reliability and attention to detail in critical environments.</li>
+                  </ul>
+                </div>
+              </li>
+              <li class="path-step" data-step-type="edu">
+                <div class="path-rail" aria-hidden="true"><i class="path-line path-line--1 is-care path-line--end"></i><span class="path-dot path-line--1 is-care"><i class="bi bi-mortarboard" aria-hidden="true"></i></span></div>
+                <p class="path-date">2017 - 2021</p>
+                <div class="path-body">
+                  <div class="path-head">
+                    <h2 data-i18n="resume_edu_2_title">Diploma in Nursing</h2>
+                    <span class="path-branch is-care"><i class="bi bi-git" aria-hidden="true"></i> <span data-i18n="resume_branch_care">care</span></span>
+                    <span class="path-type" data-i18n="resume_type_edu">Education</span>
+                  </div>
+                  <p class="path-place" data-i18n="resume_edu_2_school">Ecole Paramedicale de Gitega, Gitega</p>
+                  <p data-i18n="resume_edu_2_desc">Graduated with <strong>Distinction</strong>. Gained critical thinking and crisis management skills through 20+ months of intensive clinical rotations in Emergency and Internal Medicine departments.</p>
+                  <div class="path-docs">
+                    <button type="button" class="path-doc" data-media-open data-media-id="diplome-etat"><img src="assets/img/dossiers/diplome-etat.webp" alt="" loading="lazy" width="52" height="40"><span data-i18n="resume_diploma_etat_title">State Nursing Diploma</span><i class="bi bi-patch-check" aria-hidden="true"></i></button>
+                    <button type="button" class="path-doc" data-media-open data-media-id="diplome-humanites"><img src="assets/img/dossiers/diplome-humanites-a2.webp" alt="" loading="lazy" width="52" height="40"><span data-i18n="resume_diploma_humanites_title">Humanities Diploma (A2)</span><i class="bi bi-patch-check" aria-hidden="true"></i></button>
+                  </div>
+                </div>
+              </li>
+            </ol>
           </div>
         </div>
 
-        <div class="section-title px-1">
-          <p class="mb-3">
-            <span data-i18n="resume_subtitle_1"></span> <strong data-i18n="resume_subtitle_ai"></strong> <span data-i18n="resume_subtitle_2"></span>
-            <strong data-i18n="resume_subtitle_org"></strong><span data-i18n="resume_subtitle_3"></span>
-          </p>
-          <div class="cv-downloads">
-            <button type="button" class="cv-badge cv-badge--primary" data-media-open data-media-id="cv-en">
-              <i class="bi bi-file-earmark-text" aria-hidden="true"></i> <span data-i18n="resume_cv_en">View CV (EN)</span>
-            </button>
-            <button type="button" class="cv-badge cv-badge--outline" data-media-open data-media-id="cv-fr">
-              <i class="bi bi-translate" aria-hidden="true"></i> <span data-i18n="resume_cv_fr">CV (FR)</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="row">
-          <div class="col-lg-6">
-            <h3 class="resume-title" data-i18n="resume_summary">Summary</h3>
-            <div class="resume-item pb-0">
-              <h4>Jules Cesar Junior Ndayisenga</h4>
-              <p><em data-i18n="resume_summary_text"></em></p>
-              <ul>
-                <li data-i18n="resume_li_address">Bujumbura, Burundi</li>
-                <li data-i18n="resume_li_phone">+257 77 568 903</li>
-                <li data-i18n="resume_li_email">cezaremardini10@gmail.com</li>
-              </ul>
+        <aside class="pj-aside" data-sticky-aside>
+          <section>
+            <h2 data-i18n="resume_summary">Summary</h2>
+            <p class="path-name">Jules Cesar Junior Ndayisenga</p>
+            <p class="path-summary" data-i18n="resume_summary_text"><strong>AI Engineer & Production Architect</strong> with <span class="it_experience"></span> years of experience. Founder of <a href="https://github.com/Ijwi-ry-Ikirundi-AI" target="_blank">Ijwi ry'Ikirundi AI</a>. Building AI infrastructure for African markets, from low-resource language preservation to offline-first production systems serving local businesses.</p>
+            <ul class="path-contact">
+              <li><i class="bi bi-geo-alt" aria-hidden="true"></i> <span data-i18n="resume_li_address">Bujumbura, Burundi</span></li>
+              <li><i class="bi bi-phone" aria-hidden="true"></i> <span data-i18n="resume_li_phone">+257 77 568 903</span></li>
+              <li><i class="bi bi-envelope" aria-hidden="true"></i> <span data-i18n="resume_li_email">cezaremardini10@gmail.com</span></li>
+            </ul>
+          </section>
+          <section>
+            <h2 data-i18n="resume_branches">Branches</h2>
+            <ul class="path-branches">
+              <li class="is-ai"><span data-i18n="resume_branch_ai">ai</span> <span class="path-branches__period" data-i18n="resume_branch_ai_period">since 2025</span><i class="path-branches__bar path-branches__bar--ai" aria-hidden="true"></i></li>
+              <li class="is-software"><span data-i18n="resume_branch_software">software</span> <span class="path-branches__period" data-i18n="resume_branch_software_period">since 2021</span><i class="path-branches__bar path-branches__bar--software" aria-hidden="true"></i></li>
+              <li class="is-care"><span data-i18n="resume_branch_care">care</span> <span class="path-branches__period" data-i18n="resume_branch_care_period">2017 to 2021</span><i class="path-branches__bar path-branches__bar--care" aria-hidden="true"></i></li>
+            </ul>
+            <p class="path-branches__scale" aria-hidden="true"><span>2017</span><span>2026</span></p>
+          </section>
+          <section>
+            <h2 data-i18n="resume_cv">CV</h2>
+            <div class="path-cvs">
+              <button type="button" data-media-open data-media-id="cv-fr"><img src="assets/img/portfolio/cv_fr.webp" alt="" loading="lazy" width="140" height="187"><span data-i18n="resume_cv_fr">CV (FR)</span></button>
+              <button type="button" data-media-open data-media-id="cv-en"><img src="assets/img/portfolio/cv_en.webp" alt="" loading="lazy" width="140" height="187"><span data-i18n="resume_cv_en">View CV (EN)</span></button>
             </div>
-
-            <h3 class="resume-title" data-i18n="resume_education">Education</h3>
-            <div class="resume-item">
-              <h4 data-i18n="resume_edu_1_title">Bachelor in Software Engineering</h4>
-              <h5>2021 - 2024</h5>
-              <p><em data-i18n="resume_edu_1_school"></em></p>
-              <p data-i18n="resume_edu_1_desc"></p>
-            </div>
-            <div class="resume-item">
-              <h4 data-i18n="resume_edu_2_title">Diploma in Nursing</h4>
-              <h5>2017 - 2021</h5>
-              <p><em data-i18n="resume_edu_2_school"></em></p>
-              <p data-i18n="resume_edu_2_desc">Graduated with <strong>Distinction</strong>. Gained critical thinking and crisis management skills through 20+ months of intensive clinical rotations in Emergency and Internal Medicine departments.<br><br><a href="#" class="cert-inline-link" data-media-open data-media-id="diplome-etat">State Diploma<i class="bi bi-patch-check" aria-hidden="true"></i></a> &middot; <a href="#" class="cert-inline-link" data-media-open data-media-id="diplome-humanites">Humanities Diploma<i class="bi bi-patch-check" aria-hidden="true"></i></a></p>
-            </div>
-
-            <h3 class="resume-title" data-i18n="resume_training">Specialized Training</h3>
-            <div class="resume-item">
-              <h4 data-i18n="resume_train_1_title">Agentic AI Engineering</h4>
-              <h5>2025</h5>
-              <p><em data-i18n="resume_train_1_sub"></em></p>
-              <p data-i18n="resume_train_1_desc"></p>
-              <ul>
-                <li data-i18n="resume_train_1_li1"></li>
-                <li data-i18n="resume_train_1_li2"></li>
-                <li data-i18n="resume_train_1_li3"></li>
-                <li data-i18n="resume_train_1_li4"></li>
-              </ul>
-            </div>
-            <div class="resume-item">
-              <h4 data-i18n="resume_train_2_title">AI Engineer Bootcamp 2025</h4>
-              <h5>2025</h5>
-              <p><em data-i18n="resume_train_2_sub"></em></p>
-              <p data-i18n="resume_train_2_desc"></p>
-            </div>
-            <div class="resume-item">
-              <h4 data-i18n="resume_train_3_title">Embedded Systems</h4>
-              <h5>2023</h5>
-              <p><em data-i18n="resume_train_3_sub"></em></p>
-              <p data-i18n="resume_train_3_desc"></p>
-            </div>
-            <div class="resume-item">
-              <h4 data-i18n="resume_train_4_title">Leadership Training</h4>
-              <h5>2022</h5>
-              <p><em data-i18n="resume_train_4_sub"></em></p>
-              <p data-i18n="resume_train_4_desc"></p>
-            </div>
-          </div>
-
-          <div class="col-lg-6">
-            <h3 class="resume-title" data-i18n="resume_experience">Professional Experience</h3>
-            <div class="resume-item">
-              <h4 data-i18n="resume_exp_1_title"></h4>
-              <h5 data-i18n="resume_exp_1_period"></h5>
-              <p><em data-i18n="resume_exp_1_company"></em></p>
-              <ul>
-                <li data-i18n="resume_exp_1_li1"></li>
-                <li data-i18n="resume_exp_1_li2"></li>
-                <li data-i18n="resume_exp_1_li3"></li>
-                <li data-i18n="resume_exp_1_li4"></li>
-              </ul>
-            </div>
-            <div class="resume-item">
-              <h4 data-i18n="resume_exp_2_title"></h4>
-              <h5 data-i18n="resume_exp_2_period"></h5>
-              <p><em data-i18n="resume_exp_2_company"></em></p>
-              <ul>
-                <li data-i18n="resume_exp_2_li1"></li>
-                <li data-i18n="resume_exp_2_li2"></li>
-                <li data-i18n="resume_exp_2_li3"></li>
-                <li data-i18n="resume_exp_2_li4"></li>
-              </ul>
-              <p data-i18n="resume_exp_2_proof"><a href="#" class="cert-inline-link" data-media-open data-media-id="asyst-attestation">Service attestation<i class="bi bi-patch-check" aria-hidden="true"></i></a></p>
-            </div>
-            <div class="resume-item">
-              <h4 data-i18n="resume_exp_3_title"></h4>
-              <h5 data-i18n="resume_exp_3_period"></h5>
-              <p><em data-i18n="resume_exp_3_company"></em></p>
-              <ul>
-                <li data-i18n="resume_exp_3_li1"></li>
-                <li data-i18n="resume_exp_3_li2"></li>
-                <li data-i18n="resume_exp_3_li3"></li>
-                <li data-i18n="resume_exp_3_li4"></li>
-              </ul>
-            </div>
-            <div class="resume-item">
-              <h4 data-i18n="resume_exp_4_title"></h4>
-              <h5 data-i18n="resume_exp_4_period"></h5>
-              <p><em data-i18n="resume_exp_4_company"></em></p>
-              <ul>
-                <li data-i18n="resume_exp_4_li1"></li>
-                <li data-i18n="resume_exp_4_li2"></li>
-              </ul>
-            </div>
-
-            <h3 class="resume-title" data-i18n="resume_published">Published Extensions</h3>
-            <div class="resume-item">
-              <h4 data-i18n="resume_pub_1_title"></h4>
-              <h5 data-i18n="resume_pub_1_period"></h5>
-              <p><em data-i18n="resume_pub_1_platform"></em></p>
-              <ul>
-                <li data-i18n="resume_pub_1_li1"></li>
-                <li data-i18n="resume_pub_1_li2"></li>
-              </ul>
-            </div>
-            <div class="resume-item">
-              <h4 data-i18n="resume_pub_2_title"></h4>
-              <h5 data-i18n="resume_pub_2_period"></h5>
-              <p><em data-i18n="resume_pub_2_platform"></em></p>
-              <ul>
-                <li data-i18n="resume_pub_2_li1"></li>
-              </ul>
-            </div>
-          </div>
-        </div>
+          </section>
+        </aside>
       </div>
     </main>
   </div>
 
-  <footer id="footer">
-    <div class="container">
-      <h3 data-i18n="footer_name">Jules Cesar Junior Ndayisenga</h3>
-      <p data-i18n="footer_quote">"The best way to predict the future…"</p>
-      <div class="social-links">
-        <a href="https://x.com/sama_ndari" data-i18n-aria-label="footer_aria_twitter" target="_blank" rel="noopener noreferrer"><i class="bi bi-twitter-x"></i></a>
-        <a href="https://www.reddit.com/user/Samandari_/" data-i18n-aria-label="footer_aria_reddit" target="_blank" rel="noopener noreferrer"><i class="bi bi-reddit"></i></a>
-        <a href="https://wa.me/+25777568903" data-i18n-aria-label="footer_aria_whatsapp" target="_blank" rel="noopener noreferrer"><i class="bi bi-whatsapp"></i></a>
-        <a href="https://www.linkedin.com/in/sama-ndari/" data-i18n-aria-label="footer_aria_linkedin" target="_blank" rel="noopener noreferrer"><i class="bi bi-linkedin"></i></a>
-        <a href="https://huggingface.co/samandari" data-i18n-aria-label="footer_aria_huggingface" target="_blank" rel="noopener noreferrer"><i class="bi bi-robot"></i></a>
-        <a href="https://github.com/Sama-ndari" data-i18n-aria-label="footer_aria_github" target="_blank" rel="noopener noreferrer"><i class="bi bi-github"></i></a>
-      </div>
-      <div class="copyright">&copy;<strong><span id="current_year"></span></strong></div>
-      <div class="credits" data-i18n="footer_designed">Designed by Samandari</div>
-    </div>
-  </footer>
 
   <dialog id="mediaViewer" class="media-viewer" aria-labelledby="mediaViewerTitle" data-i18n-aria-label="media_viewer_dialog_label">
     <div class="media-viewer__panel" role="document">
@@ -316,11 +392,14 @@
   <a href="#" class="back-to-top d-flex align-items-center justify-content-center" data-i18n-aria-label="nav_back_to_top_aria"><i class="bi bi-arrow-up-short" aria-hidden="true"></i></a>
 
   <script defer src="assets/vendor/aos/aos.js"></script>
-  <script defer src="assets/vendor/typed.js/typed.umd.js"></script>
   <script defer src="assets/js/cert-viewer.js"></script>
   <script defer src="assets/js/command-palette.js"></script>
   <script defer src="assets/js/ux-shell.js"></script>
+  <script defer src="assets/js/site-footer.js"></script>
   <script defer src="assets/js/main.js"></script>
+  <script defer src="assets/js/motion.js"></script>
+  <script defer src="assets/js/sticky-aside.js"></script>
+  <script defer src="assets/js/resume-page.js"></script>
 
   <script defer src="assets/js/clone-launcher.js"></script>
 </body>

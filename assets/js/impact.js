@@ -21,13 +21,17 @@
   function setImpactMetric(root, selector, val) {
     var el = root.querySelector(selector);
     if (!el) return;
-    el.classList.remove("is-loading");
     if (val === null || val === undefined || val === "") {
+      el.classList.remove("is-loading");
       el.textContent = "\u2014";
       return;
     }
-    el.textContent =
-      typeof val === "number" ? val.toLocaleString(impactLocaleBcp47()) : String(val);
+    window.SamaMotion.whenSeen([el], function () {
+      el.classList.remove("is-loading");
+      window.SamaMotion.countUp(el, val, function (n) {
+        return n.toLocaleString(impactLocaleBcp47());
+      });
+    });
   }
 
   function markImpactMetricsLoading(root) {
@@ -226,6 +230,7 @@
         else {
           var lv = Math.min(4, Math.max(0, cell.level | 0));
           div.classList.add("impact-cell--l" + lv);
+          div.style.setProperty("--week", c);
           div.setAttribute("title", cellTooltip(cell));
         }
         mount.appendChild(div);
@@ -348,6 +353,7 @@
     if (!nav) return;
     var yEnd = new Date().getFullYear();
     buildYearNav(nav, root, yEnd);
+    window.SamaMotion.revealOnce([document.getElementById("impactGridMount")]);
     loadHeatmapYear(root, yEnd, nav);
   };
 })();

@@ -30,134 +30,682 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="dns-prefetch" href="https://fonts.gstatic.com">
-  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
   <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
   <link rel="preload" as="style" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"></noscript>
   <link href="assets/css/style.css" rel="stylesheet">
-  <link href="assets/css/featured.css" rel="stylesheet">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.samandari.dev/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://www.samandari.dev/projects.html"}]}
   </script>
   <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/i18n-pages.js"></script>
   <script>applyI18nHead();</script>
 </head>
 <body>
   <a href="#main" class="skip-to-content" data-i18n="skip_to_content">Skip to content</a>
-  <header class="gh-topbar"><div class="gh-topbar-inner"><a href="index.html" class="gh-logo" data-i18n-title="gh_logo_home"><img src="assets/img/icon.png" alt="" data-i18n-alt="img_alt_site_logo" width="32" height="32" loading="eager"></a><div class="gh-breadcrumb"><span class="gh-crumb-user">Sama-ndari</span></div><input type="search" class="gh-search" data-i18n-placeholder="gh_search_placeholder" aria-label="Open command palette"><div class="gh-topbar-actions"><button class="theme-toggle" id="themeToggle" type="button" data-i18n-title="theme_toggle_title" data-i18n-aria-label="theme_toggle_aria"><i class="bi bi-sun-fill" aria-hidden="true"></i></button><button class="lang-toggle" id="langToggle" type="button" data-i18n-title="lang_toggle_title">EN</button></div><button class="mobile-nav-toggle d-lg-none bi bi-list" type="button" aria-expanded="false" aria-controls="navbar" data-i18n-aria-label="nav_mobile_menu_aria"></button></div></header>
-  <nav class="gh-tabs" id="navbar" data-i18n-aria-label="nav_primary_aria"><div class="gh-tabs-inner"><a href="index.html" class="gh-tab"><i class="bi bi-book gh-tab-icon" aria-hidden="true"></i><span data-i18n="gh_tab_overview"></span></a><a href="projects.html" class="gh-tab is-active"><i class="bi bi-kanban gh-tab-icon" aria-hidden="true"></i><span data-i18n="nav_projects"></span></a><a href="resume.html" class="gh-tab"><i class="bi bi-file-earmark-text gh-tab-icon" aria-hidden="true"></i><span data-i18n="nav_resume"></span></a><a href="services.html" class="gh-tab"><i class="bi bi-briefcase gh-tab-icon" aria-hidden="true"></i><span data-i18n="nav_services"></span></a><a href="contact.html" class="gh-tab"><i class="bi bi-envelope gh-tab-icon" aria-hidden="true"></i><span data-i18n="nav_contact"></span></a></div></nav>
+  <header class="gh-topbar">
+    <div class="gh-topbar-inner container-lg">
+      <a href="index.html" class="gh-logo" data-i18n-title="gh_logo_home"><img src="assets/img/icon.png" alt="" data-i18n-alt="img_alt_site_logo" width="34" height="34" loading="eager"><span class="gh-logo__name">Samandari</span><span class="gh-logo__page" data-i18n="nav_projects">Projects</span></a>
+      <nav class="gh-tabs" id="navbar" data-i18n-aria-label="nav_primary_aria">
+        <div class="gh-tabs-inner">
+          <a href="index.html" class="gh-tab"><span data-i18n="gh_tab_overview">Overview</span></a>
+          <a href="projects.html" class="gh-tab is-active" aria-current="page"><span data-i18n="nav_projects">Projects</span><svg class="gh-tab-pulse" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path class="gh-tab-pulse__mask" d="M0 17H100"/><path d="M0 17H34l5-3 4 3h4l2 3 4-18 4 22 3-7h5l5-4 5 4H100"/></svg></a>
+          <a href="resume.html" class="gh-tab"><span data-i18n="nav_resume">Resume</span></a>
+          <a href="services.html" class="gh-tab"><span data-i18n="nav_services">Services</span></a>
+          <a href="contact.html" class="gh-tab"><span data-i18n="nav_contact">Contact</span></a>
+        </div>
+      </nav>
+      <input type="search" class="gh-search" data-i18n-placeholder="gh_search_placeholder" placeholder="Search" aria-label="Open command palette">
+      <div class="gh-topbar-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" data-i18n-title="theme_toggle_title" data-i18n-aria-label="theme_toggle_aria"><i class="bi bi-sun" aria-hidden="true"></i><span class="theme-toggle__label"></span></button>
+        <button class="lang-toggle" id="langToggle" type="button" data-i18n-title="lang_toggle_title"><span class="lang-toggle__option" data-lang="fr"><span class="lang-toggle__short">FR</span><span class="lang-toggle__long">Français</span></span><span class="lang-toggle__option" data-lang="en"><span class="lang-toggle__short">EN</span><span class="lang-toggle__long">English</span></span></button>
+      </div>
+      <button class="mobile-nav-toggle bi bi-list" type="button" aria-expanded="false" aria-controls="navbar" data-i18n-aria-label="nav_mobile_menu_aria"></button>
+    </div>
+  </header>
   <div class="gh-app">
     <main id="main" class="gh-page">
       <div class="container-lg">
         <div class="row gh-profile-grid">
-          <aside class="d-none d-lg-block col-lg-3 gh-sidebar">
-            <div class="gh-sidebar-card">
-              <div class="gh-avatar-wrap">
-                <img src="assets/img/profile-img.webp" class="gh-avatar img-fluid" alt="Jules Cesar Junior Ndayisenga" width="260" height="260" fetchpriority="high" decoding="async">
-                <span class="gh-avatar-tag gh-avatar-tag--flag" data-i18n-aria-label="gh_avatar_flag_aria" role="img"><img class="gh-avatar-tag__img" src="assets/img/flag.webp" alt="" width="40" height="40" loading="lazy" decoding="async"></span>
-              </div>
-              <h2 class="gh-sidebar-name" data-i18n-text="gh_sidebar_display_name">Samandari</h2>
-              <p class="gh-sidebar-handle" data-i18n-text="gh_sidebar_username">Sama-ndari</p>
-              <p class="gh-sidebar-bio" data-i18n="gh_sidebar_bio">From emergency medicine to AI infrastructure for Africa's invisible languages.</p>
-              <a href="https://github.com/Sama-ndari" class="gh-btn-readme" target="_blank" rel="noopener noreferrer" data-i18n-text="gh_btn_github">GitHub</a>
-              <div class="gh-sidebar-meta">
-                <div><i class="bi bi-reddit me-1"></i><a href="https://www.reddit.com/user/Samandari_/" target="_blank" rel="noopener noreferrer" data-i18n-text="gh_link_reddit">Reddit</a></div>
-                <div><i class="bi bi-linkedin me-1"></i><a href="https://www.linkedin.com/in/sama-ndari/" target="_blank" rel="noopener noreferrer" data-i18n-text="gh_link_linkedin">LinkedIn</a></div>
-                <div><i class="bi bi-robot me-1"></i><a href="https://huggingface.co/samandari" target="_blank" rel="noopener noreferrer" data-i18n-text="gh_link_huggingface">Hugging Face</a></div>
-              </div>
-              <div class="gh-sidebar-section">
-                <h3 data-i18n="gh_achievements_title">Achievements</h3>
-                <div class="gh-achievement-list">
-                  <a href="https://apps.samandari.dev/" class="gh-achievement-app" target="_blank" rel="noopener noreferrer" data-i18n-title="gh_achievement_sama_apps" title="SamaApps">
-                    <div class="gh-achievement-icon-wrap">
-                      <img class="gh-achievement-badge" src="assets/img/portfolio/mobile/og.webp" alt="" data-i18n-alt="img_alt_achievement_esama" loading="lazy" width="56" height="56">
-                      <span class="gh-achievement-count" data-i18n="gh_sama_apps_count">+<span class="sama-apps-catalog-badge">10</span></span>
-                    </div>
-                    <span class="gh-achievement-label" data-i18n="gh_achievement_sama_apps">SamaApps</span>
-                  </a>
-                  <a href="https://web.samandari.dev/" class="gh-achievement-app" target="_blank" rel="noopener noreferrer" data-i18n-title="gh_achievement_sama_web" title="SamaWeb">
-                    <div class="gh-achievement-icon-wrap">
-                      <img class="gh-achievement-badge" src="assets/img/portfolio/web/og.webp" alt="" data-i18n-alt="img_alt_achievement_sama_web" loading="lazy" width="56" height="56">
-                      <span class="gh-achievement-count" data-i18n="gh_sama_web_sites">+<span class="sama-web-site-badge">5</span></span>
-                    </div>
-                    <span class="gh-achievement-label" data-i18n="gh_achievement_sama_web">SamaWeb</span>
-                  </a>
-              
+          <aside class="d-none d-lg-block col-lg-3 gh-sidebar" data-sticky-aside>
+            <div class="projects-side">
+              <div class="projects-side__me">
+                <div class="projects-side__photo">
+                  <img src="assets/img/profile-img.webp" alt="Jules Cesar Junior Ndayisenga" width="64" height="64" decoding="async">
+                  <span role="img" data-i18n-aria-label="gh_avatar_flag_aria"><img src="assets/img/flag.webp" alt="" width="24" height="24" decoding="async"></span>
+                </div>
+                <div>
+                  <h2 data-i18n-text="gh_sidebar_display_name">Samandari</h2>
+                  <p data-i18n-text="gh_sidebar_username">Sama-ndari</p>
                 </div>
               </div>
-              <div class="gh-sidebar-section">
-                <h3 data-i18n="gh_orgs_title">Organizations</h3>
-                <a href="https://github.com/Ijwi-ry-Ikirundi-AI" target="_blank" rel="noopener noreferrer" class="gh-org-item">
-                  <img src="https://raw.githubusercontent.com/Sama-ndari/kirundi-contribution-app/main/static/icon.png" alt="" data-i18n-alt="img_alt_org_kirundi" class="gh-org-icon" loading="lazy" width="32" height="32">
-                  <span data-i18n="gh_org_ijwi">Ijwi ry'Ikirundi AI</span>
-                </a>
-                <a href="https://waangu.com/" target="_blank" rel="noopener noreferrer" class="gh-org-item">
-                  <span class="gh-org-fallback" aria-hidden="true">A</span>
-                  <span data-i18n="gh_org_asyst">Asyst Ressources Ltd.</span>
-                </a>
+              <p class="projects-side__bio" data-i18n="gh_sidebar_bio">From emergency medicine to AI infrastructure for Africa's invisible languages.</p>
+              <div class="projects-side__links">
+                <a href="https://github.com/Sama-ndari" target="_blank" rel="noopener noreferrer"><i class="bi bi-github" aria-hidden="true"></i><span data-i18n-text="gh_btn_github">GitHub</span></a>
+                <a href="https://www.reddit.com/user/Samandari_/" target="_blank" rel="noopener noreferrer" data-i18n-aria-label="gh_link_reddit" data-i18n-title="gh_link_reddit"><i class="bi bi-reddit" aria-hidden="true"></i></a>
+                <a href="https://www.linkedin.com/in/sama-ndari/" target="_blank" rel="noopener noreferrer" data-i18n-aria-label="gh_link_linkedin" data-i18n-title="gh_link_linkedin"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
+                <a href="https://huggingface.co/samandari" target="_blank" rel="noopener noreferrer" data-i18n-aria-label="gh_link_huggingface" data-i18n-title="gh_link_huggingface"><i class="bi bi-robot" aria-hidden="true"></i></a>
               </div>
+              <section>
+                <h3 data-i18n="repo_state_title"></h3>
+                <div class="projects-side__status" data-filter="status">
+                  <button type="button" data-value="All" aria-pressed="true"><i class="bi bi-grid" aria-hidden="true"></i><span data-i18n="repo_state_all"></span><b></b></button>
+                  <button type="button" data-value="flagship" aria-pressed="false"><i class="bi bi-star" aria-hidden="true"></i><span data-i18n="repo_state_flagship"></span><b></b></button>
+                  <button type="button" data-value="deployed" aria-pressed="false"><i class="bi bi-rocket-takeoff" aria-hidden="true"></i><span data-i18n="repo_state_deployed"></span><b></b></button>
+                  <button type="button" data-value="revenue" aria-pressed="false"><i class="bi bi-credit-card" aria-hidden="true"></i><span data-i18n="repo_state_revenue"></span><b></b></button>
+                  <button type="button" data-value="dev" aria-pressed="false"><i class="bi bi-hammer" aria-hidden="true"></i><span data-i18n="repo_state_dev"></span><b></b></button>
+                  <button type="button" data-value="research" aria-pressed="false"><i class="bi bi-search" aria-hidden="true"></i><span data-i18n="repo_state_research"></span><b></b></button>
+                  <button type="button" data-value="learning" aria-pressed="false"><i class="bi bi-mortarboard" aria-hidden="true"></i><span data-i18n="repo_state_learning"></span><b></b></button>
+                </div>
+              </section>
+              <section>
+                <h3 data-i18n="repo_languages_title"></h3>
+                <div class="projects-side__bar" aria-hidden="true"><i class="repo-lang" data-lang="Python"></i><i class="repo-lang" data-lang="Dart"></i><i class="repo-lang" data-lang="TypeScript"></i><i class="repo-lang" data-lang="JavaScript"></i></div>
+                <div class="projects-side__languages" data-filter="language">
+                  <button type="button" data-value="Python" aria-pressed="false"><i class="repo-lang" data-lang="Python" aria-hidden="true"></i><span data-i18n="code_lang_python"></span><b></b></button>
+                  <button type="button" data-value="Dart" aria-pressed="false"><i class="repo-lang" data-lang="Dart" aria-hidden="true"></i><span data-i18n="code_lang_dart"></span><b></b></button>
+                  <button type="button" data-value="TypeScript" aria-pressed="false"><i class="repo-lang" data-lang="TypeScript" aria-hidden="true"></i><span data-i18n="code_lang_typescript"></span><b></b></button>
+                  <button type="button" data-value="JavaScript" aria-pressed="false"><i class="repo-lang" data-lang="JavaScript" aria-hidden="true"></i><span data-i18n="code_lang_javascript"></span><b></b></button>
+                </div>
+              </section>
+              <section>
+                <h3 data-i18n="gh_achievements_title">Achievements</h3>
+                <div class="projects-side__awards">
+                  <a href="https://apps.samandari.dev/" class="projects-side__item" target="_blank" rel="noopener noreferrer"><img src="assets/img/portfolio/mobile/og.webp" alt="" loading="lazy" width="32" height="32"><span><span data-i18n="gh_achievement_sama_apps">SamaApps</span><small data-i18n="side_apps_count"></small></span></a>
+                  <a href="https://web.samandari.dev/" class="projects-side__item" target="_blank" rel="noopener noreferrer"><img src="assets/img/portfolio/web/og.webp" alt="" loading="lazy" width="32" height="32"><span><span data-i18n="gh_achievement_sama_web">SamaWeb</span><small data-i18n="side_sites_count"></small></span></a>
+                </div>
+              </section>
+              <section>
+                <h3 data-i18n="gh_orgs_title">Organizations</h3>
+                <a href="https://github.com/Ijwi-ry-Ikirundi-AI" target="_blank" rel="noopener noreferrer" class="projects-side__item"><img src="https://raw.githubusercontent.com/Sama-ndari/kirundi-contribution-app/main/static/icon.png" alt="" loading="lazy" width="32" height="32"><span data-i18n="gh_org_ijwi">Ijwi ry'Ikirundi AI</span></a>
+                <a href="https://waangu.com/" target="_blank" rel="noopener noreferrer" class="projects-side__item"><span class="projects-side__letter" aria-hidden="true">A</span><span data-i18n="gh_org_asyst">Asyst Ressources Ltd.</span></a>
+              </section>
             </div>
           </aside>
           <div class="col-12 col-lg-9 gh-main">
-            <section id="projects">
-              <div class="container-lg" data-aos="fade-up">
-                <div class="section-title"><h2 data-i18n="projects_title"></h2><p data-i18n="projects_subtitle"></p></div>
-                <div class="gh-repo-toolbar">
-                  <input type="search" class="gh-repo-search" data-i18n-placeholder="repo_search_placeholder">
-                  <div class="gh-repo-dropdown" data-filter-kind="type">
-                    <button type="button" class="gh-repo-filter" data-i18n-text="repo_filter_type">Type</button>
-                    <div class="gh-repo-menu">
-                      <button type="button" data-value="All" data-i18n-text="repo_filter_value_all">All</button>
-                      <button type="button" data-value="AI" data-i18n-text="repo_filter_type_ai">AI</button>
-                      <button type="button" data-value="Mobile" data-i18n-text="repo_filter_type_mobile">Mobile</button>
-                      <button type="button" data-value="Web" data-i18n-text="repo_filter_type_web">Web</button>
-                    </div>
+            <section class="repo-page" id="projects">
+              <h1 class="visually-hidden" data-i18n="projects_title"></h1>
+              <p class="repo-page__intro" data-i18n="projects_subtitle"></p>
+              <div class="repo-toolbar">
+                <input type="search" class="repo-search" id="repoSearch" data-i18n-placeholder="repo_search_placeholder" data-i18n-aria-label="repo_search_placeholder">
+                <div class="repo-menu-wrap">
+                  <button type="button" class="repo-btn" data-menu-toggle aria-expanded="false"><span data-i18n="repo_filter_type"></span><i class="bi bi-caret-down-fill" aria-hidden="true"></i></button>
+                  <div class="repo-menu" data-filter="type">
+                    <button type="button" data-value="All" aria-pressed="true" data-i18n="repo_filter_value_all"></button>
+                    <button type="button" data-value="AI" aria-pressed="false" data-i18n="repo_filter_type_ai"></button>
+                    <button type="button" data-value="Mobile" aria-pressed="false" data-i18n="repo_filter_type_mobile"></button>
+                    <button type="button" data-value="Web" aria-pressed="false" data-i18n="repo_filter_type_web"></button>
                   </div>
-                  <div class="gh-repo-dropdown" data-filter-kind="language">
-                    <button type="button" class="gh-repo-filter" data-i18n-text="repo_filter_language">Language</button>
-                    <div class="gh-repo-menu">
-                      <button type="button" data-value="All" data-i18n-text="repo_filter_value_all">All</button>
-                      <button type="button" data-value="Python" data-i18n-text="code_lang_python">Python</button>
-                      <button type="button" data-value="Dart" data-i18n-text="code_lang_dart">Dart</button>
-                      <button type="button" data-value="TypeScript" data-i18n-text="code_lang_typescript">TypeScript</button>
-                      <button type="button" data-value="JavaScript" data-i18n-text="code_lang_javascript">JavaScript</button>
-                    </div>
-                  </div>
-                  <div class="gh-repo-dropdown" data-filter-kind="sort">
-                    <button type="button" class="gh-repo-filter" data-i18n-text="repo_filter_sort">Sort</button>
-                    <div class="gh-repo-menu">
-                      <button type="button" data-value="Updated" data-i18n-text="repo_sort_updated">Updated</button>
-                      <button type="button" data-value="Name" data-i18n-text="repo_sort_name">Name</button>
-                    </div>
-                  </div>
-                  <button type="button" class="gh-repo-new" id="repoNewBtn" data-i18n="repo_new" data-i18n-aria-label="repo_new">New</button>
                 </div>
-                <div class="portfolio-container">
-            <div class="portfolio-item col-12"><div class="project-card"><div class="project-card__body"><span class="project-card__category" data-i18n="proj_kirundi_cat"></span><h4 class="project-card__title" data-i18n="proj_kirundi_title"></h4><p class="project-card__desc" data-i18n="proj_kirundi_desc"></p><div class="project-card__actions"><a href="portfolio/ai/kirundi/details.html" class="btn-action btn-action--primary portfolio-details-lightbox" data-glightbox="type: external"><span data-i18n="projects_details"></span></a><a href="portfolio/ai/kirundi/case-study.html" class="btn-action btn-action--ghost"><span data-i18n="projects_case_study"></span></a><a href="portfolio/ai/kirundi/architecture.html" class="btn-action btn-action--ghost"><span data-i18n="projects_architecture"></span></a><a href="portfolio/ai/kirundi/fellowship.html" class="btn-action btn-action--ghost"><span data-i18n="projects_fellowship"></span></a><a href="https://huggingface.co/datasets/Ijwi-ry-Ikirundi-AI/Kirundi_Open_Speech_Dataset" target="_blank" rel="noopener noreferrer" class="btn-action btn-action--ghost"><span data-i18n="projects_dataset"></span></a></div></div></div></div>
-            <div class="portfolio-item col-12"><div class="project-card"><div class="project-card__body"><span class="project-card__category" data-i18n="proj_esama_cat"></span><h4 class="project-card__title" data-i18n="proj_esama_title"></h4><p class="project-card__desc" data-i18n="proj_esama_desc"></p><div class="project-card__actions"><a href="https://apps.samandari.dev/app.html?id=esama" target="_blank" rel="noopener noreferrer" class="btn-action btn-action--primary"><span data-i18n="projects_details"></span></a><a href="portfolio/mobile/esama/case-study.html" class="btn-action btn-action--ghost"><span data-i18n="projects_case_study"></span></a><a href="https://play.google.com/store/apps/details?id=dev.samandari.esama" target="_blank" rel="noopener noreferrer" class="btn-action btn-action--demo"><i class="bi bi-google-play" aria-hidden="true"></i><span data-i18n="projects_play_store"></span></a></div></div></div></div>
-            <div class="portfolio-item col-12"><div class="project-card"><div class="project-card__body"><span class="project-card__category" data-i18n="proj_tasky_cat"></span><h4 class="project-card__title" data-i18n="proj_tasky_title"></h4><p class="project-card__desc" data-i18n="proj_tasky_desc"></p><div class="project-card__actions"><a href="portfolio/app/extension/details.html" class="btn-action btn-action--primary portfolio-details-lightbox" data-glightbox="type: external"><span data-i18n="projects_details"></span></a></div></div></div></div>
-            <div class="portfolio-item col-12"><div class="project-card"><div class="project-card__body"><span class="project-card__category" data-i18n="proj_samakod_cat"></span><h4 class="project-card__title" data-i18n="proj_samakod_title"></h4><p class="project-card__desc" data-i18n="proj_samakod_desc"></p><div class="project-card__actions"><a href="https://www.samandari.dev/samakod/" target="_blank" rel="noopener noreferrer" class="btn-action btn-action--primary"><span data-i18n="projects_demo"></span></a><a href="https://github.com/Sama-ndari/samakod" target="_blank" rel="noopener noreferrer" class="btn-action btn-action--ghost"><span data-i18n="projects_code"></span></a></div></div></div></div>
-            <div class="portfolio-item col-12"><div class="project-card"><div class="project-card__body"><span class="project-card__category" data-i18n="proj_dropcode_cat"></span><h4 class="project-card__title" data-i18n="proj_dropcode_title"></h4><p class="project-card__desc" data-i18n="proj_dropcode_desc"></p><div class="project-card__actions"><a href="https://www.samandari.dev/dropcode/" target="_blank" rel="noopener noreferrer" class="btn-action btn-action--primary"><span data-i18n="projects_demo"></span></a><a href="https://github.com/Sama-ndari/dropcode" target="_blank" rel="noopener noreferrer" class="btn-action btn-action--ghost"><span data-i18n="projects_code"></span></a></div></div></div></div>
-            <div class="portfolio-item col-12"><div class="project-card"><div class="project-card__body"><span class="project-card__category" data-i18n="proj_chatgptmd_cat"></span><h4 class="project-card__title" data-i18n="proj_chatgptmd_title"></h4><p class="project-card__desc" data-i18n="proj_chatgptmd_desc"></p><div class="project-card__actions"><a href="https://marketplace.visualstudio.com/items?itemName=samandari.chatgpt-md-export-vscode" target="_blank" rel="noopener noreferrer" class="btn-action btn-action--primary"><i class="bi bi-plugin" aria-hidden="true"></i><span data-i18n="projects_vscode"></span></a><a href="https://open-vsx.org/extension/samandari/chatgpt-md-export-vscode" target="_blank" rel="noopener noreferrer" class="btn-action btn-action--ghost"><span data-i18n="projects_openvsx"></span></a><a href="https://github.com/Sama-ndari/chatgpt-md-export" target="_blank" rel="noopener noreferrer" class="btn-action btn-action--ghost"><span data-i18n="projects_code"></span></a></div></div></div></div>
-            <div class="portfolio-item col-12"><div class="project-card"><div class="project-card__body"><span class="project-card__category" data-i18n="proj_velora_cat"></span><h4 class="project-card__title" data-i18n="proj_velora_title"></h4><p class="project-card__desc" data-i18n="proj_velora_desc"></p><div class="project-card__actions"><a href="https://apps.samandari.dev/app.html?id=velora" target="_blank" rel="noopener noreferrer" class="btn-action btn-action--primary"><span data-i18n="projects_details"></span></a><a href="portfolio/mobile/velora/case-study.html" class="btn-action btn-action--ghost"><span data-i18n="projects_case_study"></span></a><a href="https://play.google.com/store/apps/details?id=dev.samandari.velora" target="_blank" rel="noopener noreferrer" class="btn-action btn-action--demo"><i class="bi bi-google-play" aria-hidden="true"></i><span data-i18n="projects_play_store"></span></a></div></div></div></div>
-            <div class="portfolio-item col-12"><div class="project-card"><div class="project-card__body"><span class="project-card__category" data-i18n="proj_fabwash_cat"></span><h4 class="project-card__title" data-i18n="proj_fabwash_title"></h4><p class="project-card__desc" data-i18n="proj_fabwash_desc"></p><div class="project-card__actions"><a href="https://apps.samandari.dev/app.html?id=fabwash" target="_blank" rel="noopener noreferrer" class="btn-action btn-action--primary"><span data-i18n="projects_details"></span></a></div></div></div></div>
-            <div class="portfolio-item col-12"><div class="project-card"><div class="project-card__body"><span class="project-card__category" data-i18n="proj_contrib_cat"></span><h4 class="project-card__title" data-i18n="proj_contrib_title"></h4><p class="project-card__desc" data-i18n="proj_contrib_desc"></p><div class="project-card__actions"><a href="https://www.samandari.dev/kirundi-contribution-app/" target="_blank" rel="noopener noreferrer" class="btn-action btn-action--demo"><span data-i18n="projects_try_app"></span></a></div></div></div></div>
-            <div class="portfolio-item col-12"><div class="project-card"><div class="project-card__body"><span class="project-card__category" data-i18n="proj_langid_cat"></span><h4 class="project-card__title" data-i18n="proj_langid_title"></h4><p class="project-card__desc" data-i18n="proj_langid_desc"></p><div class="project-card__actions"><a href="portfolio/ai/burundi-lang-id/details.html" class="btn-action btn-action--primary portfolio-details-lightbox" data-glightbox="type: external"><span data-i18n="projects_details"></span></a><a href="https://huggingface.co/spaces/samandari/burundi-lang-id" target="_blank" rel="noopener noreferrer" class="btn-action btn-action--demo"><span data-i18n="projects_demo"></span></a></div></div></div></div>
-            <div class="portfolio-item col-12"><div class="project-card"><div class="project-card__body"><span class="project-card__category" data-i18n="proj_bball_cat"></span><h4 class="project-card__title" data-i18n="proj_bball_title"></h4><p class="project-card__desc" data-i18n="proj_bball_desc"></p><div class="project-card__actions"><a href="https://github.com/Sama-ndari/bballcoach" target="_blank" rel="noopener noreferrer" class="btn-action btn-action--primary"><span data-i18n="projects_code"></span></a></div></div></div></div>
-            <div class="portfolio-item col-12"><div class="project-card"><div class="project-card__body"><span class="project-card__category" data-i18n="proj_notifspy_cat"></span><h4 class="project-card__title" data-i18n="proj_notifspy_title"></h4><p class="project-card__desc" data-i18n="proj_notifspy_desc"></p><div class="project-card__actions"><a href="https://apps.samandari.dev/app.html?id=notifspy" target="_blank" rel="noopener noreferrer" class="btn-action btn-action--primary"><span data-i18n="projects_details"></span></a><a href="https://github.com/Sama-ndari/NotifSpy" target="_blank" rel="noopener noreferrer" class="btn-action btn-action--ghost"><span data-i18n="projects_code"></span></a></div></div></div></div>
-            <div class="portfolio-item col-12"><div class="project-card"><div class="project-card__body"><span class="project-card__category" data-i18n="proj_devswarm_cat"></span><h4 class="project-card__title" data-i18n="proj_devswarm_title"></h4><p class="project-card__desc" data-i18n="proj_devswarm_desc"></p><div class="project-card__actions"><a href="https://github.com/Sama-ndari/dev-swarm-autonomous-agency" target="_blank" rel="noopener noreferrer" class="btn-action btn-action--ghost"><span data-i18n="projects_code"></span></a></div></div></div></div>
-            <div class="portfolio-item col-12"><div class="project-card"><div class="project-card__body"><span class="project-card__category" data-i18n="proj_rag_cat"></span><h4 class="project-card__title" data-i18n="proj_rag_title"></h4><p class="project-card__desc" data-i18n="proj_rag_desc"></p><div class="project-card__actions"><a href="https://github.com/Sama-ndari/enterprise-rag-chatbot" target="_blank" rel="noopener noreferrer" class="btn-action btn-action--ghost"><span data-i18n="projects_code"></span></a></div></div></div></div>
-            <div class="portfolio-item col-12"><div class="project-card"><div class="project-card__body"><span class="project-card__category" data-i18n="proj_sdr_cat"></span><h4 class="project-card__title" data-i18n="proj_sdr_title"></h4><p class="project-card__desc" data-i18n="proj_sdr_desc"></p><div class="project-card__actions"><a href="https://github.com/Sama-ndari/autonomous-sdr-agent" target="_blank" rel="noopener noreferrer" class="btn-action btn-action--ghost"><span data-i18n="projects_code"></span></a></div></div></div></div>
-            <div class="portfolio-item col-12"><div class="project-card"><div class="project-card__body"><span class="project-card__category" data-i18n="proj_opsmanager_cat"></span><h4 class="project-card__title" data-i18n="proj_opsmanager_title"></h4><p class="project-card__desc" data-i18n="proj_opsmanager_desc"></p><div class="project-card__actions"><a href="https://github.com/Sama-ndari/ai-operations-manager-agent" target="_blank" rel="noopener noreferrer" class="btn-action btn-action--ghost"><span data-i18n="projects_code"></span></a></div></div></div></div>
-            <div class="portfolio-item col-12"><div class="project-card"><div class="project-card__body"><span class="project-card__category" data-i18n="proj_scholarship_cat"></span><h4 class="project-card__title" data-i18n="proj_scholarship_title"></h4><p class="project-card__desc" data-i18n="proj_scholarship_desc"></p><div class="project-card__actions"><a href="https://github.com/Sama-ndari/autonomous-scholarship-sdr-agent" target="_blank" rel="noopener noreferrer" class="btn-action btn-action--ghost"><span data-i18n="projects_code"></span></a></div></div></div></div>
-            <div class="portfolio-item col-12"><div class="project-card"><div class="project-card__body"><span class="project-card__category" data-i18n="proj_ade_cat"></span><h4 class="project-card__title" data-i18n="proj_ade_title"></h4><p class="project-card__desc" data-i18n="proj_ade_desc"></p><div class="project-card__actions"><a href="https://github.com/Sama-ndari/autonomous-decision-engine" target="_blank" rel="noopener noreferrer" class="btn-action btn-action--ghost"><span data-i18n="projects_code"></span></a></div></div></div></div>
-            <div class="portfolio-item col-12"><div class="project-card"><div class="project-card__body"><span class="project-card__category" data-i18n="proj_sentinel_cat"></span><h4 class="project-card__title" data-i18n="proj_sentinel_title"></h4><p class="project-card__desc" data-i18n="proj_sentinel_desc"></p><div class="project-card__actions"><a href="portfolio/ai/sentinel/details.html" class="btn-action btn-action--primary portfolio-details-lightbox" data-glightbox="type: external"><span data-i18n="projects_details"></span></a><a href="https://github.com/Sama-ndari/sentinelai-soc-assistant" target="_blank" rel="noopener noreferrer" class="btn-action btn-action--ghost"><span data-i18n="projects_code"></span></a></div></div></div></div>
-            <div class="portfolio-item col-12"><div class="project-card"><div class="project-card__body"><span class="project-card__category" data-i18n="proj_llmsem_cat"></span><h4 class="project-card__title" data-i18n="proj_llmsem_title"></h4><p class="project-card__desc" data-i18n="proj_llmsem_desc"></p><div class="project-card__actions"><a href="https://github.com/Sama-ndari/llm-semantic-drift-analysis" target="_blank" rel="noopener noreferrer" class="btn-action btn-action--ghost"><span data-i18n="projects_research"></span></a></div></div></div></div>
-            <div class="portfolio-item col-12"><div class="project-card"><div class="project-card__body"><span class="project-card__category" data-i18n="proj_aiclone_cat"></span><h4 class="project-card__title" data-i18n="proj_aiclone_title"></h4><p class="project-card__desc" data-i18n="proj_aiclone_desc"></p><div class="project-card__actions"><a href="portfolio/ai/personal-ai-clone/details.html" class="btn-action btn-action--primary portfolio-details-lightbox" data-glightbox="type: external"><span data-i18n="projects_details"></span></a><a href="ai.html" class="btn-action btn-action--demo"><span data-i18n="projects_demo"></span></a><a href="https://github.com/Sama-ndari/personal-ai-clone" target="_blank" rel="noopener noreferrer" class="btn-action btn-action--ghost"><span data-i18n="projects_code"></span></a></div></div></div></div>
-            <div class="portfolio-item col-12"><div class="project-card"><div class="project-card__body"><span class="project-card__category" data-i18n="proj_interview_cat"></span><h4 class="project-card__title" data-i18n="proj_interview_title"></h4><p class="project-card__desc" data-i18n="proj_interview_desc"></p><div class="project-card__actions"><a href="portfolio/ai/ai-interviewer/details.html" class="btn-action btn-action--primary portfolio-details-lightbox" data-glightbox="type: external"><span data-i18n="projects_details"></span></a><a href="https://interview-tool-00tfo4nj6mxyp.streamlit.app/" target="_blank" rel="noopener noreferrer" class="btn-action btn-action--demo"><span data-i18n="projects_demo"></span></a><a href="https://github.com/Sama-ndari/Interview-tool" target="_blank" rel="noopener noreferrer" class="btn-action btn-action--ghost"><span data-i18n="projects_code"></span></a></div></div></div></div>
-            <div class="portfolio-item col-12"><div class="project-card"><div class="project-card__body"><span class="project-card__category" data-i18n="proj_samaapps_cat"></span><h4 class="project-card__title" data-i18n="proj_samaapps_title"></h4><p class="project-card__desc" data-i18n="proj_samaapps_desc"></p><div class="project-card__actions"><a href="https://apps.samandari.dev/" target="_blank" rel="noopener noreferrer" class="btn-action btn-action--primary"><span data-i18n="projects_marketplace"></span></a></div></div></div></div>
-            <div class="portfolio-item col-12"><div class="project-card"><div class="project-card__body"><span class="project-card__category" data-i18n="proj_samaweb_cat"></span><h4 class="project-card__title" data-i18n="proj_samaweb_title"></h4><p class="project-card__desc" data-i18n="proj_samaweb_desc"></p><div class="project-card__actions"><a href="https://web.samandari.dev/" target="_blank" rel="noopener noreferrer" class="btn-action btn-action--primary"><span data-i18n="projects_website"></span></a></div></div></div></div>
+                <div class="repo-menu-wrap">
+                  <button type="button" class="repo-btn" data-menu-toggle aria-expanded="false"><span data-i18n="repo_filter_language"></span><i class="bi bi-caret-down-fill" aria-hidden="true"></i></button>
+                  <div class="repo-menu" data-filter="language">
+                    <button type="button" data-value="All" aria-pressed="true" data-i18n="repo_filter_value_all"></button>
+                    <button type="button" data-value="Python" aria-pressed="false" data-i18n="code_lang_python"></button>
+                    <button type="button" data-value="Dart" aria-pressed="false" data-i18n="code_lang_dart"></button>
+                    <button type="button" data-value="TypeScript" aria-pressed="false" data-i18n="code_lang_typescript"></button>
+                    <button type="button" data-value="JavaScript" aria-pressed="false" data-i18n="code_lang_javascript"></button>
+                  </div>
+                </div>
+                <div class="repo-menu-wrap">
+                  <button type="button" class="repo-btn" data-menu-toggle aria-expanded="false"><span data-i18n="repo_filter_sort"></span><i class="bi bi-caret-down-fill" aria-hidden="true"></i></button>
+                  <div class="repo-menu" data-filter="sort">
+                    <button type="button" data-value="Featured" aria-pressed="true" data-i18n="repo_sort_featured"></button>
+                    <button type="button" data-value="Updated" aria-pressed="false" data-i18n="repo_sort_updated"></button>
+                    <button type="button" data-value="Name" aria-pressed="false" data-i18n="repo_sort_name"></button>
+                  </div>
+                </div>
+                <button type="button" class="repo-btn repo-btn--new" id="repoNewBtn"><i class="bi bi-journal-bookmark" aria-hidden="true"></i><span data-i18n="repo_new"></span></button>
+              </div>
+              <div class="repo-results" id="repoResults" role="status" hidden>
+                <span id="repoResultsText"></span>
+                <button type="button" id="repoClear"><i class="bi bi-x-lg" aria-hidden="true"></i><span data-i18n="projects_empty_clear"></span></button>
+              </div>
+              <div id="repoList">
+                  <article class="repo-row" id="proj_kirundi_title" data-type="AI" data-status="flagship" data-language="Python" data-repo="kirundi_open_speech_dataset" data-stars="kirundi-contribution-app">
+                    <div class="repo-row__main">
+                      <h2 class="repo-row__name"><a href="portfolio/ai/kirundi/details.html">Kirundi_<wbr>Open_<wbr>Speech_<wbr>Dataset</a><span class="repo-row__status" data-i18n="repo_status_flagship"></span></h2>
+                      <p class="repo-row__title"><strong data-i18n="proj_kirundi_title"></strong><span data-i18n="proj_kirundi_cat"></span></p>
+                      <p class="repo-row__desc" data-i18n="proj_kirundi_desc"></p>
+                      <button type="button" class="repo-row__more" aria-expanded="false" hidden></button>
+                      <div class="repo-row__topics"><button type="button" data-topic data-i18n="tag_data_eng"></button><button type="button" data-topic data-i18n="tag_open_source"></button></div>
+                      <div class="repo-row__meta"><span><i class="repo-lang" data-lang="Python" aria-hidden="true"></i><span data-i18n="code_lang_python"></span></span><span data-i18n="repo_filter_type_ai"></span></div>
+                      <div class="repo-row__links"><a href="portfolio/ai/kirundi/details.html"><i class="bi bi-file-text" aria-hidden="true"></i><span data-i18n="projects_details"></span></a><a href="portfolio/ai/kirundi/case-study.html"><i class="bi bi-journal-text" aria-hidden="true"></i><span data-i18n="projects_case_study"></span></a><a href="portfolio/ai/kirundi/architecture.html"><i class="bi bi-diagram-3" aria-hidden="true"></i><span data-i18n="projects_architecture"></span></a><a href="portfolio/ai/kirundi/fellowship.html"><i class="bi bi-award" aria-hidden="true"></i><span data-i18n="projects_fellowship"></span></a><a href="https://huggingface.co/datasets/Ijwi-ry-Ikirundi-AI/Kirundi_Open_Speech_Dataset" target="_blank" rel="noopener noreferrer"><i class="bi bi-database" aria-hidden="true"></i><span data-i18n="projects_dataset"></span></a></div>
+                    </div>
+                    <div class="repo-row__side">
+                      <div class="repo-star">
+                        <a class="repo-star__link" href="https://github.com/Sama-ndari/kirundi-contribution-app" target="_blank" rel="noopener noreferrer" data-i18n-title="repo_star_link_title"><i class="bi bi-star" aria-hidden="true"></i><span data-i18n="repo_star_btn"></span></a>
+                        <div class="repo-menu-wrap">
+                          <button type="button" class="repo-star__more" data-menu-toggle aria-expanded="false" data-i18n-aria-label="repo_star_menu"><i class="bi bi-caret-down-fill" aria-hidden="true"></i></button>
+                          <div class="repo-menu">
+                            <a href="https://github.com/Sama-ndari/kirundi-contribution-app/commits" target="_blank" rel="noopener noreferrer" data-i18n="repo_menu_commits"></a>
+                            <button type="button" data-copy="https://github.com/Sama-ndari/kirundi-contribution-app.git" data-i18n="repo_menu_copy"></button>
+                          </div>
+                        </div>
+                      </div>
+                      <span class="repo-row__graph"></span>
+                    </div>
+                  </article>
+                  <article class="repo-row" id="proj_velora_title" data-type="Mobile" data-status="deployed" data-language="Dart" data-repo="velora-releases" data-stars="velora-releases">
+                    <div class="repo-row__main">
+                      <h2 class="repo-row__name"><a href="https://apps.samandari.dev/app.html?id=velora" target="_blank" rel="noopener noreferrer">Velora Life</a><span class="repo-row__status" data-i18n="repo_status_deployed"></span></h2>
+                      <p class="repo-row__title"><strong data-i18n="proj_velora_title"></strong><span data-i18n="proj_velora_cat"></span></p>
+                      <p class="repo-row__desc" data-i18n="proj_velora_desc"></p>
+                      <button type="button" class="repo-row__more" aria-expanded="false" hidden></button>
+                      <div class="repo-row__topics"><button type="button" data-topic data-i18n="tag_dart"></button><button type="button" data-topic data-i18n="tag_productivity"></button><button type="button" data-topic data-i18n="tag_mobile"></button><button type="button" data-topic data-i18n="tag_flutter"></button><button type="button" data-topic data-i18n="tag_free"></button></div>
+                      <div class="repo-row__meta"><span><i class="repo-lang" data-lang="Dart" aria-hidden="true"></i><span data-i18n="code_lang_dart"></span></span><span data-i18n="repo_filter_type_mobile"></span></div>
+                      <div class="repo-row__links"><a href="https://apps.samandari.dev/app.html?id=velora" target="_blank" rel="noopener noreferrer"><i class="bi bi-file-text" aria-hidden="true"></i><span data-i18n="projects_details"></span></a><a href="portfolio/mobile/velora/case-study.html"><i class="bi bi-journal-text" aria-hidden="true"></i><span data-i18n="projects_case_study"></span></a><a href="https://play.google.com/store/apps/details?id=dev.samandari.velora" target="_blank" rel="noopener noreferrer"><i class="bi bi-google-play" aria-hidden="true"></i><span data-i18n="projects_play_store"></span></a></div>
+                    </div>
+                    <div class="repo-row__side">
+                      <div class="repo-star">
+                        <a class="repo-star__link" href="https://github.com/Sama-ndari/velora-releases" target="_blank" rel="noopener noreferrer" data-i18n-title="repo_star_link_title"><i class="bi bi-star" aria-hidden="true"></i><span data-i18n="repo_star_btn"></span></a>
+                        <div class="repo-menu-wrap">
+                          <button type="button" class="repo-star__more" data-menu-toggle aria-expanded="false" data-i18n-aria-label="repo_star_menu"><i class="bi bi-caret-down-fill" aria-hidden="true"></i></button>
+                          <div class="repo-menu">
+                            <a href="https://github.com/Sama-ndari/velora-releases/commits" target="_blank" rel="noopener noreferrer" data-i18n="repo_menu_commits"></a>
+                            <button type="button" data-copy="https://github.com/Sama-ndari/velora-releases.git" data-i18n="repo_menu_copy"></button>
+                          </div>
+                        </div>
+                      </div>
+                      <span class="repo-row__graph"></span>
+                    </div>
+                  </article>
+                  <article class="repo-row" id="proj_esama_title" data-type="Mobile" data-status="revenue" data-language="Dart" data-repo="esama-releases" data-stars="esama-releases">
+                    <div class="repo-row__main">
+                      <h2 class="repo-row__name"><a href="https://apps.samandari.dev/app.html?id=esama" target="_blank" rel="noopener noreferrer">Esama</a><span class="repo-row__status" data-i18n="repo_status_revenue"></span></h2>
+                      <p class="repo-row__title"><strong data-i18n="proj_esama_title"></strong><span data-i18n="proj_esama_cat"></span></p>
+                      <p class="repo-row__desc" data-i18n="proj_esama_desc"></p>
+                      <button type="button" class="repo-row__more" aria-expanded="false" hidden></button>
+                      <div class="repo-row__topics"><button type="button" data-topic data-i18n="tag_flutter"></button><button type="button" data-topic data-i18n="tag_saas"></button><button type="button" data-topic data-i18n="tag_paying_users"></button></div>
+                      <div class="repo-row__meta"><span><i class="repo-lang" data-lang="Dart" aria-hidden="true"></i><span data-i18n="code_lang_dart"></span></span><span data-i18n="repo_filter_type_mobile"></span></div>
+                      <div class="repo-row__links"><a href="https://apps.samandari.dev/app.html?id=esama" target="_blank" rel="noopener noreferrer"><i class="bi bi-file-text" aria-hidden="true"></i><span data-i18n="projects_details"></span></a><a href="portfolio/mobile/esama/case-study.html"><i class="bi bi-journal-text" aria-hidden="true"></i><span data-i18n="projects_case_study"></span></a><a href="https://play.google.com/store/apps/details?id=dev.samandari.esama" target="_blank" rel="noopener noreferrer"><i class="bi bi-google-play" aria-hidden="true"></i><span data-i18n="projects_play_store"></span></a></div>
+                    </div>
+                    <div class="repo-row__side">
+                      <div class="repo-star">
+                        <a class="repo-star__link" href="https://github.com/Sama-ndari/esama-releases" target="_blank" rel="noopener noreferrer" data-i18n-title="repo_star_link_title"><i class="bi bi-star" aria-hidden="true"></i><span data-i18n="repo_star_btn"></span></a>
+                        <div class="repo-menu-wrap">
+                          <button type="button" class="repo-star__more" data-menu-toggle aria-expanded="false" data-i18n-aria-label="repo_star_menu"><i class="bi bi-caret-down-fill" aria-hidden="true"></i></button>
+                          <div class="repo-menu">
+                            <a href="https://github.com/Sama-ndari/esama-releases/commits" target="_blank" rel="noopener noreferrer" data-i18n="repo_menu_commits"></a>
+                            <button type="button" data-copy="https://github.com/Sama-ndari/esama-releases.git" data-i18n="repo_menu_copy"></button>
+                          </div>
+                        </div>
+                      </div>
+                      <span class="repo-row__graph"></span>
+                    </div>
+                  </article>
+                  <article class="repo-row" id="proj_fabwash_title" data-type="Mobile" data-status="deployed" data-language="Dart" data-repo="">
+                    <div class="repo-row__main">
+                      <h2 class="repo-row__name"><a href="https://apps.samandari.dev/app.html?id=fabwash" target="_blank" rel="noopener noreferrer">fabwash</a><span class="repo-row__status" data-i18n="repo_status_deployed"></span></h2>
+                      <p class="repo-row__title"><strong data-i18n="proj_fabwash_title"></strong><span data-i18n="proj_fabwash_cat"></span></p>
+                      <p class="repo-row__desc" data-i18n="proj_fabwash_desc"></p>
+                      <button type="button" class="repo-row__more" aria-expanded="false" hidden></button>
+                      <div class="repo-row__topics"><button type="button" data-topic data-i18n="tag_flutter"></button><button type="button" data-topic data-i18n="tag_b2b"></button><button type="button" data-topic data-i18n="tag_deployed"></button></div>
+                      <div class="repo-row__meta"><span><i class="repo-lang" data-lang="Dart" aria-hidden="true"></i><span data-i18n="code_lang_dart"></span></span><span data-i18n="repo_filter_type_mobile"></span></div>
+                      <div class="repo-row__links"><a href="https://apps.samandari.dev/app.html?id=fabwash" target="_blank" rel="noopener noreferrer"><i class="bi bi-file-text" aria-hidden="true"></i><span data-i18n="projects_details"></span></a></div>
+                    </div>
+                  </article>
+                  <article class="repo-row" id="proj_notifspy_title" data-type="Mobile" data-status="dev" data-language="Dart" data-repo="notifspy" data-stars="notifspy">
+                    <div class="repo-row__main">
+                      <h2 class="repo-row__name"><a href="https://apps.samandari.dev/app.html?id=notifspy" target="_blank" rel="noopener noreferrer">NotifSpy</a><span class="repo-row__status" data-i18n="repo_status_dev"></span></h2>
+                      <p class="repo-row__title"><strong data-i18n="proj_notifspy_title"></strong><span data-i18n="proj_notifspy_cat"></span></p>
+                      <p class="repo-row__desc" data-i18n="proj_notifspy_desc"></p>
+                      <button type="button" class="repo-row__more" aria-expanded="false" hidden></button>
+                      <div class="repo-row__topics"><button type="button" data-topic data-i18n="tag_mobile"></button><button type="button" data-topic data-i18n="tag_flutter"></button><button type="button" data-topic data-i18n="tag_utility"></button></div>
+                      <div class="repo-row__meta"><span><i class="repo-lang" data-lang="Dart" aria-hidden="true"></i><span data-i18n="code_lang_dart"></span></span><span data-i18n="repo_filter_type_mobile"></span></div>
+                      <div class="repo-row__links"><a href="https://apps.samandari.dev/app.html?id=notifspy" target="_blank" rel="noopener noreferrer"><i class="bi bi-file-text" aria-hidden="true"></i><span data-i18n="projects_details"></span></a><a href="https://github.com/Sama-ndari/NotifSpy" target="_blank" rel="noopener noreferrer"><i class="bi bi-github" aria-hidden="true"></i><span data-i18n="projects_code"></span></a></div>
+                    </div>
+                    <div class="repo-row__side">
+                      <div class="repo-star">
+                        <a class="repo-star__link" href="https://github.com/Sama-ndari/NotifSpy" target="_blank" rel="noopener noreferrer" data-i18n-title="repo_star_link_title"><i class="bi bi-star" aria-hidden="true"></i><span data-i18n="repo_star_btn"></span></a>
+                        <div class="repo-menu-wrap">
+                          <button type="button" class="repo-star__more" data-menu-toggle aria-expanded="false" data-i18n-aria-label="repo_star_menu"><i class="bi bi-caret-down-fill" aria-hidden="true"></i></button>
+                          <div class="repo-menu">
+                            <a href="https://github.com/Sama-ndari/NotifSpy/commits" target="_blank" rel="noopener noreferrer" data-i18n="repo_menu_commits"></a>
+                            <button type="button" data-copy="https://github.com/Sama-ndari/NotifSpy.git" data-i18n="repo_menu_copy"></button>
+                          </div>
+                        </div>
+                      </div>
+                      <span class="repo-row__graph"></span>
+                    </div>
+                  </article>
+                  <article class="repo-row" id="proj_contrib_title" data-type="Web" data-status="deployed" data-language="TypeScript" data-repo="kirundi-contribution-app" data-stars="kirundi-contribution-app">
+                    <div class="repo-row__main">
+                      <h2 class="repo-row__name"><a href="https://www.samandari.dev/kirundi-contribution-app/" target="_blank" rel="noopener noreferrer">kirundi-contribution-app</a><span class="repo-row__status" data-i18n="repo_status_deployed"></span></h2>
+                      <p class="repo-row__title"><strong data-i18n="proj_contrib_title"></strong><span data-i18n="proj_contrib_cat"></span></p>
+                      <p class="repo-row__desc" data-i18n="proj_contrib_desc"></p>
+                      <button type="button" class="repo-row__more" aria-expanded="false" hidden></button>
+                      <div class="repo-row__topics"><button type="button" data-topic data-i18n="tag_ai"></button><button type="button" data-topic data-i18n="tag_data_eng"></button></div>
+                      <div class="repo-row__meta"><span><i class="repo-lang" data-lang="TypeScript" aria-hidden="true"></i><span data-i18n="code_lang_typescript"></span></span><span data-i18n="repo_filter_type_web"></span></div>
+                      <div class="repo-row__links"><a href="https://www.samandari.dev/kirundi-contribution-app/" target="_blank" rel="noopener noreferrer"><i class="bi bi-play-circle" aria-hidden="true"></i><span data-i18n="projects_try_app"></span></a></div>
+                    </div>
+                    <div class="repo-row__side">
+                      <div class="repo-star">
+                        <a class="repo-star__link" href="https://github.com/Sama-ndari/kirundi-contribution-app" target="_blank" rel="noopener noreferrer" data-i18n-title="repo_star_link_title"><i class="bi bi-star" aria-hidden="true"></i><span data-i18n="repo_star_btn"></span></a>
+                        <div class="repo-menu-wrap">
+                          <button type="button" class="repo-star__more" data-menu-toggle aria-expanded="false" data-i18n-aria-label="repo_star_menu"><i class="bi bi-caret-down-fill" aria-hidden="true"></i></button>
+                          <div class="repo-menu">
+                            <a href="https://github.com/Sama-ndari/kirundi-contribution-app/commits" target="_blank" rel="noopener noreferrer" data-i18n="repo_menu_commits"></a>
+                            <button type="button" data-copy="https://github.com/Sama-ndari/kirundi-contribution-app.git" data-i18n="repo_menu_copy"></button>
+                          </div>
+                        </div>
+                      </div>
+                      <span class="repo-row__graph"></span>
+                    </div>
+                  </article>
+                  <article class="repo-row" id="proj_langid_title" data-type="AI" data-status="deployed" data-language="Python" data-repo="">
+                    <div class="repo-row__main">
+                      <h2 class="repo-row__name"><a href="portfolio/ai/burundi-lang-id/details.html">burundi-lang-id</a><span class="repo-row__status" data-i18n="repo_status_deployed"></span></h2>
+                      <p class="repo-row__title"><strong data-i18n="proj_langid_title"></strong><span data-i18n="proj_langid_cat"></span></p>
+                      <p class="repo-row__desc" data-i18n="proj_langid_desc"></p>
+                      <button type="button" class="repo-row__more" aria-expanded="false" hidden></button>
+                      <div class="repo-row__topics"><button type="button" data-topic data-i18n="tag_nlp"></button><button type="button" data-topic data-i18n="tag_classification"></button></div>
+                      <div class="repo-row__meta"><span><i class="repo-lang" data-lang="Python" aria-hidden="true"></i><span data-i18n="code_lang_python"></span></span><span data-i18n="repo_filter_type_ai"></span></div>
+                      <div class="repo-row__links"><a href="portfolio/ai/burundi-lang-id/details.html"><i class="bi bi-file-text" aria-hidden="true"></i><span data-i18n="projects_details"></span></a><a href="https://huggingface.co/spaces/samandari/burundi-lang-id" target="_blank" rel="noopener noreferrer"><i class="bi bi-play-circle" aria-hidden="true"></i><span data-i18n="projects_demo"></span></a></div>
+                    </div>
+                  </article>
+                  <article class="repo-row" id="proj_bball_title" data-type="AI" data-status="research" data-language="Python" data-repo="bballcoach" data-stars="bballcoach">
+                    <div class="repo-row__main">
+                      <h2 class="repo-row__name"><a href="https://github.com/Sama-ndari/bballcoach" target="_blank" rel="noopener noreferrer">bballcoach</a><span class="repo-row__status" data-i18n="repo_status_research"></span></h2>
+                      <p class="repo-row__title"><strong data-i18n="proj_bball_title"></strong><span data-i18n="proj_bball_cat"></span></p>
+                      <p class="repo-row__desc" data-i18n="proj_bball_desc"></p>
+                      <button type="button" class="repo-row__more" aria-expanded="false" hidden></button>
+                      <div class="repo-row__topics"><button type="button" data-topic data-i18n="tag_computer_vision"></button><button type="button" data-topic data-i18n="tag_testing"></button><button type="button" data-topic data-i18n="tag_open_source"></button></div>
+                      <div class="repo-row__meta"><span><i class="repo-lang" data-lang="Python" aria-hidden="true"></i><span data-i18n="code_lang_python"></span></span><span data-i18n="repo_filter_type_ai"></span></div>
+                      <div class="repo-row__links"><a href="https://github.com/Sama-ndari/bballcoach" target="_blank" rel="noopener noreferrer"><i class="bi bi-github" aria-hidden="true"></i><span data-i18n="projects_code"></span></a></div>
+                    </div>
+                    <div class="repo-row__side">
+                      <div class="repo-star">
+                        <a class="repo-star__link" href="https://github.com/Sama-ndari/bballcoach" target="_blank" rel="noopener noreferrer" data-i18n-title="repo_star_link_title"><i class="bi bi-star" aria-hidden="true"></i><span data-i18n="repo_star_btn"></span></a>
+                        <div class="repo-menu-wrap">
+                          <button type="button" class="repo-star__more" data-menu-toggle aria-expanded="false" data-i18n-aria-label="repo_star_menu"><i class="bi bi-caret-down-fill" aria-hidden="true"></i></button>
+                          <div class="repo-menu">
+                            <a href="https://github.com/Sama-ndari/bballcoach/commits" target="_blank" rel="noopener noreferrer" data-i18n="repo_menu_commits"></a>
+                            <button type="button" data-copy="https://github.com/Sama-ndari/bballcoach.git" data-i18n="repo_menu_copy"></button>
+                          </div>
+                        </div>
+                      </div>
+                      <span class="repo-row__graph"></span>
+                    </div>
+                  </article>
+                  <article class="repo-row" id="proj_tasky_title" data-type="Web" data-status="deployed" data-language="TypeScript" data-repo="">
+                    <div class="repo-row__main">
+                      <h2 class="repo-row__name"><a href="portfolio/app/extension/details.html">samandari-tasky</a><span class="repo-row__status" data-i18n="repo_status_deployed"></span></h2>
+                      <p class="repo-row__title"><strong data-i18n="proj_tasky_title"></strong><span data-i18n="proj_tasky_cat"></span></p>
+                      <p class="repo-row__desc" data-i18n="proj_tasky_desc"></p>
+                      <button type="button" class="repo-row__more" aria-expanded="false" hidden></button>
+                      <div class="repo-row__topics"><button type="button" data-topic data-i18n="tag_browser_ext"></button></div>
+                      <div class="repo-row__meta"><span><i class="repo-lang" data-lang="TypeScript" aria-hidden="true"></i><span data-i18n="code_lang_typescript"></span></span><span data-i18n="repo_filter_type_web"></span></div>
+                      <div class="repo-row__links"><a href="portfolio/app/extension/details.html"><i class="bi bi-file-text" aria-hidden="true"></i><span data-i18n="projects_details"></span></a></div>
+                    </div>
+                  </article>
+                  <article class="repo-row" id="proj_chatgptmd_title" data-type="Web" data-status="deployed" data-language="TypeScript" data-repo="chatgpt-md-export" data-stars="chatgpt-md-export">
+                    <div class="repo-row__main">
+                      <h2 class="repo-row__name"><a href="https://marketplace.visualstudio.com/items?itemName=samandari.chatgpt-md-export-vscode" target="_blank" rel="noopener noreferrer">chatgpt-md-export</a><span class="repo-row__status" data-i18n="repo_status_deployed"></span></h2>
+                      <p class="repo-row__title"><strong data-i18n="proj_chatgptmd_title"></strong><span data-i18n="proj_chatgptmd_cat"></span></p>
+                      <p class="repo-row__desc" data-i18n="proj_chatgptmd_desc"></p>
+                      <button type="button" class="repo-row__more" aria-expanded="false" hidden></button>
+                      <div class="repo-row__topics"><button type="button" data-topic data-i18n="tag_utility"></button><button type="button" data-topic data-i18n="tag_open_source"></button><button type="button" data-topic data-i18n="tag_ai"></button></div>
+                      <div class="repo-row__meta"><span><i class="repo-lang" data-lang="TypeScript" aria-hidden="true"></i><span data-i18n="code_lang_typescript"></span></span><span data-i18n="repo_filter_type_web"></span></div>
+                      <div class="repo-row__links"><a href="https://marketplace.visualstudio.com/items?itemName=samandari.chatgpt-md-export-vscode" target="_blank" rel="noopener noreferrer"><i class="bi bi-code-slash" aria-hidden="true"></i><span data-i18n="projects_vscode"></span></a><a href="https://open-vsx.org/extension/samandari/chatgpt-md-export-vscode" target="_blank" rel="noopener noreferrer"><i class="bi bi-box-seam" aria-hidden="true"></i><span data-i18n="projects_openvsx"></span></a><a href="https://github.com/Sama-ndari/chatgpt-md-export" target="_blank" rel="noopener noreferrer"><i class="bi bi-github" aria-hidden="true"></i><span data-i18n="projects_code"></span></a></div>
+                    </div>
+                    <div class="repo-row__side">
+                      <div class="repo-star">
+                        <a class="repo-star__link" href="https://github.com/Sama-ndari/chatgpt-md-export" target="_blank" rel="noopener noreferrer" data-i18n-title="repo_star_link_title"><i class="bi bi-star" aria-hidden="true"></i><span data-i18n="repo_star_btn"></span></a>
+                        <div class="repo-menu-wrap">
+                          <button type="button" class="repo-star__more" data-menu-toggle aria-expanded="false" data-i18n-aria-label="repo_star_menu"><i class="bi bi-caret-down-fill" aria-hidden="true"></i></button>
+                          <div class="repo-menu">
+                            <a href="https://github.com/Sama-ndari/chatgpt-md-export/commits" target="_blank" rel="noopener noreferrer" data-i18n="repo_menu_commits"></a>
+                            <button type="button" data-copy="https://github.com/Sama-ndari/chatgpt-md-export.git" data-i18n="repo_menu_copy"></button>
+                          </div>
+                        </div>
+                      </div>
+                      <span class="repo-row__graph"></span>
+                    </div>
+                  </article>
+                  <article class="repo-row" id="proj_interview_title" data-type="AI" data-status="deployed" data-language="Python" data-repo="interview-tool" data-stars="interview-tool">
+                    <div class="repo-row__main">
+                      <h2 class="repo-row__name"><a href="portfolio/ai/ai-interviewer/details.html">Interview-tool</a><span class="repo-row__status" data-i18n="repo_status_deployed"></span></h2>
+                      <p class="repo-row__title"><strong data-i18n="proj_interview_title"></strong><span data-i18n="proj_interview_cat"></span></p>
+                      <p class="repo-row__desc" data-i18n="proj_interview_desc"></p>
+                      <button type="button" class="repo-row__more" aria-expanded="false" hidden></button>
+                      <div class="repo-row__topics"><button type="button" data-topic data-i18n="tag_ai"></button><button type="button" data-topic data-i18n="tag_chatbot"></button><button type="button" data-topic data-i18n="tag_hr_tech"></button></div>
+                      <div class="repo-row__meta"><span><i class="repo-lang" data-lang="Python" aria-hidden="true"></i><span data-i18n="code_lang_python"></span></span><span data-i18n="repo_filter_type_ai"></span></div>
+                      <div class="repo-row__links"><a href="portfolio/ai/ai-interviewer/details.html"><i class="bi bi-file-text" aria-hidden="true"></i><span data-i18n="projects_details"></span></a><a href="https://interview-tool-00tfo4nj6mxyp.streamlit.app/" target="_blank" rel="noopener noreferrer"><i class="bi bi-play-circle" aria-hidden="true"></i><span data-i18n="projects_demo"></span></a><a href="https://github.com/Sama-ndari/Interview-tool" target="_blank" rel="noopener noreferrer"><i class="bi bi-github" aria-hidden="true"></i><span data-i18n="projects_code"></span></a></div>
+                    </div>
+                    <div class="repo-row__side">
+                      <div class="repo-star">
+                        <a class="repo-star__link" href="https://github.com/Sama-ndari/Interview-tool" target="_blank" rel="noopener noreferrer" data-i18n-title="repo_star_link_title"><i class="bi bi-star" aria-hidden="true"></i><span data-i18n="repo_star_btn"></span></a>
+                        <div class="repo-menu-wrap">
+                          <button type="button" class="repo-star__more" data-menu-toggle aria-expanded="false" data-i18n-aria-label="repo_star_menu"><i class="bi bi-caret-down-fill" aria-hidden="true"></i></button>
+                          <div class="repo-menu">
+                            <a href="https://github.com/Sama-ndari/Interview-tool/commits" target="_blank" rel="noopener noreferrer" data-i18n="repo_menu_commits"></a>
+                            <button type="button" data-copy="https://github.com/Sama-ndari/Interview-tool.git" data-i18n="repo_menu_copy"></button>
+                          </div>
+                        </div>
+                      </div>
+                      <span class="repo-row__graph"></span>
+                    </div>
+                  </article>
+                  <article class="repo-row" id="proj_devswarm_title" data-type="AI" data-status="learning" data-language="Python" data-repo="dev-swarm-autonomous-agency" data-stars="dev-swarm-autonomous-agency">
+                    <div class="repo-row__main">
+                      <h2 class="repo-row__name"><a href="https://github.com/Sama-ndari/dev-swarm-autonomous-agency" target="_blank" rel="noopener noreferrer">dev-swarm-autonomous-agency</a><span class="repo-row__status" data-i18n="repo_status_learning"></span></h2>
+                      <p class="repo-row__title"><strong data-i18n="proj_devswarm_title"></strong><span data-i18n="proj_devswarm_cat"></span></p>
+                      <p class="repo-row__desc" data-i18n="proj_devswarm_desc"></p>
+                      <button type="button" class="repo-row__more" aria-expanded="false" hidden></button>
+                      <div class="repo-row__topics"><button type="button" data-topic data-i18n="tag_multi_agent"></button></div>
+                      <div class="repo-row__meta"><span><i class="repo-lang" data-lang="Python" aria-hidden="true"></i><span data-i18n="code_lang_python"></span></span><span data-i18n="repo_filter_type_ai"></span></div>
+                      <div class="repo-row__links"><a href="https://github.com/Sama-ndari/dev-swarm-autonomous-agency" target="_blank" rel="noopener noreferrer"><i class="bi bi-github" aria-hidden="true"></i><span data-i18n="projects_code"></span></a></div>
+                    </div>
+                    <div class="repo-row__side">
+                      <div class="repo-star">
+                        <a class="repo-star__link" href="https://github.com/Sama-ndari/dev-swarm-autonomous-agency" target="_blank" rel="noopener noreferrer" data-i18n-title="repo_star_link_title"><i class="bi bi-star" aria-hidden="true"></i><span data-i18n="repo_star_btn"></span></a>
+                        <div class="repo-menu-wrap">
+                          <button type="button" class="repo-star__more" data-menu-toggle aria-expanded="false" data-i18n-aria-label="repo_star_menu"><i class="bi bi-caret-down-fill" aria-hidden="true"></i></button>
+                          <div class="repo-menu">
+                            <a href="https://github.com/Sama-ndari/dev-swarm-autonomous-agency/commits" target="_blank" rel="noopener noreferrer" data-i18n="repo_menu_commits"></a>
+                            <button type="button" data-copy="https://github.com/Sama-ndari/dev-swarm-autonomous-agency.git" data-i18n="repo_menu_copy"></button>
+                          </div>
+                        </div>
+                      </div>
+                      <span class="repo-row__graph"></span>
+                    </div>
+                  </article>
+                  <article class="repo-row" id="proj_rag_title" data-type="AI" data-status="learning" data-language="Python" data-repo="enterprise-rag-chatbot" data-stars="enterprise-rag-chatbot">
+                    <div class="repo-row__main">
+                      <h2 class="repo-row__name"><a href="https://github.com/Sama-ndari/enterprise-rag-chatbot" target="_blank" rel="noopener noreferrer">enterprise-rag-chatbot</a><span class="repo-row__status" data-i18n="repo_status_learning"></span></h2>
+                      <p class="repo-row__title"><strong data-i18n="proj_rag_title"></strong><span data-i18n="proj_rag_cat"></span></p>
+                      <p class="repo-row__desc" data-i18n="proj_rag_desc"></p>
+                      <button type="button" class="repo-row__more" aria-expanded="false" hidden></button>
+                      <div class="repo-row__topics"><button type="button" data-topic data-i18n="tag_enterprise_ai"></button></div>
+                      <div class="repo-row__meta"><span><i class="repo-lang" data-lang="Python" aria-hidden="true"></i><span data-i18n="code_lang_python"></span></span><span data-i18n="repo_filter_type_ai"></span></div>
+                      <div class="repo-row__links"><a href="https://github.com/Sama-ndari/enterprise-rag-chatbot" target="_blank" rel="noopener noreferrer"><i class="bi bi-github" aria-hidden="true"></i><span data-i18n="projects_code"></span></a></div>
+                    </div>
+                    <div class="repo-row__side">
+                      <div class="repo-star">
+                        <a class="repo-star__link" href="https://github.com/Sama-ndari/enterprise-rag-chatbot" target="_blank" rel="noopener noreferrer" data-i18n-title="repo_star_link_title"><i class="bi bi-star" aria-hidden="true"></i><span data-i18n="repo_star_btn"></span></a>
+                        <div class="repo-menu-wrap">
+                          <button type="button" class="repo-star__more" data-menu-toggle aria-expanded="false" data-i18n-aria-label="repo_star_menu"><i class="bi bi-caret-down-fill" aria-hidden="true"></i></button>
+                          <div class="repo-menu">
+                            <a href="https://github.com/Sama-ndari/enterprise-rag-chatbot/commits" target="_blank" rel="noopener noreferrer" data-i18n="repo_menu_commits"></a>
+                            <button type="button" data-copy="https://github.com/Sama-ndari/enterprise-rag-chatbot.git" data-i18n="repo_menu_copy"></button>
+                          </div>
+                        </div>
+                      </div>
+                      <span class="repo-row__graph"></span>
+                    </div>
+                  </article>
+                  <article class="repo-row" id="proj_sdr_title" data-type="AI" data-status="learning" data-language="Python" data-repo="autonomous-sdr-agent" data-stars="autonomous-sdr-agent">
+                    <div class="repo-row__main">
+                      <h2 class="repo-row__name"><a href="https://github.com/Sama-ndari/autonomous-sdr-agent" target="_blank" rel="noopener noreferrer">autonomous-sdr-agent</a><span class="repo-row__status" data-i18n="repo_status_learning"></span></h2>
+                      <p class="repo-row__title"><strong data-i18n="proj_sdr_title"></strong><span data-i18n="proj_sdr_cat"></span></p>
+                      <p class="repo-row__desc" data-i18n="proj_sdr_desc"></p>
+                      <button type="button" class="repo-row__more" aria-expanded="false" hidden></button>
+                      <div class="repo-row__topics"><button type="button" data-topic data-i18n="tag_autonomous_agent"></button></div>
+                      <div class="repo-row__meta"><span><i class="repo-lang" data-lang="Python" aria-hidden="true"></i><span data-i18n="code_lang_python"></span></span><span data-i18n="repo_filter_type_ai"></span></div>
+                      <div class="repo-row__links"><a href="https://github.com/Sama-ndari/autonomous-sdr-agent" target="_blank" rel="noopener noreferrer"><i class="bi bi-github" aria-hidden="true"></i><span data-i18n="projects_code"></span></a></div>
+                    </div>
+                    <div class="repo-row__side">
+                      <div class="repo-star">
+                        <a class="repo-star__link" href="https://github.com/Sama-ndari/autonomous-sdr-agent" target="_blank" rel="noopener noreferrer" data-i18n-title="repo_star_link_title"><i class="bi bi-star" aria-hidden="true"></i><span data-i18n="repo_star_btn"></span></a>
+                        <div class="repo-menu-wrap">
+                          <button type="button" class="repo-star__more" data-menu-toggle aria-expanded="false" data-i18n-aria-label="repo_star_menu"><i class="bi bi-caret-down-fill" aria-hidden="true"></i></button>
+                          <div class="repo-menu">
+                            <a href="https://github.com/Sama-ndari/autonomous-sdr-agent/commits" target="_blank" rel="noopener noreferrer" data-i18n="repo_menu_commits"></a>
+                            <button type="button" data-copy="https://github.com/Sama-ndari/autonomous-sdr-agent.git" data-i18n="repo_menu_copy"></button>
+                          </div>
+                        </div>
+                      </div>
+                      <span class="repo-row__graph"></span>
+                    </div>
+                  </article>
+                  <article class="repo-row" id="proj_opsmanager_title" data-type="AI" data-status="learning" data-language="Python" data-repo="ai-operations-manager-agent" data-stars="ai-operations-manager-agent">
+                    <div class="repo-row__main">
+                      <h2 class="repo-row__name"><a href="https://github.com/Sama-ndari/ai-operations-manager-agent" target="_blank" rel="noopener noreferrer">ai-operations-manager-agent</a><span class="repo-row__status" data-i18n="repo_status_learning"></span></h2>
+                      <p class="repo-row__title"><strong data-i18n="proj_opsmanager_title"></strong><span data-i18n="proj_opsmanager_cat"></span></p>
+                      <p class="repo-row__desc" data-i18n="proj_opsmanager_desc"></p>
+                      <button type="button" class="repo-row__more" aria-expanded="false" hidden></button>
+                      <div class="repo-row__topics"><button type="button" data-topic data-i18n="tag_multi_agent"></button><button type="button" data-topic data-i18n="tag_autonomous_agent"></button></div>
+                      <div class="repo-row__meta"><span><i class="repo-lang" data-lang="Python" aria-hidden="true"></i><span data-i18n="code_lang_python"></span></span><span data-i18n="repo_filter_type_ai"></span></div>
+                      <div class="repo-row__links"><a href="https://github.com/Sama-ndari/ai-operations-manager-agent" target="_blank" rel="noopener noreferrer"><i class="bi bi-github" aria-hidden="true"></i><span data-i18n="projects_code"></span></a></div>
+                    </div>
+                    <div class="repo-row__side">
+                      <div class="repo-star">
+                        <a class="repo-star__link" href="https://github.com/Sama-ndari/ai-operations-manager-agent" target="_blank" rel="noopener noreferrer" data-i18n-title="repo_star_link_title"><i class="bi bi-star" aria-hidden="true"></i><span data-i18n="repo_star_btn"></span></a>
+                        <div class="repo-menu-wrap">
+                          <button type="button" class="repo-star__more" data-menu-toggle aria-expanded="false" data-i18n-aria-label="repo_star_menu"><i class="bi bi-caret-down-fill" aria-hidden="true"></i></button>
+                          <div class="repo-menu">
+                            <a href="https://github.com/Sama-ndari/ai-operations-manager-agent/commits" target="_blank" rel="noopener noreferrer" data-i18n="repo_menu_commits"></a>
+                            <button type="button" data-copy="https://github.com/Sama-ndari/ai-operations-manager-agent.git" data-i18n="repo_menu_copy"></button>
+                          </div>
+                        </div>
+                      </div>
+                      <span class="repo-row__graph"></span>
+                    </div>
+                  </article>
+                  <article class="repo-row" id="proj_scholarship_title" data-type="AI" data-status="learning" data-language="Python" data-repo="autonomous-scholarship-sdr-agent" data-stars="autonomous-scholarship-sdr-agent">
+                    <div class="repo-row__main">
+                      <h2 class="repo-row__name"><a href="https://github.com/Sama-ndari/autonomous-scholarship-sdr-agent" target="_blank" rel="noopener noreferrer">autonomous-scholarship-sdr-agent</a><span class="repo-row__status" data-i18n="repo_status_learning"></span></h2>
+                      <p class="repo-row__title"><strong data-i18n="proj_scholarship_title"></strong><span data-i18n="proj_scholarship_cat"></span></p>
+                      <p class="repo-row__desc" data-i18n="proj_scholarship_desc"></p>
+                      <button type="button" class="repo-row__more" aria-expanded="false" hidden></button>
+                      <div class="repo-row__topics"><button type="button" data-topic data-i18n="tag_autonomous_agent"></button><button type="button" data-topic data-i18n="tag_ai"></button></div>
+                      <div class="repo-row__meta"><span><i class="repo-lang" data-lang="Python" aria-hidden="true"></i><span data-i18n="code_lang_python"></span></span><span data-i18n="repo_filter_type_ai"></span></div>
+                      <div class="repo-row__links"><a href="https://github.com/Sama-ndari/autonomous-scholarship-sdr-agent" target="_blank" rel="noopener noreferrer"><i class="bi bi-github" aria-hidden="true"></i><span data-i18n="projects_code"></span></a></div>
+                    </div>
+                    <div class="repo-row__side">
+                      <div class="repo-star">
+                        <a class="repo-star__link" href="https://github.com/Sama-ndari/autonomous-scholarship-sdr-agent" target="_blank" rel="noopener noreferrer" data-i18n-title="repo_star_link_title"><i class="bi bi-star" aria-hidden="true"></i><span data-i18n="repo_star_btn"></span></a>
+                        <div class="repo-menu-wrap">
+                          <button type="button" class="repo-star__more" data-menu-toggle aria-expanded="false" data-i18n-aria-label="repo_star_menu"><i class="bi bi-caret-down-fill" aria-hidden="true"></i></button>
+                          <div class="repo-menu">
+                            <a href="https://github.com/Sama-ndari/autonomous-scholarship-sdr-agent/commits" target="_blank" rel="noopener noreferrer" data-i18n="repo_menu_commits"></a>
+                            <button type="button" data-copy="https://github.com/Sama-ndari/autonomous-scholarship-sdr-agent.git" data-i18n="repo_menu_copy"></button>
+                          </div>
+                        </div>
+                      </div>
+                      <span class="repo-row__graph"></span>
+                    </div>
+                  </article>
+                  <article class="repo-row" id="proj_ade_title" data-type="AI" data-status="learning" data-language="Python" data-repo="autonomous-decision-engine" data-stars="autonomous-decision-engine">
+                    <div class="repo-row__main">
+                      <h2 class="repo-row__name"><a href="https://github.com/Sama-ndari/autonomous-decision-engine" target="_blank" rel="noopener noreferrer">autonomous-decision-engine</a><span class="repo-row__status" data-i18n="repo_status_learning"></span></h2>
+                      <p class="repo-row__title"><strong data-i18n="proj_ade_title"></strong><span data-i18n="proj_ade_cat"></span></p>
+                      <p class="repo-row__desc" data-i18n="proj_ade_desc"></p>
+                      <button type="button" class="repo-row__more" aria-expanded="false" hidden></button>
+                      <div class="repo-row__topics"><button type="button" data-topic data-i18n="tag_autonomous_agent"></button><button type="button" data-topic data-i18n="tag_ai"></button></div>
+                      <div class="repo-row__meta"><span><i class="repo-lang" data-lang="Python" aria-hidden="true"></i><span data-i18n="code_lang_python"></span></span><span data-i18n="repo_filter_type_ai"></span></div>
+                      <div class="repo-row__links"><a href="https://github.com/Sama-ndari/autonomous-decision-engine" target="_blank" rel="noopener noreferrer"><i class="bi bi-github" aria-hidden="true"></i><span data-i18n="projects_code"></span></a></div>
+                    </div>
+                    <div class="repo-row__side">
+                      <div class="repo-star">
+                        <a class="repo-star__link" href="https://github.com/Sama-ndari/autonomous-decision-engine" target="_blank" rel="noopener noreferrer" data-i18n-title="repo_star_link_title"><i class="bi bi-star" aria-hidden="true"></i><span data-i18n="repo_star_btn"></span></a>
+                        <div class="repo-menu-wrap">
+                          <button type="button" class="repo-star__more" data-menu-toggle aria-expanded="false" data-i18n-aria-label="repo_star_menu"><i class="bi bi-caret-down-fill" aria-hidden="true"></i></button>
+                          <div class="repo-menu">
+                            <a href="https://github.com/Sama-ndari/autonomous-decision-engine/commits" target="_blank" rel="noopener noreferrer" data-i18n="repo_menu_commits"></a>
+                            <button type="button" data-copy="https://github.com/Sama-ndari/autonomous-decision-engine.git" data-i18n="repo_menu_copy"></button>
+                          </div>
+                        </div>
+                      </div>
+                      <span class="repo-row__graph"></span>
+                    </div>
+                  </article>
+                  <article class="repo-row" id="proj_sentinel_title" data-type="AI" data-status="learning" data-language="Python" data-repo="sentinelai-soc-assistant" data-stars="sentinelai-soc-assistant">
+                    <div class="repo-row__main">
+                      <h2 class="repo-row__name"><a href="portfolio/ai/sentinel/details.html">sentinelai-soc-assistant</a><span class="repo-row__status" data-i18n="repo_status_learning"></span></h2>
+                      <p class="repo-row__title"><strong data-i18n="proj_sentinel_title"></strong><span data-i18n="proj_sentinel_cat"></span></p>
+                      <p class="repo-row__desc" data-i18n="proj_sentinel_desc"></p>
+                      <button type="button" class="repo-row__more" aria-expanded="false" hidden></button>
+                      <div class="repo-row__topics"><button type="button" data-topic data-i18n="tag_cybersecurity"></button></div>
+                      <div class="repo-row__meta"><span><i class="repo-lang" data-lang="Python" aria-hidden="true"></i><span data-i18n="code_lang_python"></span></span><span data-i18n="repo_filter_type_ai"></span></div>
+                      <div class="repo-row__links"><a href="portfolio/ai/sentinel/details.html"><i class="bi bi-file-text" aria-hidden="true"></i><span data-i18n="projects_details"></span></a><a href="https://github.com/Sama-ndari/sentinelai-soc-assistant" target="_blank" rel="noopener noreferrer"><i class="bi bi-github" aria-hidden="true"></i><span data-i18n="projects_code"></span></a></div>
+                    </div>
+                    <div class="repo-row__side">
+                      <div class="repo-star">
+                        <a class="repo-star__link" href="https://github.com/Sama-ndari/sentinelai-soc-assistant" target="_blank" rel="noopener noreferrer" data-i18n-title="repo_star_link_title"><i class="bi bi-star" aria-hidden="true"></i><span data-i18n="repo_star_btn"></span></a>
+                        <div class="repo-menu-wrap">
+                          <button type="button" class="repo-star__more" data-menu-toggle aria-expanded="false" data-i18n-aria-label="repo_star_menu"><i class="bi bi-caret-down-fill" aria-hidden="true"></i></button>
+                          <div class="repo-menu">
+                            <a href="https://github.com/Sama-ndari/sentinelai-soc-assistant/commits" target="_blank" rel="noopener noreferrer" data-i18n="repo_menu_commits"></a>
+                            <button type="button" data-copy="https://github.com/Sama-ndari/sentinelai-soc-assistant.git" data-i18n="repo_menu_copy"></button>
+                          </div>
+                        </div>
+                      </div>
+                      <span class="repo-row__graph"></span>
+                    </div>
+                  </article>
+                  <article class="repo-row" id="proj_aiclone_title" data-type="AI" data-status="learning" data-language="Python" data-repo="personal-ai-clone" data-stars="personal-ai-clone">
+                    <div class="repo-row__main">
+                      <h2 class="repo-row__name"><a href="portfolio/ai/personal-ai-clone/details.html">personal-ai-clone</a><span class="repo-row__status" data-i18n="repo_status_learning"></span></h2>
+                      <p class="repo-row__title"><strong data-i18n="proj_aiclone_title"></strong><span data-i18n="proj_aiclone_cat"></span></p>
+                      <p class="repo-row__desc" data-i18n="proj_aiclone_desc"></p>
+                      <button type="button" class="repo-row__more" aria-expanded="false" hidden></button>
+                      <div class="repo-row__topics"><button type="button" data-topic data-i18n="tag_ai"></button><button type="button" data-topic data-i18n="tag_rag"></button></div>
+                      <div class="repo-row__meta"><span><i class="repo-lang" data-lang="Python" aria-hidden="true"></i><span data-i18n="code_lang_python"></span></span><span data-i18n="repo_filter_type_ai"></span></div>
+                      <div class="repo-row__links"><a href="portfolio/ai/personal-ai-clone/details.html"><i class="bi bi-file-text" aria-hidden="true"></i><span data-i18n="projects_details"></span></a><a href="ai.html"><i class="bi bi-play-circle" aria-hidden="true"></i><span data-i18n="projects_demo"></span></a><a href="https://github.com/Sama-ndari/personal-ai-clone" target="_blank" rel="noopener noreferrer"><i class="bi bi-github" aria-hidden="true"></i><span data-i18n="projects_code"></span></a></div>
+                    </div>
+                    <div class="repo-row__side">
+                      <div class="repo-star">
+                        <a class="repo-star__link" href="https://github.com/Sama-ndari/personal-ai-clone" target="_blank" rel="noopener noreferrer" data-i18n-title="repo_star_link_title"><i class="bi bi-star" aria-hidden="true"></i><span data-i18n="repo_star_btn"></span></a>
+                        <div class="repo-menu-wrap">
+                          <button type="button" class="repo-star__more" data-menu-toggle aria-expanded="false" data-i18n-aria-label="repo_star_menu"><i class="bi bi-caret-down-fill" aria-hidden="true"></i></button>
+                          <div class="repo-menu">
+                            <a href="https://github.com/Sama-ndari/personal-ai-clone/commits" target="_blank" rel="noopener noreferrer" data-i18n="repo_menu_commits"></a>
+                            <button type="button" data-copy="https://github.com/Sama-ndari/personal-ai-clone.git" data-i18n="repo_menu_copy"></button>
+                          </div>
+                        </div>
+                      </div>
+                      <span class="repo-row__graph"></span>
+                    </div>
+                  </article>
+                  <article class="repo-row" id="proj_llmsem_title" data-type="AI" data-status="research" data-language="Python" data-repo="llm-semantic-drift-analysis" data-stars="llm-semantic-drift-analysis">
+                    <div class="repo-row__main">
+                      <h2 class="repo-row__name"><a href="https://github.com/Sama-ndari/llm-semantic-drift-analysis" target="_blank" rel="noopener noreferrer">llm-semantic-drift-analysis</a><span class="repo-row__status" data-i18n="repo_status_research"></span></h2>
+                      <p class="repo-row__title"><strong data-i18n="proj_llmsem_title"></strong><span data-i18n="proj_llmsem_cat"></span></p>
+                      <p class="repo-row__desc" data-i18n="proj_llmsem_desc"></p>
+                      <button type="button" class="repo-row__more" aria-expanded="false" hidden></button>
+                      <div class="repo-row__topics"><button type="button" data-topic data-i18n="tag_nlp"></button><button type="button" data-topic data-i18n="tag_research"></button></div>
+                      <div class="repo-row__meta"><span><i class="repo-lang" data-lang="Python" aria-hidden="true"></i><span data-i18n="code_lang_python"></span></span><span data-i18n="repo_filter_type_ai"></span></div>
+                      <div class="repo-row__links"><a href="https://github.com/Sama-ndari/llm-semantic-drift-analysis" target="_blank" rel="noopener noreferrer"><i class="bi bi-github" aria-hidden="true"></i><span data-i18n="projects_research"></span></a></div>
+                    </div>
+                    <div class="repo-row__side">
+                      <div class="repo-star">
+                        <a class="repo-star__link" href="https://github.com/Sama-ndari/llm-semantic-drift-analysis" target="_blank" rel="noopener noreferrer" data-i18n-title="repo_star_link_title"><i class="bi bi-star" aria-hidden="true"></i><span data-i18n="repo_star_btn"></span></a>
+                        <div class="repo-menu-wrap">
+                          <button type="button" class="repo-star__more" data-menu-toggle aria-expanded="false" data-i18n-aria-label="repo_star_menu"><i class="bi bi-caret-down-fill" aria-hidden="true"></i></button>
+                          <div class="repo-menu">
+                            <a href="https://github.com/Sama-ndari/llm-semantic-drift-analysis/commits" target="_blank" rel="noopener noreferrer" data-i18n="repo_menu_commits"></a>
+                            <button type="button" data-copy="https://github.com/Sama-ndari/llm-semantic-drift-analysis.git" data-i18n="repo_menu_copy"></button>
+                          </div>
+                        </div>
+                      </div>
+                      <span class="repo-row__graph"></span>
+                    </div>
+                  </article>
+                  <article class="repo-row" id="proj_samakod_title" data-type="Web" data-status="deployed" data-language="TypeScript" data-repo="samakod" data-stars="samakod">
+                    <div class="repo-row__main">
+                      <h2 class="repo-row__name"><a href="https://www.samandari.dev/samakod/" target="_blank" rel="noopener noreferrer">samakod</a><span class="repo-row__status" data-i18n="repo_status_deployed"></span></h2>
+                      <p class="repo-row__title"><strong data-i18n="proj_samakod_title"></strong><span data-i18n="proj_samakod_cat"></span></p>
+                      <p class="repo-row__desc" data-i18n="proj_samakod_desc"></p>
+                      <button type="button" class="repo-row__more" aria-expanded="false" hidden></button>
+                      <div class="repo-row__topics"><button type="button" data-topic data-i18n="tag_utility"></button><button type="button" data-topic data-i18n="tag_deployed"></button><button type="button" data-topic data-i18n="tag_open_source"></button></div>
+                      <div class="repo-row__meta"><span><i class="repo-lang" data-lang="TypeScript" aria-hidden="true"></i><span data-i18n="code_lang_typescript"></span></span><span data-i18n="repo_filter_type_web"></span></div>
+                      <div class="repo-row__links"><a href="https://www.samandari.dev/samakod/" target="_blank" rel="noopener noreferrer"><i class="bi bi-play-circle" aria-hidden="true"></i><span data-i18n="projects_demo"></span></a><a href="https://github.com/Sama-ndari/samakod" target="_blank" rel="noopener noreferrer"><i class="bi bi-github" aria-hidden="true"></i><span data-i18n="projects_code"></span></a></div>
+                    </div>
+                    <div class="repo-row__side">
+                      <div class="repo-star">
+                        <a class="repo-star__link" href="https://github.com/Sama-ndari/samakod" target="_blank" rel="noopener noreferrer" data-i18n-title="repo_star_link_title"><i class="bi bi-star" aria-hidden="true"></i><span data-i18n="repo_star_btn"></span></a>
+                        <div class="repo-menu-wrap">
+                          <button type="button" class="repo-star__more" data-menu-toggle aria-expanded="false" data-i18n-aria-label="repo_star_menu"><i class="bi bi-caret-down-fill" aria-hidden="true"></i></button>
+                          <div class="repo-menu">
+                            <a href="https://github.com/Sama-ndari/samakod/commits" target="_blank" rel="noopener noreferrer" data-i18n="repo_menu_commits"></a>
+                            <button type="button" data-copy="https://github.com/Sama-ndari/samakod.git" data-i18n="repo_menu_copy"></button>
+                          </div>
+                        </div>
+                      </div>
+                      <span class="repo-row__graph"></span>
+                    </div>
+                  </article>
+                  <article class="repo-row" id="proj_dropcode_title" data-type="Web" data-status="deployed" data-language="JavaScript" data-repo="dropcode" data-stars="dropcode">
+                    <div class="repo-row__main">
+                      <h2 class="repo-row__name"><a href="https://www.samandari.dev/dropcode/" target="_blank" rel="noopener noreferrer">dropcode</a><span class="repo-row__status" data-i18n="repo_status_deployed"></span></h2>
+                      <p class="repo-row__title"><strong data-i18n="proj_dropcode_title"></strong><span data-i18n="proj_dropcode_cat"></span></p>
+                      <p class="repo-row__desc" data-i18n="proj_dropcode_desc"></p>
+                      <button type="button" class="repo-row__more" aria-expanded="false" hidden></button>
+                      <div class="repo-row__topics"><button type="button" data-topic data-i18n="tag_utility"></button><button type="button" data-topic data-i18n="tag_free"></button><button type="button" data-topic data-i18n="tag_deployed"></button><button type="button" data-topic data-i18n="tag_open_source"></button></div>
+                      <div class="repo-row__meta"><span><i class="repo-lang" data-lang="JavaScript" aria-hidden="true"></i><span data-i18n="code_lang_javascript"></span></span><span data-i18n="repo_filter_type_web"></span></div>
+                      <div class="repo-row__links"><a href="https://www.samandari.dev/dropcode/" target="_blank" rel="noopener noreferrer"><i class="bi bi-play-circle" aria-hidden="true"></i><span data-i18n="projects_demo"></span></a><a href="https://github.com/Sama-ndari/dropcode" target="_blank" rel="noopener noreferrer"><i class="bi bi-github" aria-hidden="true"></i><span data-i18n="projects_code"></span></a></div>
+                    </div>
+                    <div class="repo-row__side">
+                      <div class="repo-star">
+                        <a class="repo-star__link" href="https://github.com/Sama-ndari/dropcode" target="_blank" rel="noopener noreferrer" data-i18n-title="repo_star_link_title"><i class="bi bi-star" aria-hidden="true"></i><span data-i18n="repo_star_btn"></span></a>
+                        <div class="repo-menu-wrap">
+                          <button type="button" class="repo-star__more" data-menu-toggle aria-expanded="false" data-i18n-aria-label="repo_star_menu"><i class="bi bi-caret-down-fill" aria-hidden="true"></i></button>
+                          <div class="repo-menu">
+                            <a href="https://github.com/Sama-ndari/dropcode/commits" target="_blank" rel="noopener noreferrer" data-i18n="repo_menu_commits"></a>
+                            <button type="button" data-copy="https://github.com/Sama-ndari/dropcode.git" data-i18n="repo_menu_copy"></button>
+                          </div>
+                        </div>
+                      </div>
+                      <span class="repo-row__graph"></span>
+                    </div>
+                  </article>
+                  <article class="repo-row" id="proj_samaapps_title" data-type="Mobile" data-status="deployed" data-language="Dart" data-repo="sama-apps" data-stars="sama-apps">
+                    <div class="repo-row__main">
+                      <h2 class="repo-row__name"><a href="https://apps.samandari.dev/" target="_blank" rel="noopener noreferrer">Sama-Apps</a><span class="repo-row__status" data-i18n="repo_status_deployed"></span></h2>
+                      <p class="repo-row__title"><strong data-i18n="proj_samaapps_title"></strong><span data-i18n="proj_samaapps_cat"></span></p>
+                      <p class="repo-row__desc" data-i18n="proj_samaapps_desc"></p>
+                      <button type="button" class="repo-row__more" aria-expanded="false" hidden></button>
+                      <div class="repo-row__topics"><button type="button" data-topic data-i18n="tag_flutter"></button><button type="button" data-topic data-i18n="tag_saas"></button><button type="button" data-topic data-i18n="tag_deployed"></button></div>
+                      <div class="repo-row__meta"><span><i class="repo-lang" data-lang="Dart" aria-hidden="true"></i><span data-i18n="code_lang_dart"></span></span><span data-i18n="repo_filter_type_mobile"></span></div>
+                      <div class="repo-row__links"><a href="https://apps.samandari.dev/" target="_blank" rel="noopener noreferrer"><i class="bi bi-shop" aria-hidden="true"></i><span data-i18n="projects_marketplace"></span></a></div>
+                    </div>
+                    <div class="repo-row__side">
+                      <div class="repo-star">
+                        <a class="repo-star__link" href="https://github.com/Sama-ndari/Sama-Apps" target="_blank" rel="noopener noreferrer" data-i18n-title="repo_star_link_title"><i class="bi bi-star" aria-hidden="true"></i><span data-i18n="repo_star_btn"></span></a>
+                        <div class="repo-menu-wrap">
+                          <button type="button" class="repo-star__more" data-menu-toggle aria-expanded="false" data-i18n-aria-label="repo_star_menu"><i class="bi bi-caret-down-fill" aria-hidden="true"></i></button>
+                          <div class="repo-menu">
+                            <a href="https://github.com/Sama-ndari/Sama-Apps/commits" target="_blank" rel="noopener noreferrer" data-i18n="repo_menu_commits"></a>
+                            <button type="button" data-copy="https://github.com/Sama-ndari/Sama-Apps.git" data-i18n="repo_menu_copy"></button>
+                          </div>
+                        </div>
+                      </div>
+                      <span class="repo-row__graph"></span>
+                    </div>
+                  </article>
+                  <article class="repo-row" id="proj_samaweb_title" data-type="Web" data-status="deployed" data-language="TypeScript" data-repo="sama-web" data-stars="sama-web">
+                    <div class="repo-row__main">
+                      <h2 class="repo-row__name"><a href="https://web.samandari.dev/" target="_blank" rel="noopener noreferrer">sama-web</a><span class="repo-row__status" data-i18n="repo_status_deployed"></span></h2>
+                      <p class="repo-row__title"><strong data-i18n="proj_samaweb_title"></strong><span data-i18n="proj_samaweb_cat"></span></p>
+                      <p class="repo-row__desc" data-i18n="proj_samaweb_desc"></p>
+                      <button type="button" class="repo-row__more" aria-expanded="false" hidden></button>
+                      <div class="repo-row__topics"><button type="button" data-topic data-i18n="tag_saas"></button><button type="button" data-topic data-i18n="tag_deployed"></button></div>
+                      <div class="repo-row__meta"><span><i class="repo-lang" data-lang="TypeScript" aria-hidden="true"></i><span data-i18n="code_lang_typescript"></span></span><span data-i18n="repo_filter_type_web"></span></div>
+                      <div class="repo-row__links"><a href="https://web.samandari.dev/" target="_blank" rel="noopener noreferrer"><i class="bi bi-globe" aria-hidden="true"></i><span data-i18n="projects_website"></span></a></div>
+                    </div>
+                    <div class="repo-row__side">
+                      <div class="repo-star">
+                        <a class="repo-star__link" href="https://github.com/Sama-ndari/sama-web" target="_blank" rel="noopener noreferrer" data-i18n-title="repo_star_link_title"><i class="bi bi-star" aria-hidden="true"></i><span data-i18n="repo_star_btn"></span></a>
+                        <div class="repo-menu-wrap">
+                          <button type="button" class="repo-star__more" data-menu-toggle aria-expanded="false" data-i18n-aria-label="repo_star_menu"><i class="bi bi-caret-down-fill" aria-hidden="true"></i></button>
+                          <div class="repo-menu">
+                            <a href="https://github.com/Sama-ndari/sama-web/commits" target="_blank" rel="noopener noreferrer" data-i18n="repo_menu_commits"></a>
+                            <button type="button" data-copy="https://github.com/Sama-ndari/sama-web.git" data-i18n="repo_menu_copy"></button>
+                          </div>
+                        </div>
+                      </div>
+                      <span class="repo-row__graph"></span>
+                    </div>
+                  </article>
+              </div>
+              <div class="ux-empty" id="repoEmpty" hidden>
+                <p class="ux-empty__title" data-i18n="projects_empty_title"></p>
+                <p class="ux-empty__text" data-i18n="projects_empty_text"></p>
+                <div class="ux-empty__actions">
+                  <button type="button" class="ux-empty__chip" id="repoEmptyClear" data-i18n="projects_empty_clear"></button>
+                  <button type="button" class="ux-empty__chip" id="repoEmptyAi" data-i18n="projects_empty_ai"></button>
                 </div>
               </div>
             </section>
@@ -167,22 +715,6 @@
     </main>
   </div>
 
-  <footer id="footer">
-    <div class="container">
-      <h3 data-i18n="footer_name">Jules Cesar Junior Ndayisenga</h3>
-      <p data-i18n="footer_quote">"The best way to predict the future…"</p>
-      <div class="social-links">
-        <a href="https://x.com/sama_ndari" data-i18n-aria-label="footer_aria_twitter" target="_blank" rel="noopener noreferrer"><i class="bi bi-twitter-x"></i></a>
-        <a href="https://www.reddit.com/user/Samandari_/" data-i18n-aria-label="footer_aria_reddit" target="_blank" rel="noopener noreferrer"><i class="bi bi-reddit"></i></a>
-        <a href="https://wa.me/+25777568903" data-i18n-aria-label="footer_aria_whatsapp" target="_blank" rel="noopener noreferrer"><i class="bi bi-whatsapp"></i></a>
-        <a href="https://www.linkedin.com/in/sama-ndari/" data-i18n-aria-label="footer_aria_linkedin" target="_blank" rel="noopener noreferrer"><i class="bi bi-linkedin"></i></a>
-        <a href="https://huggingface.co/samandari" data-i18n-aria-label="footer_aria_huggingface" target="_blank" rel="noopener noreferrer"><i class="bi bi-robot"></i></a>
-        <a href="https://github.com/Sama-ndari" data-i18n-aria-label="footer_aria_github" target="_blank" rel="noopener noreferrer"><i class="bi bi-github"></i></a>
-      </div>
-      <div class="copyright">&copy;<strong><span id="current_year"></span></strong></div>
-      <div class="credits" data-i18n="footer_designed">Designed by Samandari</div>
-    </div>
-  </footer>
 
   <dialog id="repoNewJoke" class="repo-new-joke" data-i18n-aria-label="repo_new_joke_title">
     <div class="repo-new-joke__panel">
@@ -199,13 +731,16 @@
     </div>
   </dialog>
 
-  <script defer src="assets/vendor/aos/aos.js"></script>
-  <script defer src="assets/vendor/glightbox/js/glightbox.min.js"></script>
   <a href="#" class="back-to-top d-flex align-items-center justify-content-center" data-i18n-aria-label="nav_back_to_top_aria"><i class="bi bi-arrow-up-short" aria-hidden="true"></i></a>
 
   <script defer src="assets/js/command-palette.js"></script>
   <script defer src="assets/js/ux-shell.js"></script>
+  <script defer src="assets/js/site-footer.js"></script>
   <script defer src="assets/js/main.js"></script>
+  <script defer src="assets/js/motion.js"></script>
+  <script defer src="assets/js/repo-activity.js"></script>
+  <script defer src="assets/js/projects-list.js"></script>
+  <script defer src="assets/js/sticky-aside.js"></script>
 
   <script defer src="assets/js/clone-launcher.js"></script>
 </body>

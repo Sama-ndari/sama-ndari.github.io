@@ -128,9 +128,11 @@
   padding-top: 0;
 }
 
+/* On a phone the months and the days scroll together. */
 .impact-heatmap-cols {
   flex: 1;
   min-width: 0;
+  overflow-x: auto;
 }
 
 .impact-months-row {
@@ -157,7 +159,6 @@
 }
 
 .impact-grid-wrap {
-  overflow-x: auto;
   padding-bottom: 2px;
 }
 
@@ -223,6 +224,27 @@
 
 .impact-cell--l4 {
   background: #39d353;
+}
+
+/* The weeks light up from January to December once the calendar is seen, and again for another year */
+.impact-grid.will-reveal:not(.is-seen) .impact-cell {
+  visibility: hidden;
+}
+
+.impact-grid.is-seen :is(.impact-cell--l1, .impact-cell--l2, .impact-cell--l3, .impact-cell--l4) {
+  animation: impact-cell-light 0.45s ease-out calc(var(--week) * 24ms) backwards;
+}
+
+@keyframes impact-cell-light {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+
+  60% {
+    opacity: 1;
+    transform: scale(1.35);
+  }
 }
 
 .impact-heatmap-legend {

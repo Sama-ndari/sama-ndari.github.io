@@ -1,81 +1,6 @@
 /* --------------------------------------------------------------------------
    Command palette (GitHub-style / search)
    -------------------------------------------------------------------------- */
-.gh-search {
-  display: inline-flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  cursor: pointer;
-  text-align: left;
-  font-family: inherit;
-  transition: border-color var(--transition-base), background var(--transition-base);
-}
-
-.gh-search:hover,
-.gh-search:focus-visible {
-  border-color: var(--accent);
-  outline: none;
-}
-
-.gh-search-label {
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.gh-search-kbd {
-  flex-shrink: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 22px;
-  height: 20px;
-  padding: 0 6px;
-  font-size: 11px;
-  font-family: var(--font-mono, ui-monospace, monospace);
-  color: var(--text-secondary);
-  background: var(--bg);
-  border: 1px solid var(--border-muted);
-  border-radius: 4px;
-  line-height: 1;
-}
-
-.gh-search-icon {
-  display: none;
-  font-size: 16px;
-  line-height: 1;
-  color: var(--text-secondary);
-}
-
-@media (max-width: 991.98px) {
-  .gh-topbar-inner {
-    gap: 8px;
-  }
-
-  .gh-search {
-    flex: 0 0 32px;
-    width: 32px;
-    min-width: 32px;
-    max-width: 32px;
-    height: 32px;
-    margin: 0 0 0 auto;
-    padding: 0;
-    justify-content: center;
-  }
-
-  .gh-search-label,
-  .gh-search-kbd {
-    display: none !important;
-  }
-
-  .gh-search-icon {
-    display: inline-flex;
-  }
-}
-
 .gh-command-palette::backdrop {
   background: rgba(1, 4, 9, 0.72);
 }
@@ -178,10 +103,4 @@
   text-align: center;
   font-size: 13px;
   color: var(--text-secondary);
-}
-
-html[data-app-page="projects"] .portfolio-item.gh-command-highlight .project-card {
-  outline: 2px solid rgba(88, 166, 255, 0.65);
-  outline-offset: 2px;
-  border-radius: var(--radius-sm, 6px);
 }

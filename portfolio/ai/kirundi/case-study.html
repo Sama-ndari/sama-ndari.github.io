@@ -24,88 +24,132 @@
     <link href="../../../assets/css/style.css" rel="stylesheet" />
     <script src="../../../assets/js/i18n.js"></script>
     <script>applyI18nHead();</script>
+  <script>if (window.self !== window.top) document.documentElement.classList.add("is-embedded");</script>
   </head>
 
-  <body>
-    <nav class="portfolio-detail-nav" data-i18n-aria-label="nav_secondary_aria">
-      <div class="container">
-        <a href="../../../projects.html" class="portfolio-detail-back"><i class="bi bi-arrow-left" aria-hidden="true"></i><span data-i18n="project_detail_back"></span></a>
+<body>
+  <header class="gh-topbar">
+    <div class="gh-topbar-inner container-lg">
+      <a href="../../../index.html" class="gh-logo" data-i18n-title="gh_logo_home"><img src="../../../assets/img/icon.png" alt="" data-i18n-alt="img_alt_site_logo" width="34" height="34" loading="eager"><span class="gh-logo__name">Samandari</span><span class="gh-logo__page" data-i18n="nav_projects">Projects</span></a>
+      <nav class="gh-tabs" id="navbar" data-i18n-aria-label="nav_primary_aria">
+        <div class="gh-tabs-inner">
+          <a href="../../../index.html" class="gh-tab"><span data-i18n="gh_tab_overview">Overview</span></a>
+          <a href="../../../projects.html" class="gh-tab is-active" aria-current="page"><span data-i18n="nav_projects">Projects</span><svg class="gh-tab-pulse" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path class="gh-tab-pulse__mask" d="M0 17H100"/><path d="M0 17H34l5-3 4 3h4l2 3 4-18 4 22 3-7h5l5-4 5 4H100"/></svg></a>
+          <a href="../../../resume.html" class="gh-tab"><span data-i18n="nav_resume">Resume</span></a>
+          <a href="../../../services.html" class="gh-tab"><span data-i18n="nav_services">Services</span></a>
+          <a href="../../../contact.html" class="gh-tab"><span data-i18n="nav_contact">Contact</span></a>
+        </div>
+      </nav>
+      <input type="search" class="gh-search" data-i18n-placeholder="gh_search_placeholder" placeholder="Search" aria-label="Open command palette">
+      <div class="gh-topbar-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" data-i18n-title="theme_toggle_title" data-i18n-aria-label="theme_toggle_aria"><i class="bi bi-sun" aria-hidden="true"></i><span class="theme-toggle__label"></span></button>
+        <button class="lang-toggle" id="langToggle" type="button" data-i18n-title="lang_toggle_title"><span class="lang-toggle__option" data-lang="fr"><span class="lang-toggle__short">FR</span><span class="lang-toggle__long">Français</span></span><span class="lang-toggle__option" data-lang="en"><span class="lang-toggle__short">EN</span><span class="lang-toggle__long">English</span></span></button>
       </div>
-    </nav>
-    <main id="main">
-      <section id="portfolio-details" class="portfolio-details">
-        <div class="container">
-          <div class="row gy-4">
-
-            <div class="col-lg-12">
-              <div class="portfolio-description">
-
-                <div class="d-flex align-items-center mb-4">
-                  <span class="badge bg-primary bg-opacity-10 text-primary me-3 p-2" style="font-size: 1.2rem;"><i class="bi bi-rocket-takeoff"></i></span>
-                  <div>
-                    <h2 class="mb-0" data-i18n="kirundi_cs_hero_title"></h2>
-                    <small class="text-muted" data-i18n="kirundi_cs_hero_meta"></small>
-                  </div>
-                </div>
-
-                <h4 class="fw-bold text-danger mb-2" data-i18n="kirundi_cs_problem_title"></h4>
+      <button class="mobile-nav-toggle bi bi-list" type="button" aria-expanded="false" aria-controls="navbar" data-i18n-aria-label="nav_mobile_menu_aria"></button>
+    </div>
+  </header>
+  <div class="gh-app">
+    <main id="main" class="portfolio-details pj">
+      <header class="pj-head">
+        <a href="../../../projects.html" target="_top" class="portfolio-detail-back"><i class="bi bi-arrow-left" aria-hidden="true"></i><span data-i18n="project_detail_back"></span></a>
+        <div class="pj-head__row">
+          <span class="pj-head__icon" aria-hidden="true"><i class="bi bi-soundwave"></i></span>
+          <h1 class="pj-head__name"><span class="pj-head__owner">Sama-ndari /</span> kirundi-ai</h1>
+          <span class="pj-head__status" data-i18n="repo_status_flagship"></span>
+          <div class="pj-head__actions">
+            <a href="https://huggingface.co/datasets/Ijwi-ry-Ikirundi-AI/Kirundi_Open_Speech_Dataset" target="_blank" rel="noopener noreferrer" class="gh-cta-btn gh-cta-btn--primary"><i class="bi bi-database" aria-hidden="true"></i><span data-i18n="projects_dataset"></span></a>
+          </div>
+        </div>
+        <nav class="pj-tabs" data-i18n-aria-label="pj_nav_aria">
+          <a href="details.html" class="pj-tab"><i class="bi bi-images" aria-hidden="true"></i><span data-i18n="projects_details"></span></a>
+          <a href="case-study.html" class="pj-tab is-active" aria-current="page"><i class="bi bi-journal-text" aria-hidden="true"></i><span data-i18n="projects_case_study"></span></a>
+          <a href="architecture.html" class="pj-tab"><i class="bi bi-diagram-3" aria-hidden="true"></i><span data-i18n="projects_architecture"></span></a>
+          <a href="fellowship.html" class="pj-tab"><i class="bi bi-award" aria-hidden="true"></i><span data-i18n="projects_fellowship"></span></a>
+        </nav>
+      </header>
+      <div class="pj-grid">
+        <div class="pj-main">
+          <article class="gh-box pj-readme">
+            <div class="gh-box__head"><i class="bi bi-list-ul" aria-hidden="true"></i><span>case-study.md</span></div>
+            <div class="pj-readme__body" id="readme">
+              <h2 data-i18n="kirundi_cs_hero_title"></h2>
+              <p class="pj-readme__meta" data-i18n="kirundi_cs_hero_meta"></p>
+              <section class="pj-sec" id="problem">
+                <h3 data-i18n="kirundi_cs_problem_title"></h3>
                 <p data-i18n="kirundi_cs_problem_p"></p>
-
-                <h4 class="fw-bold mb-2" style="color: #58a6ff;" data-i18n="kirundi_cs_solution_title"></h4>
+              </section>
+              <section class="pj-sec" id="solution">
+                <h3 data-i18n="kirundi_cs_solution_title"></h3>
                 <p data-i18n="kirundi_cs_solution_intro"></p>
-                <ul>
+                <ul class="pj-checks">
                   <li data-i18n="kirundi_cs_sol_li1"></li>
                   <li data-i18n="kirundi_cs_sol_li2"></li>
                   <li data-i18n="kirundi_cs_sol_li3"></li>
                   <li data-i18n="kirundi_cs_sol_li4"></li>
                 </ul>
-
-                <h4 class="fw-bold text-success mb-3" data-i18n="kirundi_cs_results_title"></h4>
-                <div class="row text-center mb-4 g-3">
-                  <div class="col-6 col-md-3">
-                    <div class="p-3 bg-light rounded">
-                      <h3 class="fw-bold mb-0" style="color: #58a6ff;"><span class="live-sentences">4,700</span>+</h3>
-                      <small class="text-muted" data-i18n="kirundi_cs_stat_sentences"></small>
-                    </div>
+              </section>
+              <section class="pj-sec" id="results">
+                <h3 data-i18n="kirundi_cs_results_title"></h3>
+                <dl class="pj-stats">
+                  <div>
+                    <dt data-i18n="kirundi_cs_stat_sentences"></dt>
+                    <dd><span class="live-sentences">4,700</span>+</dd>
                   </div>
-                  <div class="col-6 col-md-3">
-                    <div class="p-3 bg-light rounded">
-                      <h3 class="fw-bold mb-0" style="color: #58a6ff;">32,900+</h3>
-                      <small class="text-muted" data-i18n="kirundi_cs_stat_words"></small>
-                    </div>
+                  <div>
+                    <dt data-i18n="kirundi_cs_stat_words"></dt>
+                    <dd>32,900+</dd>
                   </div>
-                  <div class="col-6 col-md-3">
-                    <div class="p-3 bg-light rounded">
-                      <h3 class="fw-bold mb-0" style="color: #58a6ff;">$0</h3>
-                      <small class="text-muted" data-i18n="kirundi_cs_stat_cost"></small>
-                    </div>
+                  <div>
+                    <dt data-i18n="kirundi_cs_stat_cost"></dt>
+                    <dd>$0</dd>
                   </div>
-                  <div class="col-6 col-md-3">
-                    <div class="p-3 bg-light rounded">
-                      <h3 class="fw-bold mb-0" style="color: #58a6ff;" id="cs-downloads">...</h3>
-                      <small class="text-muted" data-i18n="kirundi_cs_stat_downloads"></small>
-                    </div>
+                  <div>
+                    <dt data-i18n="kirundi_cs_stat_downloads"></dt>
+                    <dd id="cs-downloads">...</dd>
                   </div>
-                </div>
-
-                <h4 class="fw-bold mb-2" style="color: #d2a8ff;" data-i18n="kirundi_cs_decisions_title"></h4>
-                <ul>
+                </dl>
+              </section>
+              <section class="pj-sec" id="decisions">
+                <h3 data-i18n="kirundi_cs_decisions_title"></h3>
+                <ul class="pj-rows">
                   <li data-i18n="kirundi_cs_dec_li1"></li>
                   <li data-i18n="kirundi_cs_dec_li2"></li>
                   <li data-i18n="kirundi_cs_dec_li3"></li>
                 </ul>
-
-                <h4 class="fw-bold mb-2" style="color: var(--accent);" data-i18n="kirundi_cs_matters_title"></h4>
-                <p class="mb-0" data-i18n="kirundi_cs_matters_p"></p>
-
-              </div>
+              </section>
+              <section class="pj-sec" id="matters">
+                <h3 data-i18n="kirundi_cs_matters_title"></h3>
+                <p data-i18n="kirundi_cs_matters_p"></p>
+              </section>
             </div>
-
-          </div>
+          </article>
         </div>
-      </section>
+        <aside class="pj-aside" data-sticky-aside>
+          <section>
+            <h2 data-i18n="pj_about"></h2>
+            <p data-i18n="proj_kirundi_desc"></p>
+          </section>
+          <section>
+            <h2 data-i18n="kirundi_det_info_h"></h2>
+            <ul class="pj-info">
+              <li data-i18n="kirundi_det_li1"></li>
+              <li data-i18n="kirundi_det_li2"></li>
+              <li data-i18n="kirundi_det_li3"></li>
+              <li data-i18n="kirundi_det_li4"></li>
+              <li data-i18n="kirundi_det_li5"></li>
+            </ul>
+          </section>
+          <section>
+            <h2 data-i18n="pj_related"></h2>
+            <ul class="pj-related">
+              <li><a href="../../../projects.html#proj_contrib_title" target="_top"><i class="bi bi-journal-bookmark" aria-hidden="true"></i><span data-i18n="proj_contrib_title"></span></a></li>
+              <li><a href="../../../projects.html#proj_langid_title" target="_top"><i class="bi bi-journal-bookmark" aria-hidden="true"></i><span data-i18n="proj_langid_title"></span></a></li>
+            </ul>
+          </section>
+        </aside>
+      </div>
     </main>
-
+  </div>
     <script src="../../../assets/vendor/aos/aos.js"></script>
     <script src="../../../assets/vendor/glightbox/js/glightbox.min.js"></script>
     <script src="../../../assets/vendor/swiper/swiper-bundle.min.js"></script>
@@ -113,31 +157,15 @@
     <script src="../../../assets/js/i18n-kirundi.js"></script>
   <a href="#" class="back-to-top d-flex align-items-center justify-content-center" data-i18n-aria-label="nav_back_to_top_aria"><i class="bi bi-arrow-up-short" aria-hidden="true"></i></a>
 
+    <script src="../../../assets/js/i18n-pages.js"></script>
+    <script src="../../../assets/js/command-palette.js"></script>
+    <script src="../../../assets/js/site-footer.js"></script>
     <script src="../../../assets/js/main.js"></script>
+    <script src="../../../assets/js/sticky-aside.js"></script>
+    <script src="../../../assets/js/project-page.js"></script>
 
-    <script>
-      (async function () {
-        try {
-          var results = await Promise.allSettled([
-            fetch('https://huggingface.co/api/datasets/Ijwi-ry-Ikirundi-AI/Kirundi_Open_Speech_Dataset'),
-            fetch('https://huggingface.co/datasets/Ijwi-ry-Ikirundi-AI/Kirundi_Open_Speech_Dataset/raw/main/metadata.csv')
-          ]);
-          if (results[0].status === 'fulfilled') {
-            var hfData = await results[0].value.json();
-            var dlEl = document.getElementById('cs-downloads');
-            if (dlEl && hfData.downloads > 0) dlEl.textContent = hfData.downloads.toLocaleString();
-          }
-          if (results[1].status === 'fulfilled') {
-            var text = await results[1].value.text();
-            var rows = text.split('\n').filter(function (l) { return l.trim().length > 0; }).length - 1;
-            document.querySelectorAll('.live-sentences').forEach(function (el) {
-              el.textContent = Math.max(0, rows).toLocaleString();
-            });
-          }
-        } catch (_) {}
-      })();
-    </script>
-  
+  <script defer src="../../../assets/js/kirundi-live.js"></script>
+
   <script defer src="../../../assets/js/clone-launcher.js"></script>
 </body>
 </html>

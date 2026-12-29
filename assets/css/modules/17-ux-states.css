@@ -244,10 +244,6 @@
   animation: ux-spin 0.7s linear infinite;
 }
 
-.me-chat__send.ux-btn-loading {
-  color: var(--text-primary);
-}
-
 #form-status.is-success {
   color: #0d1117;
   background: #2ea043;
@@ -284,28 +280,6 @@
   font-size: 12px;
 }
 
-.ux-infinite-loader {
-  display: none;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  padding: 18px 8px 8px;
-  color: var(--text-secondary);
-  font-size: 13px;
-}
-
-.ux-infinite-loader.is-visible {
-  display: flex;
-}
-
-.ux-infinite-loader__dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--gh-link);
-  animation: ux-pulse 1s ease-in-out infinite;
-}
-
 .ux-fetch-error {
   margin: 12px 0;
   padding: 12px 14px;
@@ -333,24 +307,11 @@
   }
 }
 
-@keyframes ux-pulse {
-  0%,
-  100% {
-    opacity: 0.35;
-    transform: scale(0.85);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .ux-top-progress__bar,
   .ux-ptr,
   .ux-btn-spinner,
-  .ux-ptr__spinner,
-  .ux-infinite-loader__dot {
+  .ux-ptr__spinner {
     animation: none;
     transition: none;
   }

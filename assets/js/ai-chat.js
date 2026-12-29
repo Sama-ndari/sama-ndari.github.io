@@ -1,5 +1,6 @@
 /**
- * Personal AI clone chat — calls creative-muse-backend /api/me-chat.
+ * Personal AI clone chat: conversations on this device, answers from creative-muse-backend /api/me-chat.
+ * Needs clone-store.js, clone-render.js, clone-sidebar.js and clone-commands.js.
  */
 (function () {
   "use strict";
@@ -7,536 +8,324 @@
   const API_URL =
     window.ME_CHAT_API_URL ??
     "https://creative-muse-backend.vercel.app/api/me-chat";
+  const MAX_INPUT_HEIGHT = 180;
+  const COPIED_MS = 1500;
+  /** Question left by clone-launcher.js. */
+  const QUESTION_KEY = "sama-clone-question";
 
-  const STORAGE_KEY = "portfolio-me-chat-history-v1";
-  const AVATAR_SRC = "assets/img/icon.png";
-  const MAX_STORED_TURNS = 20;
-
+  const store = window.CloneStore;
+  const view = window.CloneRender;
+  const sidebar = window.CloneSidebar;
+  const commands = window.CloneCommands;
+  const scrollEl = document.getElementById("clone-scroll");
   const messagesEl = document.getElementById("me-chat-messages");
   const welcomeEl = document.getElementById("me-chat-welcome");
+  const titleEl = document.getElementById("clone-title");
+  const statusEl = document.getElementById("me-chat-status");
   const formEl = document.getElementById("me-chat-form");
   const inputEl = document.getElementById("me-chat-input");
   const sendBtn = document.getElementById("me-chat-send");
   const clearBtn = document.getElementById("me-chat-clear");
-  const suggestionsEl = document.getElementById("me-chat-suggestions");
 
-  if (!messagesEl || !formEl || !inputEl || !sendBtn) {
-    return;
-  }
+  if (!store || !view || !sidebar || !commands || !formEl) return;
 
-  /** @type {{ role: 'user' | 'assistant', content: string }[]} */
-  let history = loadHistory();
-  /** Index in `history` of the user turn currently being edited (or null). */
+  /** Requests in progress by conversation id. */
+  const pending = new Map();
+  /** Last error by conversation id, until the next question. */
+  const failures = new Map();
+  /** Index of the question being edited, or null. */
   let editingIndex = null;
-  /** Guards against overlapping requests (double-click / stacked handlers). */
-  let isGenerating = false;
 
-  /** Wait time the backend asks for, from its JSON body or the header. */
-  function retryAfterSeconds(res, data) {
-    if (typeof data?.retryAfter === "number" && data.retryAfter > 0) {
-      return Math.round(data.retryAfter);
-    }
-    const header = Number.parseInt(res.headers.get("Retry-After") ?? "", 10);
-    return Number.isFinite(header) && header > 0 ? header : null;
+  /* ----- Display ----- */
+
+  function activeId() {
+    return store.active()?.id ?? null;
   }
 
-  /** Sentence shown when the caller is over the backend quota. */
-  function rateLimitMessage(res, data) {
-    const seconds = retryAfterSeconds(res, data);
-    if (seconds === null) {
-      return translate(
-        "ux_rate_limited_chat_generic",
-        "Too many messages. Please slow down."
-      );
-    }
-    return translate(
-      "ux_rate_limited_chat",
-      "Too many messages. Try again in {seconds} s."
-    ).replace("{seconds}", String(seconds));
+  function paintSendButton() {
+    const isAnswering = pending.has(activeId());
+    const label = t(isAnswering ? "clone_stop" : "clone_send_aria");
+    sendBtn.innerHTML = `<i class="bi ${isAnswering ? "bi-stop-fill" : "bi-arrow-up"}" aria-hidden="true"></i>`;
+    sendBtn.setAttribute("aria-label", label);
+    sendBtn.title = label;
+    sendBtn.disabled = !isAnswering && !inputEl.value.trim();
   }
 
-  function translate(key, fallback) {
-    if (typeof t === "function") {
-      const value = t(key);
-      if (value && value !== key) {
-        return value;
-      }
-    }
-    return fallback;
+  function paintSeconds() {
+    const request = pending.get(activeId());
+    const target = messagesEl.querySelector("[data-seconds]");
+    if (request && target) target.textContent = `${Math.round((Date.now() - request.startedAt) / 1000)} s`;
   }
 
-  function trimHistory(entries) {
-    return entries.slice(-MAX_STORED_TURNS * 2);
+  function threadRows(conversation) {
+    if (!conversation) return [];
+    const lastIndex = conversation.messages.length - 1;
+    const rows = conversation.messages.map((message, index) => view.messageRow(message, index, index === lastIndex));
+    if (conversation.isExample) rows.push(view.noteRow(t("clone_example_note")));
+    if (pending.has(conversation.id)) rows.push(view.thinkingRow());
+    if (failures.has(conversation.id)) rows.push(view.failureRow(failures.get(conversation.id)));
+    return rows;
   }
 
-  function loadHistory() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) {
-        return [];
-      }
-
-      const parsed = JSON.parse(raw);
-      if (!Array.isArray(parsed)) {
-        return [];
-      }
-
-      return trimHistory(
-        parsed.filter(
-          (entry) =>
-            entry &&
-            typeof entry === "object" &&
-            (entry.role === "user" || entry.role === "assistant") &&
-            typeof entry.content === "string"
-        )
-      );
-    } catch {
-      return [];
-    }
+  function render() {
+    const conversation = store.active();
+    messagesEl.replaceChildren(...threadRows(conversation));
+    welcomeEl.hidden = Boolean(conversation);
+    titleEl.textContent = conversation ? store.titleOf(conversation) : t("clone_new");
+    clearBtn.hidden = !conversation || Boolean(conversation.isExample);
+    sidebar.render(activeId());
+    paintSendButton();
+    paintSeconds();
   }
 
-  function saveHistory() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(trimHistory(history)));
-  }
-
-  function escapeHtml(text) {
-    const div = document.createElement("div");
-    div.textContent = text;
-    return div.innerHTML;
-  }
-
-  function renderRichText(text) {
-    let html = escapeHtml(text);
-    html = html.replace(/`([^`]+)`/g, "<code>$1</code>");
-    html = html.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
-    html = html.replace(
-      /(https?:\/\/[^\s<]+)/g,
-      '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>'
-    );
-    const paragraphs = html
-      .split(/\n{2,}/)
-      .map((block) => block.replace(/\n/g, "<br />"));
-    return paragraphs.map((block) => `<p>${block}</p>`).join("");
-  }
-
-  function toggleWelcome() {
-    if (!welcomeEl) {
-      return;
-    }
-    const hasMessages =
-      history.length > 0 || messagesEl.querySelector(".me-chat-msg") !== null;
-    welcomeEl.classList.toggle("is-hidden", hasMessages);
-    // Suggestion chips are an onboarding affordance — hide them once chatting.
-    document.body.classList.toggle("me-chat-active", hasMessages);
-  }
-
-  function buildAssistantAvatar() {
-    const avatar = document.createElement("div");
-    avatar.className = "me-chat-msg__avatar";
-    const img = document.createElement("img");
-    img.src = AVATAR_SRC;
-    img.alt = "";
-    img.width = 30;
-    img.height = 30;
-    img.decoding = "async";
-    img.loading = "lazy";
-    avatar.appendChild(img);
-    return avatar;
-  }
-
-  function buildMessage(role, content, className) {
-    const row = document.createElement("article");
-    row.className = `me-chat-msg ${className}`;
-
-    if (role === "error") {
-      const bubble = document.createElement("div");
-      bubble.className = "me-chat-msg__bubble";
-      bubble.textContent = content;
-      row.appendChild(bubble);
-      return row;
-    }
-
-    // User: right-aligned bubble with a hover "edit" affordance.
-    if (role === "user") {
-      row.dataset.raw = content;
-      const editLabel = translate("clone_edit", "Edit message");
-      const actions = document.createElement("div");
-      actions.className = "me-chat-msg__actions me-chat-msg__actions--user";
-      actions.innerHTML =
-        `<button type="button" class="me-chat-msg__action me-chat-msg__edit" title="${editLabel}" aria-label="${editLabel}">` +
-        '<i class="bi bi-pencil" aria-hidden="true"></i></button>';
-      const bubble = document.createElement("div");
-      bubble.className = "me-chat-msg__bubble";
-      const author = translate("clone_author_visitor", "You");
-      bubble.innerHTML = `<span class="sr-only">${escapeHtml(author)}: </span>`;
-      bubble.appendChild(document.createTextNode(content));
-      row.appendChild(actions);
-      row.appendChild(bubble);
-      return row;
-    }
-
-    // Assistant: avatar + free-flowing text, no card/header.
-    row.appendChild(buildAssistantAvatar());
-    row.dataset.raw = content;
-    const body = document.createElement("div");
-    body.className = "me-chat-msg__body";
-    const author = translate("clone_author_assistant", "Samandari");
-    body.innerHTML =
-      `<span class="sr-only">${escapeHtml(author)}: </span>` + renderRichText(content);
-    body.appendChild(buildAssistantActions());
-    row.appendChild(body);
-    return row;
-  }
-
-  function buildAssistantActions() {
-    const copyLabel = translate("clone_copy", "Copy");
-    const regenLabel = translate("clone_regenerate", "Regenerate");
-    const actions = document.createElement("div");
-    actions.className = "me-chat-msg__actions";
-    actions.innerHTML =
-      `<button type="button" class="me-chat-msg__action me-chat-msg__copy" title="${copyLabel}" aria-label="${copyLabel}">` +
-      '<i class="bi bi-clipboard" aria-hidden="true"></i></button>' +
-      `<button type="button" class="me-chat-msg__action me-chat-msg__regen" title="${regenLabel}" aria-label="${regenLabel}">` +
-      '<i class="bi bi-arrow-clockwise" aria-hidden="true"></i></button>';
-    return actions;
-  }
-
-  /** Only the latest assistant reply gets the Regenerate affordance. */
-  function markLastAssistant() {
-    const rows = messagesEl.querySelectorAll(".me-chat-msg.assistant:not(.typing)");
-    rows.forEach((row, index) => row.classList.toggle("is-last", index === rows.length - 1));
-  }
-
-  function appendMessage(role, content, className) {
-    const row = buildMessage(role, content, className || role);
-    messagesEl.appendChild(row);
-    markLastAssistant();
-    scrollToBottom();
-    return row;
-  }
-
-  function scrollToBottom() {
-    // Natural page flow: bring the newest row into view rather than scrolling
-    // an inner container (the thread grows the page height like a discussion).
+  /** Shows the end of the thread, or the start of an answer taller than the screen. */
+  function scrollToLatest() {
     const last = messagesEl.lastElementChild;
-    if (last && typeof last.scrollIntoView === "function") {
-      last.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    }
-  }
-
-  function showTyping() {
-    const row = document.createElement("article");
-    row.className = "me-chat-msg assistant typing";
-    row.innerHTML =
-      `<div class="me-chat-msg__avatar"><img src="${AVATAR_SRC}" alt="" width="30" height="30" decoding="async" /></div>` +
-      `<div class="me-chat-msg__body"><span class="me-chat__thinking">${translate(
-        "clone_thinking",
-        "Thinking…"
-      )}</span></div>`;
-    messagesEl.appendChild(row);
-    scrollToBottom();
-    return row;
+    if (!last) return;
+    const isTall = last.offsetHeight > scrollEl.clientHeight;
+    scrollEl.scrollTop = isTall ? last.offsetTop - 16 : scrollEl.scrollHeight;
   }
 
   function autoResize() {
     inputEl.style.height = "auto";
-    inputEl.style.height = `${Math.min(Math.max(inputEl.scrollHeight, 24), 180)}px`;
+    inputEl.style.height = `${Math.min(inputEl.scrollHeight, MAX_INPUT_HEIGHT)}px`;
   }
 
-  function clearChat() {
-    history = [];
-    localStorage.removeItem(STORAGE_KEY);
-    renderHistory();
-    inputEl.focus();
+  /** On phones the focus would open the keyboard over the conversation. */
+  function focusInput() {
+    if (window.matchMedia("(hover: hover)").matches) inputEl.focus();
   }
 
-  function politeErrorMessage(err, status) {
-    const raw = err?.message ?? "";
-    if (
-      status === 0 ||
-      raw === "offline" ||
-      err instanceof TypeError ||
-      /failed to fetch|networkerror|load failed|network request failed/i.test(raw)
-    ) {
-      return translate(
-        "clone_err_network",
-        "Oups, j’ai besoin d’un café. Je reviens vite."
-      );
+  function setInput(text) {
+    inputEl.value = text;
+    autoResize();
+    paintSendButton();
+  }
+
+  function stopEditing() {
+    editingIndex = null;
+    formEl.classList.remove("is-editing");
+    setInput("");
+  }
+
+  function openConversation(id) {
+    stopEditing();
+    commands.close();
+    store.setActive(id);
+    render();
+    scrollEl.scrollTop = 0;
+    if (id && !store.active().isExample) scrollToLatest();
+    focusInput();
+  }
+
+  /* ----- Answers ----- */
+
+  /** Wait time the backend asks for, from its JSON body or the header. */
+  function retryAfterSeconds(res, data) {
+    if (typeof data?.retryAfter === "number" && data.retryAfter > 0) return Math.round(data.retryAfter);
+    const header = Number.parseInt(res.headers.get("Retry-After") ?? "", 10);
+    return Number.isFinite(header) && header > 0 ? header : null;
+  }
+
+  function rateLimitMessage(res, data) {
+    const seconds = retryAfterSeconds(res, data);
+    if (seconds === null) return t("ux_rate_limited_chat_generic");
+    return t("ux_rate_limited_chat").replace("{seconds}", String(seconds));
+  }
+
+  /** Error whose message can be shown to the visitor. */
+  function visibleError(message) {
+    return Object.assign(new Error(message), { isVisible: true });
+  }
+
+  function failureText(error) {
+    if (error.name === "AbortError") return t("clone_stopped");
+    if (error.isVisible) return error.message;
+    const isNetwork = error instanceof TypeError || navigator.onLine === false;
+    return t(isNetwork ? "clone_err_network" : "clone_err_http");
+  }
+
+  async function fetchReply(messages, signal) {
+    const turns = messages.map(({ role, content }) => ({ role, content }));
+    const question = turns.pop();
+    const res = await fetch(API_URL, {
+      method: "POST",
+      // No API key here on purpose: anything this file sends is readable in the page
+      // source. The backend authorises this chat by Origin and throttles it per caller.
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message: question.content, history: turns }),
+      signal
+    });
+    const data = await res.json().catch(() => ({}));
+    if (signal.aborted) throw new DOMException("Stopped by the visitor", "AbortError");
+    if (res.status === 401 || res.status === 403) {
+      window.SamaUx?.showPermissionDenied(t("ux_permission_chat"));
+      throw visibleError(t("ux_permission_chat"));
     }
-
-    if (status && status !== 200) {
-      return translate(
-        "clone_err_http",
-        "Erreur 😅 — pas toi, moi. Réessaie, je me rattrape."
-      );
-    }
-
-    return translate(
-      "clone_err_http",
-      "Erreur 😅 — pas toi, moi. Réessaie, je me rattrape."
-    );
+    if (res.status === 429) throw visibleError(rateLimitMessage(res, data));
+    if (!res.ok || typeof data.reply !== "string") throw new Error(data.error ?? `HTTP ${res.status}`);
+    return data.reply;
   }
 
-  async function requestAssistantReply(message, contextHistory) {
-    isGenerating = true;
-    if (window.SamaUx) window.SamaUx.setButtonLoading(sendBtn, true);
-    else sendBtn.disabled = true;
-    const typingRow = showTyping();
-
+  /** Asks for the answer to the last question; the visitor may open another conversation meanwhile. */
+  async function answer(conversation) {
+    const request = { controller: new AbortController(), startedAt: Date.now() };
+    pending.set(conversation.id, request);
+    failures.delete(conversation.id);
+    render();
+    scrollToLatest();
     try {
-      if (navigator.onLine === false) {
-        throw Object.assign(new Error("offline"), { status: 0 });
-      }
-
-      const res = await fetch(API_URL, {
-        method: "POST",
-        // No API key here on purpose: anything this file sends is readable in
-        // the page source. The backend authorises this chat by Origin and
-        // throttles it per caller instead.
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message, history: contextHistory }),
-      });
-
-      const data = await res.json().catch(() => ({}));
-
-      // 403 now means the backend did not recognise this page's origin — no
-      // API key is involved any more.
-      if (res.status === 401 || res.status === 403) {
-        if (window.SamaUx) {
-          window.SamaUx.showPermissionDenied(
-            translate("ux_permission_chat", "This chat is not available from here.")
-          );
-        }
-        throw Object.assign(new Error(data.error ?? `HTTP ${res.status}`), {
-          status: res.status,
-        });
-      }
-
-      if (res.status === 429) {
-        throw Object.assign(new Error(rateLimitMessage(res, data)), {
-          status: res.status,
-        });
-      }
-
-      if (!res.ok) {
-        throw Object.assign(new Error(data.error ?? `HTTP ${res.status}`), {
-          status: res.status,
-        });
-      }
-
-      typingRow.remove();
-      history.push({ role: "assistant", content: data.reply });
-      saveHistory();
-      appendMessage("assistant", data.reply).dataset.historyIndex = String(
-        history.length - 1
-      );
-    } catch (err) {
-      typingRow.remove();
-      appendMessage("error", politeErrorMessage(err, err?.status), "error");
+      const reply = await fetchReply(conversation.messages, request.controller.signal);
+      const seconds = Math.max(1, Math.round((Date.now() - request.startedAt) / 1000));
+      conversation.messages.push({ role: "assistant", content: reply, seconds });
+      store.touch(conversation);
+      statusEl.textContent = reply;
+    } catch (error) {
+      failures.set(conversation.id, failureText(error));
+      statusEl.textContent = failures.get(conversation.id);
     } finally {
-      isGenerating = false;
-      if (window.SamaUx) window.SamaUx.setButtonLoading(sendBtn, false);
-      else sendBtn.disabled = false;
-      inputEl.focus();
+      pending.delete(conversation.id);
+      if (activeId() === conversation.id) {
+        render();
+        scrollToLatest();
+      } else {
+        sidebar.render(activeId());
+      }
     }
+  }
+
+  /** Conversation to write in: an example is copied first, so it stays as it is. */
+  function writableConversation() {
+    const conversation = store.active();
+    if (conversation && !conversation.isExample) return conversation;
+    const created = store.create(conversation ? conversation.messages : []);
+    store.setActive(created.id);
+    return created;
   }
 
   function submitMessage(rawMessage) {
     const message = rawMessage.trim();
-    if (!message || isGenerating) {
-      return;
-    }
-
-    inputEl.value = "";
-    autoResize();
-
-    // Editing a past turn: drop it and everything after, then re-ask fresh.
-    if (editingIndex !== null) {
-      history = history.slice(0, editingIndex);
-      editingIndex = null;
-      formEl.classList.remove("is-editing");
-      renderHistory();
-    }
-
-    const context = history.slice();
-    history.push({ role: "user", content: message });
-    saveHistory();
-    appendMessage("user", message).dataset.historyIndex = String(history.length - 1);
-    toggleWelcome();
-    requestAssistantReply(message, context);
+    if (!message || pending.has(activeId())) return;
+    const conversation = writableConversation();
+    if (editingIndex !== null) conversation.messages = conversation.messages.slice(0, editingIndex);
+    conversation.messages.push({ role: "user", content: message });
+    store.touch(conversation);
+    stopEditing();
+    answer(conversation);
   }
 
-  /** Re-run the latest user turn and replace its answer. */
+  /** Asks the question written in the floating field of another page, in a new conversation. */
+  function askWaitingQuestion() {
+    let question = null;
+    try {
+      question = sessionStorage.getItem(QUESTION_KEY);
+      sessionStorage.removeItem(QUESTION_KEY);
+    } catch (_error) {
+      return; // Storage blocked: no question could be kept.
+    }
+    if (!question) return;
+    openConversation(null);
+    submitMessage(question);
+  }
+
+  /** Asks the last question again and replaces its answer. */
   function regenerateLast() {
-    if (isGenerating) {
-      return;
-    }
-    let lastUserIdx = -1;
-    for (let i = history.length - 1; i >= 0; i -= 1) {
-      if (history[i].role === "user") {
-        lastUserIdx = i;
-        break;
-      }
-    }
-    if (lastUserIdx === -1) {
-      return;
-    }
-    const message = history[lastUserIdx].content;
-    const context = history.slice(0, lastUserIdx);
-    history = history.slice(0, lastUserIdx + 1);
-    saveHistory();
-    renderHistory();
-    requestAssistantReply(message, context);
+    if (pending.has(activeId())) return;
+    const conversation = writableConversation();
+    const lastQuestion = conversation.messages.map((message) => message.role).lastIndexOf("user");
+    if (lastQuestion === -1) return;
+    conversation.messages = conversation.messages.slice(0, lastQuestion + 1);
+    store.touch(conversation);
+    answer(conversation);
   }
 
-  function legacyCopy(text) {
-    try {
-      const area = document.createElement("textarea");
-      area.value = text;
-      area.setAttribute("readonly", "");
-      area.style.position = "fixed";
-      area.style.top = "-9999px";
-      document.body.appendChild(area);
-      area.select();
-      const copied = document.execCommand("copy");
-      document.body.removeChild(area);
-      return copied;
-    } catch {
-      return false;
-    }
+  function clearConversation() {
+    const id = activeId();
+    pending.get(id)?.controller.abort();
+    store.remove(id);
+    openConversation(null);
+    failures.delete(id);
   }
 
-  async function copyMessage(button) {
-    const row = button.closest(".me-chat-msg");
-    const text = row?.dataset.raw ?? "";
-    if (!text) {
-      return;
-    }
-    let copied = false;
+  /* ----- Message actions ----- */
+
+  function startEdit(index) {
+    if (pending.has(activeId())) return;
+    editingIndex = index;
+    formEl.classList.add("is-editing");
+    setInput(store.active().messages[index].content);
+    inputEl.focus();
+  }
+
+  async function copyMessage(button, index) {
     try {
-      if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(text);
-        copied = true;
-      }
-    } catch {
-      /* falls back to execCommand below */
-    }
-    if (!copied) {
-      copied = legacyCopy(text);
-    }
-    if (!copied) {
-      return;
+      await navigator.clipboard.writeText(store.active().messages[index].content);
+    } catch (_error) {
+      return; // Clipboard refused by the browser: the text can still be selected.
     }
     const icon = button.querySelector("i");
-    if (!icon) {
-      return;
-    }
-    const previous = icon.className;
     icon.className = "bi bi-check2";
-    button.classList.add("is-copied");
-    button.title = translate("clone_copied", "Copied");
+    button.title = t("clone_copied");
+    statusEl.textContent = t("clone_copied");
     setTimeout(() => {
-      icon.className = previous;
-      button.classList.remove("is-copied");
-      button.title = translate("clone_copy", "Copy");
-    }, 1500);
+      icon.className = "bi bi-copy";
+      button.title = t("clone_copy");
+    }, COPIED_MS);
   }
 
-  function renderHistory() {
-    messagesEl.querySelectorAll(".me-chat-msg").forEach((node) => node.remove());
-    history.forEach(({ role, content }, index) => {
-      const row = appendMessage(role, content);
-      row.dataset.historyIndex = String(index);
-    });
-    toggleWelcome();
+  function onMessageAction(event) {
+    const button = event.target.closest("[data-action]");
+    if (!button) return;
+    const index = Number(button.closest(".clone-msg").dataset.index);
+    const actions = {
+      copy: () => copyMessage(button, index),
+      edit: () => startEdit(index),
+      regenerate: regenerateLast,
+      retry: regenerateLast
+    };
+    actions[button.dataset.action]();
   }
 
-  function startEdit(row) {
-    const index = Number(row.dataset.historyIndex);
-    if (!Number.isInteger(index) || !history[index]) {
-      return;
-    }
-    editingIndex = index;
-    inputEl.value = row.dataset.raw ?? history[index].content;
-    formEl.classList.add("is-editing");
-    autoResize();
-    inputEl.focus();
-    inputEl.setSelectionRange(inputEl.value.length, inputEl.value.length);
-  }
-
-  function cancelEdit() {
-    editingIndex = null;
-    formEl.classList.remove("is-editing");
-    inputEl.value = "";
-    autoResize();
-  }
-
-  formEl.addEventListener("submit", (event) => {
-    event.preventDefault();
-    submitMessage(inputEl.value);
-  });
-
-  inputEl.addEventListener("input", autoResize);
-
-  inputEl.addEventListener("keydown", (event) => {
+  function onInputKey(event) {
+    if (event.isComposing || commands.handleKey(event)) return;
     if (event.key === "Enter" && !event.shiftKey) {
       event.preventDefault();
       submitMessage(inputEl.value);
     } else if (event.key === "Escape" && editingIndex !== null) {
-      event.preventDefault();
-      cancelEdit();
+      stopEditing();
     }
-  });
+  }
 
-  if (suggestionsEl) {
-    suggestionsEl.addEventListener("click", (event) => {
-      const chip = event.target.closest(".me-chat__chip");
-      if (!chip) {
-        return;
-      }
-      const promptKey = chip.getAttribute("data-prompt-i18n");
-      const prompt = promptKey
-        ? translate(promptKey, chip.getAttribute("data-prompt") || chip.textContent)
-        : chip.getAttribute("data-prompt") || chip.textContent;
-      submitMessage(prompt);
+  function onSubmit(event) {
+    event.preventDefault();
+    const request = pending.get(activeId());
+    if (request) request.controller.abort();
+    else submitMessage(inputEl.value);
+  }
+
+  function init() {
+    applyI18n(); // The clear button copies its label letter by letter, so translate it first.
+    formEl.addEventListener("submit", onSubmit);
+    inputEl.addEventListener("keydown", onInputKey);
+    inputEl.addEventListener("input", () => {
+      autoResize();
+      paintSendButton();
     });
+    messagesEl.addEventListener("click", onMessageAction);
+    commands.init(submitMessage);
+    sidebar.init(openConversation);
+    const clearAnimation = window.initMeChatClear(clearBtn, clearConversation);
+    setInterval(paintSeconds, 1000);
+
+    // Called by the language button in main.js: rebuilt rows follow the new language.
+    window.refreshMeChatLocale = function () {
+      commands.render();
+      clearAnimation.syncLetters();
+      render();
+    };
+    openConversation(activeId());
+    askWaitingQuestion();
   }
 
-  const clearAnim =
-    clearBtn && typeof window.initMeChatClear === "function"
-      ? window.initMeChatClear(clearBtn, clearChat)
-      : null;
-
-  if (clearBtn && !clearAnim) {
-    clearBtn.addEventListener("click", clearChat);
-  }
-
-  // Delegated message actions: copy + regenerate (assistant), edit (user).
-  messagesEl.addEventListener("click", (event) => {
-    const copyBtn = event.target.closest(".me-chat-msg__copy");
-    if (copyBtn) {
-      copyMessage(copyBtn);
-      return;
-    }
-    const regenBtn = event.target.closest(".me-chat-msg__regen");
-    if (regenBtn) {
-      regenerateLast();
-      return;
-    }
-    const editBtn = event.target.closest(".me-chat-msg__edit");
-    if (editBtn) {
-      startEdit(editBtn.closest(".me-chat-msg"));
-    }
-  });
-
-  // Re-render the thread on language change so dynamically-built message cards
-  // (author, "commented", Owner badge, avatar initial) follow the locale like
-  // the static [data-i18n] nodes do. Called by initLangToggle in main.js.
-  window.refreshMeChatLocale = function () {
-    renderHistory();
-    if (clearAnim) clearAnim.syncLetters();
-  };
-
-  renderHistory();
-  inputEl.focus();
+  init();
 })();

@@ -26,50 +26,73 @@
     <link href="../../../assets/css/style.css" rel="stylesheet" />
     <script src="../../../assets/js/i18n.js"></script>
     <script>applyI18nHead();</script>
+  <script>if (window.self !== window.top) document.documentElement.classList.add("is-embedded");</script>
   </head>
 
-  <body>
-    <nav class="portfolio-detail-nav" data-i18n-aria-label="nav_secondary_aria">
-      <div class="container">
-        <a href="../../../projects.html" class="portfolio-detail-back"><i class="bi bi-arrow-left" aria-hidden="true"></i><span data-i18n="project_detail_back"></span></a>
+<body>
+  <header class="gh-topbar">
+    <div class="gh-topbar-inner container-lg">
+      <a href="../../../index.html" class="gh-logo" data-i18n-title="gh_logo_home"><img src="../../../assets/img/icon.png" alt="" data-i18n-alt="img_alt_site_logo" width="34" height="34" loading="eager"><span class="gh-logo__name">Samandari</span><span class="gh-logo__page" data-i18n="nav_projects">Projects</span></a>
+      <nav class="gh-tabs" id="navbar" data-i18n-aria-label="nav_primary_aria">
+        <div class="gh-tabs-inner">
+          <a href="../../../index.html" class="gh-tab"><span data-i18n="gh_tab_overview">Overview</span></a>
+          <a href="../../../projects.html" class="gh-tab is-active" aria-current="page"><span data-i18n="nav_projects">Projects</span><svg class="gh-tab-pulse" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path class="gh-tab-pulse__mask" d="M0 17H100"/><path d="M0 17H34l5-3 4 3h4l2 3 4-18 4 22 3-7h5l5-4 5 4H100"/></svg></a>
+          <a href="../../../resume.html" class="gh-tab"><span data-i18n="nav_resume">Resume</span></a>
+          <a href="../../../services.html" class="gh-tab"><span data-i18n="nav_services">Services</span></a>
+          <a href="../../../contact.html" class="gh-tab"><span data-i18n="nav_contact">Contact</span></a>
+        </div>
+      </nav>
+      <input type="search" class="gh-search" data-i18n-placeholder="gh_search_placeholder" placeholder="Search" aria-label="Open command palette">
+      <div class="gh-topbar-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" data-i18n-title="theme_toggle_title" data-i18n-aria-label="theme_toggle_aria"><i class="bi bi-sun" aria-hidden="true"></i><span class="theme-toggle__label"></span></button>
+        <button class="lang-toggle" id="langToggle" type="button" data-i18n-title="lang_toggle_title"><span class="lang-toggle__option" data-lang="fr"><span class="lang-toggle__short">FR</span><span class="lang-toggle__long">Français</span></span><span class="lang-toggle__option" data-lang="en"><span class="lang-toggle__short">EN</span><span class="lang-toggle__long">English</span></span></button>
       </div>
-    </nav>
-    <main id="main">
-      <section id="portfolio-details" class="portfolio-details">
-        <div class="container">
-          <div class="row gy-4">
-            <div class="col-lg-8">
-              <div class="portfolio-details-slider swiper">
-                <div class="swiper-wrapper align-items-center">
-                  <div class="swiper-slide">
-                    <img src="../../../assets/img/portfolio/ai/sentinel/sentinel-1.png" alt="SentinelAI SOC assistant screenshot" data-i18n-alt="img_alt_sentinel_slide" />
-                  </div>
-                  <div class="swiper-slide">
-                    <img src="../../../assets/img/portfolio/ai/sentinel/sentinel-2.png" alt="SentinelAI SOC assistant screenshot" data-i18n-alt="img_alt_sentinel_slide" />
-                  </div>
-                  <div class="swiper-slide">
-                    <img src="../../../assets/img/portfolio/ai/sentinel/sentinel-3.png" alt="SentinelAI SOC assistant screenshot" data-i18n-alt="img_alt_sentinel_slide" />
-                  </div>
-                </div>
-                <div class="swiper-pagination"></div>
+      <button class="mobile-nav-toggle bi bi-list" type="button" aria-expanded="false" aria-controls="navbar" data-i18n-aria-label="nav_mobile_menu_aria"></button>
+    </div>
+  </header>
+  <div class="gh-app">
+    <main id="main" class="portfolio-details pj">
+      <header class="pj-head">
+        <a href="../../../projects.html" target="_top" class="portfolio-detail-back"><i class="bi bi-arrow-left" aria-hidden="true"></i><span data-i18n="project_detail_back"></span></a>
+        <div class="pj-head__row">
+          <span class="pj-head__icon" aria-hidden="true"><i class="bi bi-shield-check"></i></span>
+          <h1 class="pj-head__name"><span class="pj-head__owner">Sama-ndari /</span> sentinelai-soc-assistant</h1>
+          <span class="pj-head__status" data-i18n="repo_status_learning"></span>
+          <div class="pj-head__actions">
+            <a href="https://github.com/Sama-ndari/sentinelai-soc-assistant" target="_blank" rel="noopener noreferrer" class="gh-cta-btn gh-cta-btn--primary"><i class="bi bi-github" aria-hidden="true"></i><span data-i18n="projects_code"></span></a>
+          </div>
+        </div>
+        <nav class="pj-tabs" data-pj-sections data-i18n-aria-label="pj_sections_aria">
+          <a href="#shots" class="pj-tab"><i class="bi bi-images" aria-hidden="true"></i><span data-i18n="pj_tab_shots"></span></a>
+          <a href="#readme" class="pj-tab"><i class="bi bi-file-text" aria-hidden="true"></i><span data-i18n="pj_tab_details"></span></a>
+          <a href="#features" class="pj-tab"><i class="bi bi-stars" aria-hidden="true"></i><span data-i18n="sentinel_features_h"></span></a>
+          <a href="#rules" class="pj-tab"><i class="bi bi-list-check" aria-hidden="true"></i><span data-i18n="sentinel_rules_h"></span></a>
+        </nav>
+      </header>
+      <div class="pj-grid">
+        <div class="pj-main">
+          <div class="portfolio-details-slider swiper" id="shots">
+            <div class="swiper-wrapper align-items-center">
+              <div class="swiper-slide">
+                <img src="../../../assets/img/portfolio/ai/sentinel/sentinel-1.png" alt="SentinelAI SOC assistant screenshot" data-i18n-alt="img_alt_sentinel_slide">
+              </div>
+              <div class="swiper-slide">
+                <img src="../../../assets/img/portfolio/ai/sentinel/sentinel-2.png" alt="SentinelAI SOC assistant screenshot" data-i18n-alt="img_alt_sentinel_slide">
+              </div>
+              <div class="swiper-slide">
+                <img src="../../../assets/img/portfolio/ai/sentinel/sentinel-3.png" alt="SentinelAI SOC assistant screenshot" data-i18n-alt="img_alt_sentinel_slide">
               </div>
             </div>
-
-            <div class="col-lg-4">
-              <div class="portfolio-info">
-                <h3 data-i18n="portfolio_detail_info_h"></h3>
-                <ul>
-                  <li data-i18n="sentinel_li1"></li>
-                  <li data-i18n="sentinel_li2"></li>
-                  <li data-i18n="sentinel_li3"></li>
-                  <li data-i18n="sentinel_li4"></li>
-                </ul>
-              </div>
-              <div class="portfolio-description">
-                <h2 data-i18n="sentinel_h2"></h2>
-                <p data-i18n="sentinel_intro_p"></p>
-                <h4 data-i18n="sentinel_features_h"></h4>
-                <ul>
+            <div class="swiper-pagination"></div>
+          </div>
+          <article class="gh-box pj-readme">
+            <div class="gh-box__head"><i class="bi bi-list-ul" aria-hidden="true"></i><span>README.md</span></div>
+            <div class="pj-readme__body" id="readme">
+              <h2 data-i18n="sentinel_h2"></h2>
+              <p data-i18n="sentinel_intro_p"></p>
+              <section class="pj-sec" id="features">
+                <h3 data-i18n="sentinel_features_h"></h3>
+                <ul class="pj-checks">
                   <li data-i18n="sentinel_f1"></li>
                   <li data-i18n="sentinel_f2"></li>
                   <li data-i18n="sentinel_f3"></li>
@@ -77,19 +100,43 @@
                   <li data-i18n="sentinel_f5"></li>
                   <li data-i18n="sentinel_f6"></li>
                 </ul>
-                <h4 data-i18n="sentinel_rules_h"></h4>
-                <ul>
+              </section>
+              <section class="pj-sec" id="rules">
+                <h3 data-i18n="sentinel_rules_h"></h3>
+                <ul class="pj-rows">
                   <li data-i18n="sentinel_r1"></li>
                   <li data-i18n="sentinel_r2"></li>
                   <li data-i18n="sentinel_r3"></li>
                 </ul>
-              </div>
+              </section>
             </div>
-          </div>
+          </article>
         </div>
-      </section>
+        <aside class="pj-aside" data-sticky-aside>
+          <section>
+            <h2 data-i18n="pj_about"></h2>
+            <p data-i18n="proj_sentinel_desc"></p>
+          </section>
+          <section>
+            <h2 data-i18n="portfolio_detail_info_h"></h2>
+            <ul class="pj-info">
+              <li data-i18n="sentinel_li1"></li>
+              <li data-i18n="sentinel_li2"></li>
+              <li data-i18n="sentinel_li3"></li>
+              <li data-i18n="sentinel_li4"></li>
+            </ul>
+          </section>
+          <section>
+            <h2 data-i18n="pj_related"></h2>
+            <ul class="pj-related">
+              <li><a href="../../../projects.html#proj_interview_title" target="_top"><i class="bi bi-journal-bookmark" aria-hidden="true"></i><span data-i18n="proj_interview_title"></span></a></li>
+              <li><a href="../../../projects.html#proj_devswarm_title" target="_top"><i class="bi bi-journal-bookmark" aria-hidden="true"></i><span data-i18n="proj_devswarm_title"></span></a></li>
+            </ul>
+          </section>
+        </aside>
+      </div>
     </main>
-
+  </div>
     <script src="../../../assets/vendor/aos/aos.js"></script>
     <script src="../../../assets/vendor/glightbox/js/glightbox.min.js"></script>
     <script src="../../../assets/vendor/swiper/swiper-bundle.min.js"></script>
@@ -97,8 +144,13 @@
     <script src="../../../assets/js/i18n-portfolio-details.js"></script>
   <a href="#" class="back-to-top d-flex align-items-center justify-content-center" data-i18n-aria-label="nav_back_to_top_aria"><i class="bi bi-arrow-up-short" aria-hidden="true"></i></a>
 
+    <script src="../../../assets/js/i18n-pages.js"></script>
+    <script src="../../../assets/js/command-palette.js"></script>
+    <script src="../../../assets/js/site-footer.js"></script>
     <script src="../../../assets/js/main.js"></script>
-  
+    <script src="../../../assets/js/sticky-aside.js"></script>
+    <script src="../../../assets/js/project-page.js"></script>
+
   <script defer src="../../../assets/js/clone-launcher.js"></script>
 </body>
 </html>

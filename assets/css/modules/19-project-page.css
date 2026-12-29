@@ -1,0 +1,485 @@
+/* --------------------------------------------------------------------------
+   Project pages: repository layout (header, tabs, README, sidebar)
+   -------------------------------------------------------------------------- */
+.pj {
+  padding: 0 0 72px;
+}
+
+/* Inside the projects-list lightbox the site chrome is already behind the page */
+.is-embedded .gh-topbar,
+.is-embedded .gh-tabs {
+  display: none;
+}
+
+.is-embedded .gh-app {
+  padding-top: 0;
+}
+
+.pj-head {
+  background: var(--bg-inset);
+  border-bottom: 1px solid var(--border);
+}
+
+.pj-head > *,
+.pj-grid {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+.pj-head .portfolio-detail-back {
+  display: flex;
+  padding-top: 18px;
+}
+
+.pj-head .portfolio-detail-back span:hover {
+  text-decoration: underline;
+}
+
+.pj-head__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 14px;
+  padding-block: 18px 14px;
+}
+
+.pj-head__row > img,
+.pj-head__icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+}
+
+.pj-head__icon {
+  display: grid;
+  place-items: center;
+  font-size: 1.35rem;
+  color: var(--accent);
+  background: var(--accent-muted);
+}
+
+.pj-head__name {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text-primary);
+}
+
+.pj-head__owner {
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+.pj-head__status {
+  padding: 3px 11px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--gh-link);
+  border: 1px solid currentColor;
+  border-radius: 999px;
+}
+
+.pj-head__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.pj-head__actions a {
+  text-decoration: none;
+}
+
+/* Tabs */
+.pj-tabs {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.pj-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.pj-tab {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+}
+
+.pj-tab:first-child {
+  margin-left: -14px;
+}
+
+.pj-tab:hover {
+  color: var(--text-primary);
+}
+
+.pj-tab.is-active {
+  font-weight: 600;
+  color: var(--text-primary);
+  border-bottom-color: #f78166;
+}
+
+/* Main column and sidebar */
+.pj-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 40px;
+  align-items: start;
+  padding-top: 28px;
+}
+
+.pj-main {
+  display: grid;
+  gap: 24px;
+  min-width: 0;
+}
+
+.pj [id] {
+  scroll-margin-top: calc(var(--navbar-height) + 20px);
+}
+
+.is-embedded .pj [id] {
+  scroll-margin-top: 20px;
+}
+
+.pj .portfolio-details-slider {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Three app screens standing on the app colour */
+.pj-stage {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3.2%;
+  align-items: start;
+  aspect-ratio: 2 / 1;
+  padding: 4% 7% 0;
+  overflow: hidden;
+  background: #e8a653;
+  border-radius: var(--radius-sm);
+}
+
+.pj-stage--esama {
+  background: #2f8f6b;
+}
+
+.pj-stage img {
+  width: 100%;
+  height: auto;
+  margin-top: 22%;
+  background: #05070a;
+  border: 6px solid #05070a;
+  border-radius: 26px;
+}
+
+.pj-stage img:nth-child(2) {
+  margin-top: 0;
+}
+
+/* README */
+.pj-readme__body {
+  padding: 32px 40px 40px;
+}
+
+.pj-readme h2 {
+  margin: 0 0 8px;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.pj-readme p,
+.pj-readme li {
+  max-width: 46rem;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.pj-readme p {
+  margin: 0 0 14px;
+}
+
+.pj-readme p:last-child {
+  margin-bottom: 0;
+}
+
+.pj-readme strong {
+  color: var(--text-primary);
+}
+
+.pj-readme a:not(.gh-cta-btn),
+.pj-info a {
+  color: var(--gh-link);
+}
+
+.pj-readme a:not(.gh-cta-btn):hover,
+.pj-info a:hover {
+  text-decoration: underline;
+}
+
+.pj-readme code {
+  padding: 2px 6px;
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  color: var(--accent);
+  background: var(--bg-inset);
+  border: 1px solid var(--border-muted);
+  border-radius: 4px;
+}
+
+.pj-sec {
+  margin-top: 28px;
+  padding: 26px 0 0;
+  overflow: visible;
+  border-top: 1px solid var(--border-muted);
+}
+
+.pj-sec h3 {
+  margin: 0 0 12px;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.pj-checks,
+.pj-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pj-checks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 32px;
+}
+
+.pj-checks li {
+  position: relative;
+  padding-left: 28px;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+.pj-checks li::before {
+  position: absolute;
+  left: 0;
+  font-family: "bootstrap-icons";
+  font-size: 1rem;
+  color: #3fb950;
+  content: "\f26e";
+}
+
+.pj-rows li {
+  padding: 12px 0;
+  border-top: 1px solid var(--border-muted);
+}
+
+.pj-rows li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.pj-rows li:last-child {
+  padding-bottom: 0;
+}
+
+.pj-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px 24px;
+  margin: 0;
+}
+
+.pj-stats--three {
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 28px;
+  padding-top: 26px;
+  border-top: 1px solid var(--border-muted);
+}
+
+.pj-stats > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+}
+
+.pj-stats dd {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--text-primary);
+}
+
+.pj-stats dt {
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+.pj .arch-panel--flow {
+  margin-top: 24px;
+}
+
+.kirundi-fellowship-body {
+  margin-top: 24px;
+}
+
+.kirundi-fellowship-body p {
+  margin-bottom: 18px;
+  line-height: 1.8;
+}
+
+/* The chip colours are tuned for the dark theme; keep only the borders on light */
+[data-theme="light"] .pj .case-tech-chip {
+  color: var(--text-primary);
+}
+
+/* Sidebar */
+.pj-aside section {
+  padding: 0 0 22px;
+  overflow: visible;
+}
+
+.pj-aside section + section {
+  padding-top: 22px;
+  border-top: 1px solid var(--border-muted);
+}
+
+.pj-aside h2 {
+  margin: 0 0 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.pj-aside p {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.pj-info,
+.pj-related {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pj-info li {
+  overflow-wrap: anywhere;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--text-primary);
+}
+
+.pj-info strong {
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.pj-related a {
+  display: flex;
+  gap: 10px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--gh-link);
+}
+
+.pj-related a:hover span {
+  text-decoration: underline;
+}
+
+.pj-related .bi {
+  color: var(--text-secondary);
+}
+
+@media (max-width: 991.98px) {
+  /* The site tabs fold into the menu here: take back the room kept for them */
+  html:not(.is-embedded) .pj {
+    margin-top: -40px;
+  }
+
+  .pj [id] {
+    scroll-margin-top: 76px;
+  }
+
+  .pj-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .pj-head > *,
+  .pj-grid {
+    padding-inline: 16px;
+  }
+
+  .pj-head__actions {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .pj-head__actions a {
+    flex: 1;
+    justify-content: center;
+  }
+
+  .pj-head__name {
+    font-size: 1.25rem;
+  }
+
+  .pj-readme__body {
+    padding: 22px 18px 26px;
+  }
+
+  .pj-checks {
+    grid-template-columns: 1fr;
+  }
+
+  .pj-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .pj-stats--three {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+
+  .pj-stats dd {
+    font-size: 1.4rem;
+  }
+
+  .pj-stage {
+    padding-inline: 4%;
+  }
+
+  .pj-stage img {
+    border-width: 3px;
+    border-radius: 12px;
+  }
+}

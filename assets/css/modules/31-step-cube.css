@@ -1,0 +1,165 @@
+/* ==========================================================================
+   Cube of a diagram step (drawn by motion.js), used by Services and by the
+   Kirundi architecture page. The work goes through the cubes one by one:
+   outlined, lit, then full. Without motion every cube is full.
+   The list sets --flow (colour), each step sets --step (its turn).
+   ========================================================================== */
+.svc-flow,
+.arch-pipeline {
+  --beat: 0.8s;
+  --cycle: 8s;
+  --line: color-mix(in srgb, var(--text-tertiary) 55%, transparent);
+  --face: var(--bg-surface);
+}
+
+.step-cube {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 64px;
+  height: 72px;
+  margin-inline: auto;
+  overflow: visible;
+}
+
+.step-cube :is(path, circle) {
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.step-cube .step-cube__body {
+  fill: var(--face);
+}
+
+.step-cube__edge {
+  stroke: var(--text-tertiary);
+  stroke-dasharray: 3 2.5;
+}
+
+.step-cube .step-cube__edge--lit {
+  stroke: var(--flow);
+  stroke-dasharray: none;
+}
+
+.step-cube__inside {
+  color: var(--flow);
+  opacity: 0;
+}
+
+.step-cube__inside :is(path, circle) {
+  stroke: currentcolor;
+}
+
+.step-cube__inside--dots circle {
+  fill: currentcolor;
+  stroke: none;
+}
+
+.step-cube__faces path:nth-child(1) {
+  fill: color-mix(in srgb, var(--flow) 52%, var(--face));
+}
+
+.step-cube__faces path:nth-child(2) {
+  fill: color-mix(in srgb, var(--flow) 36%, var(--face));
+}
+
+.step-cube__faces path:nth-child(3) {
+  fill: color-mix(in srgb, var(--flow) 24%, var(--face));
+}
+
+.step-cube,
+.step-cube__inside,
+.step-cube__faces,
+.step-cube__edge--lit {
+  animation: var(--cycle) ease-in-out calc(var(--step) * var(--beat)) infinite backwards;
+}
+
+.step-cube {
+  animation-name: step-cube-lift;
+}
+
+.step-cube__inside {
+  animation-name: step-cube-inside;
+}
+
+.step-cube__faces {
+  animation-name: step-cube-fill;
+}
+
+.step-cube__edge--lit {
+  animation-name: step-cube-lit;
+}
+
+@keyframes step-cube-lift {
+  0%,
+  16%,
+  100% {
+    transform: none;
+  }
+
+  7% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes step-cube-inside {
+  0%,
+  76%,
+  100% {
+    color: var(--text-tertiary);
+    opacity: 0.6;
+  }
+
+  4%,
+  8% {
+    color: var(--flow);
+    opacity: 1;
+  }
+
+  14%,
+  66% {
+    color: var(--flow);
+    opacity: 0;
+  }
+}
+
+@keyframes step-cube-fill {
+  0%,
+  7%,
+  76%,
+  100% {
+    opacity: 0;
+  }
+
+  14%,
+  66% {
+    opacity: 1;
+  }
+}
+
+@keyframes step-cube-lit {
+  0%,
+  76%,
+  100% {
+    opacity: 0;
+  }
+
+  4%,
+  66% {
+    opacity: 1;
+  }
+}
+
+/* Light that runs down a vertical line */
+@keyframes step-light-y {
+  0% {
+    background-position: 0 -32px, 0 0;
+  }
+
+  5%,
+  100% {
+    background-position: 0 calc(100% + 32px), 0 0;
+  }
+}

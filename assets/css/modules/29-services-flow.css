@@ -1,0 +1,279 @@
+/* ==========================================================================
+   Services page: the steps of a service as cubes.
+   The cubes themselves are in 31-step-cube.css.
+   ========================================================================== */
+.svc-flow {
+  --flow: #388bfd;
+  --gap: 24px;
+
+  display: flex;
+  gap: var(--gap);
+  align-items: center;
+  min-height: 210px;
+  font-size: 0.875rem;
+  line-height: 1.35;
+  color: var(--text-primary);
+  background: var(--face);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.svc-flow--line {
+  --flow: #a371f7;
+  --gap: 8px;
+}
+
+.svc-pick .svc-flow {
+  padding: 20px;
+  margin: 22px 0 6px;
+}
+
+.svc-flow > li:nth-child(1) {
+  --step: 0;
+}
+
+.svc-flow > li:nth-child(2) {
+  --step: 1;
+}
+
+.svc-flow > li:nth-child(3) {
+  --step: 2;
+}
+
+.svc-flow > li:nth-child(4) {
+  --step: 3;
+}
+
+.svc-flow > li:nth-child(5) {
+  --step: 4;
+}
+
+.svc-flow__team li:nth-child(1) {
+  --step: 2;
+}
+
+.svc-flow__team li:nth-child(2) {
+  --step: 2.2;
+}
+
+.svc-flow__team li:nth-child(3) {
+  --step: 2.4;
+}
+
+/* The label hangs under the cube, so that every line runs through the middle of the cubes */
+.svc-flow li {
+  position: relative;
+}
+
+.svc-flow > li:not(.svc-flow__team) {
+  flex: 1;
+  padding-block: 48px;
+}
+
+.svc-flow__label {
+  position: absolute;
+  top: calc(50% + 42px);
+  right: 0;
+  left: 0;
+  display: grid;
+  text-align: center;
+}
+
+.svc-flow b {
+  font-weight: 600;
+}
+
+.svc-flow small {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.svc-flow__team {
+  flex: 1.7;
+}
+
+.svc-flow__team ul {
+  display: grid;
+  gap: 8px;
+  padding: 0 18px;
+}
+
+.svc-flow__team li {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.svc-flow__team .step-cube {
+  flex-shrink: 0;
+  width: 42px;
+  height: 48px;
+  margin: 0;
+}
+
+.svc-flow__team .svc-flow__label {
+  position: static;
+}
+
+/* ===== Lines, and the light that runs along them ===== */
+.svc-flow li:not(.svc-flow__team)::before,
+.svc-flow li:not(.svc-flow__team)::after {
+  position: absolute;
+  top: calc(50% - 1px);
+  height: 2px;
+  content: "";
+  background:
+    linear-gradient(90deg, transparent, var(--flow)) no-repeat -40px 0 / 32px 100%,
+    var(--line);
+  animation: svc-light-x var(--cycle) linear calc(var(--step) * var(--beat) - 0.3s) infinite;
+}
+
+.svc-flow li:not(.svc-flow__team)::before {
+  left: 0;
+  width: 50%;
+}
+
+.svc-flow li:not(.svc-flow__team)::after {
+  right: calc(var(--gap) * -1);
+  left: 50%;
+  animation-delay: calc(var(--step) * var(--beat) + 0.3s);
+}
+
+/* The team has no line of its own: the next step starts from its bar */
+@media (min-width: 768px) {
+  .svc-flow > .svc-flow__team + li:not(.svc-flow__team)::before {
+    left: calc(var(--gap) * -1);
+    width: calc(50% + var(--gap));
+  }
+}
+
+.svc-flow > li:first-child::before,
+.svc-flow > li:last-child::after {
+  display: none;
+}
+
+.svc-flow__team li:not(.svc-flow__team)::before {
+  left: -18px;
+  width: 39px;
+}
+
+.svc-flow__team li:not(.svc-flow__team)::after {
+  position: static;
+  flex: 1;
+  margin-right: -18px;
+}
+
+/* Bars on both sides of the team, from the middle of the first cube to the middle of the last */
+.svc-flow__team ul::before {
+  position: absolute;
+  inset: 23px 0;
+  pointer-events: none;
+  content: "";
+  border: solid var(--line);
+  border-width: 0 2px;
+}
+
+@keyframes svc-light-x {
+  0% {
+    background-position: -32px 0, 0 0;
+  }
+
+  5%,
+  100% {
+    background-position: calc(100% + 32px) 0, 0 0;
+  }
+}
+
+/* ===== Phone screens: they come up one after the other when the service opens ===== */
+.svc-shots img {
+  animation: svc-shot-rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+.svc-shots img:nth-child(2) {
+  animation-delay: 0.08s;
+}
+
+.svc-shots img:nth-child(3) {
+  animation-delay: 0.16s;
+}
+
+.svc-shots img:nth-child(4) {
+  animation-delay: 0.24s;
+}
+
+@keyframes svc-shot-rise {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+/* ===== Phone: the steps go down along one line, the team branches off it ===== */
+@media (max-width: 767.98px) {
+  .svc-flow,
+  .svc-flow--line {
+    --gap: 14px;
+
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .svc-flow > li:not(.svc-flow__team) {
+    display: flex;
+    flex: none;
+    gap: 14px;
+    align-items: center;
+    padding: 0;
+  }
+
+  .step-cube {
+    flex-shrink: 0;
+    width: 42px;
+    height: 48px;
+    margin: 0;
+  }
+
+  .svc-flow__label {
+    position: static;
+    text-align: left;
+  }
+
+  .svc-flow > li:not(.svc-flow__team)::before,
+  .svc-flow > li:not(.svc-flow__team)::after {
+    right: auto;
+    left: 20px;
+    width: 2px;
+    height: auto;
+    background:
+      linear-gradient(180deg, transparent, var(--flow)) no-repeat 0 -40px / 100% 32px,
+      var(--line);
+    animation-name: step-light-y;
+  }
+
+  .svc-flow > li:not(.svc-flow__team)::before {
+    top: 0;
+    bottom: 50%;
+  }
+
+  .svc-flow > li:not(.svc-flow__team)::after {
+    top: 50%;
+    bottom: calc(var(--gap) * -1);
+  }
+
+  .svc-flow__team ul {
+    padding: 0 0 0 48px;
+  }
+
+  .svc-flow__team ul::before {
+    inset: 0 auto calc(var(--gap) * -1) 20px;
+    border-width: 0 0 0 2px;
+  }
+
+  .svc-flow__team li:not(.svc-flow__team)::before {
+    left: -28px;
+    width: 49px;
+  }
+
+  .svc-flow__team li:not(.svc-flow__team)::after {
+    display: none;
+  }
+}

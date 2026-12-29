@@ -1,0 +1,414 @@
+/* ==========================================================================
+   Essays: reading page with a table of contents, in English and French
+   ========================================================================== */
+html[lang="en"] .essay [lang="fr"],
+html[lang="fr"] .essay [lang="en"] {
+  display: none;
+}
+
+.essay {
+  max-width: 1080px;
+  padding: 36px 24px 72px;
+  margin: 0 auto;
+}
+
+.essay-back {
+  display: inline-flex;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--gh-link);
+}
+
+.essay-back:hover span {
+  text-decoration: underline;
+}
+
+.essay-head h1 {
+  max-width: 20ch;
+  margin: 22px 0 24px;
+  font-size: clamp(32px, 4.6vw, 52px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+  text-wrap: balance;
+}
+
+.essay-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 32px;
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border);
+}
+
+.essay-meta img {
+  width: 36px;
+  height: 36px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.essay-meta strong {
+  display: block;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.essay-meta .essay-badge {
+  margin-left: auto;
+}
+
+.essay-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 68ch) 240px;
+  gap: 64px;
+  justify-content: space-between;
+  padding-top: 36px;
+  font-size: 18px;
+}
+
+/* ===== Text ===== */
+.essay-text {
+  line-height: 1.75;
+  color: var(--text-primary);
+}
+
+.essay-text p {
+  margin: 0 0 22px;
+}
+
+.essay-text h2 {
+  margin: 44px 0 14px;
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+  scroll-margin-top: calc(var(--navbar-height) + 20px);
+}
+
+.essay-text ul {
+  padding-left: 22px;
+  margin: 0 0 22px;
+}
+
+.essay-text li {
+  margin-bottom: 12px;
+}
+
+.essay-text li::marker {
+  color: var(--text-tertiary);
+}
+
+.essay-text strong {
+  font-weight: 600;
+}
+
+.essay-text .essay-close {
+  padding-top: 26px;
+  margin: 40px 0 0;
+  font-size: 23px;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  border-top: 1px solid var(--border);
+}
+
+/* ===== One figure per essay ===== */
+.essay-figure {
+  padding: 24px;
+  margin: 32px 0;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.essay-figure figcaption {
+  margin-top: 16px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.essay-split {
+  display: grid;
+  grid-template-columns: minmax(88px, var(--first)) minmax(88px, 1fr);
+  gap: 4px;
+}
+
+.essay-text .essay-split p {
+  padding-top: 26px;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  background: linear-gradient(var(--gh-link), var(--gh-link)) 0 0 / 100% 14px no-repeat;
+  transition: background-size 0.9s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+/* The two parts fill one after the other when the figure is seen */
+.essay-text .will-reveal:not(.is-seen) p {
+  background-size: 0 14px;
+}
+
+.essay-text .essay-split p + p {
+  background-image: linear-gradient(var(--accent), var(--accent));
+  transition-delay: 0.7s;
+}
+
+.essay-split strong {
+  display: block;
+  font-size: 24px;
+  color: var(--text-primary);
+}
+
+.essay-network {
+  --essay-stop: #f85149;
+
+  position: relative;
+  padding-bottom: 26px;
+}
+
+.essay-text .essay-network p {
+  display: grid;
+  grid-template-columns: 116px 1fr;
+  align-items: center;
+  margin: 0;
+  font-size: 14px;
+  line-height: 40px;
+}
+
+/* A faint track; the run over it and the light at its head move together, 6 s then a pause */
+.essay-network i {
+  --run: #3fb950;
+
+  position: relative;
+  height: 6px;
+  border-radius: 3px;
+}
+
+.essay-network .is-cut {
+  --run: linear-gradient(90deg, var(--gh-link) 40%, transparent 40% 68%, var(--gh-link) 68%);
+  --head: var(--gh-link);
+}
+
+.essay-network i::before,
+.essay-network i::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: var(--run);
+  border-radius: 3px;
+}
+
+.essay-network i::before {
+  opacity: 0.25;
+}
+
+.essay-network i::after {
+  animation: essay-run 8s linear infinite;
+}
+
+.essay-network b {
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  z-index: 1;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  background: var(--head, #3fb950);
+  border: 3px solid var(--bg-surface);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--head, #3fb950);
+  animation: essay-head 8s linear infinite;
+}
+
+/* The cloud waits where the network went down, and starts again with the others */
+.essay-network .is-cut b {
+  animation-name: essay-head-cut;
+}
+
+@keyframes essay-run {
+  0% {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  75%,
+  100% {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes essay-head {
+  0% {
+    left: 0;
+  }
+
+  75%,
+  100% {
+    left: 100%;
+  }
+}
+
+@keyframes essay-head-cut {
+  0% {
+    left: 0;
+  }
+
+  30% {
+    left: 40%;
+    background: var(--gh-link);
+    box-shadow: 0 0 0 2px var(--gh-link);
+  }
+
+  31%,
+  50% {
+    left: 40%;
+    background: var(--essay-stop);
+    box-shadow: 0 0 0 2px var(--essay-stop);
+  }
+
+  35%,
+  43% {
+    box-shadow: 0 0 0 7px color-mix(in srgb, var(--essay-stop) 25%, transparent);
+  }
+
+  39%,
+  47% {
+    box-shadow: 0 0 0 2px var(--essay-stop);
+  }
+
+  51% {
+    left: 68%;
+    background: var(--gh-link);
+    box-shadow: 0 0 0 2px var(--gh-link);
+  }
+
+  75%,
+  100% {
+    left: 100%;
+  }
+}
+
+/* The band covers the 28% of the lines where the network is down. */
+.essay-network small {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(116px + (100% - 116px) * 0.4);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: calc((100% - 116px) * 0.28);
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--text-secondary);
+  text-align: center;
+  white-space: nowrap;
+  border: dashed var(--border);
+  border-width: 0 1px;
+}
+
+/* ===== Contents ===== */
+.essay-toc {
+  font-size: 14px;
+}
+
+.essay-toc h2 {
+  margin: 0 0 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.essay-toc ol {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  border-left: 1px solid var(--border);
+}
+
+.essay-toc li a {
+  display: block;
+  padding: 6px 0 6px 16px;
+  line-height: 1.4;
+  color: var(--text-secondary);
+}
+
+.essay-toc li a:hover {
+  color: var(--text-primary);
+}
+
+.essay-reply {
+  display: inline-flex;
+  gap: 8px;
+  margin-top: 24px;
+  color: var(--gh-link);
+}
+
+/* ===== Other essays ===== */
+.essay .essay-more {
+  padding: 0;
+  margin-top: 64px;
+}
+
+.essay-more h2 {
+  margin: 0 0 14px;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.essay-more .essay-row {
+  border: 1px solid var(--border);
+}
+
+.essay-more .essay-row:first-of-type {
+  border-radius: 10px 10px 0 0;
+}
+
+.essay-more .essay-row:last-of-type {
+  border-top: 0;
+  border-radius: 0 0 10px 10px;
+}
+
+@media (max-width: 991.98px) {
+  .essay {
+    padding: 24px 16px 64px;
+  }
+
+  .essay-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    padding-top: 28px;
+    font-size: 17px;
+  }
+
+  .essay-toc {
+    order: -1;
+  }
+
+  .essay-reply {
+    display: none;
+  }
+
+  .essay-figure {
+    padding: 20px 16px;
+  }
+
+  .essay-text .essay-network p {
+    grid-template-columns: 92px 1fr;
+    font-size: 13px;
+  }
+
+  .essay-network small {
+    left: calc(92px + (100% - 92px) * 0.4);
+    width: calc((100% - 92px) * 0.28);
+  }
+}

@@ -1,261 +1,6 @@
 /* ==========================================================================
-   AI clone discussion thread
+   AI clone page: welcome, messages and composer
    ========================================================================== */
-
-/* Conversation — Copilot style: assistant flows next to its avatar,
-   the visitor gets a right-aligned bubble. No cards, no thread rail. */
-.me-chat-msg {
-  display: flex;
-  width: 100%;
-  max-width: 100%;
-  animation: me-chat-rise 0.22s ease both;
-  /* Leave room for the fixed topbar (top) and docked composer (bottom) when a
-     message is scrolled into view. */
-  scroll-margin: 120px 0 240px;
-}
-
-@keyframes me-chat-rise {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-}
-
-/* Assistant + thinking rows: avatar on the left, content beside it */
-.me-chat-msg.assistant,
-.me-chat-msg.typing {
-  gap: 14px;
-  align-items: flex-start;
-}
-
-.me-chat-msg.typing {
-  align-items: center;
-}
-
-.me-chat-msg__avatar {
-  flex-shrink: 0;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  overflow: hidden;
-  /* Dark backing in both themes so the light line-art mark stays visible. */
-  background: #0d1117;
-  display: grid;
-  place-items: center;
-  margin-top: 2px;
-}
-
-.me-chat-msg__avatar img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-/* Assistant body: plain flowing text */
-.me-chat-msg__body {
-  flex: 1;
-  min-width: 0;
-  padding-top: 2px;
-  font-size: 0.95rem;
-  line-height: 1.7;
-  color: var(--text-primary);
-  word-break: break-word;
-}
-
-.me-chat-msg__body p {
-  margin: 0 0 0.7rem;
-}
-
-.me-chat-msg__body p:last-child {
-  margin-bottom: 0;
-}
-
-.me-chat-msg__body a {
-  color: var(--gh-link);
-  text-decoration: none;
-}
-
-.me-chat-msg__body a:hover {
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
-.me-chat-msg__body code {
-  font-family: var(--font-mono);
-  font-size: 0.85em;
-  background: rgba(110, 118, 129, 0.2);
-  padding: 0.12em 0.4em;
-  border-radius: 4px;
-}
-
-/* Visitor: right-aligned rounded bubble */
-.me-chat-msg.user {
-  justify-content: flex-end;
-}
-
-.me-chat-msg.user .me-chat-msg__bubble {
-  max-width: 78%;
-  padding: 10px 14px;
-  border-radius: 16px;
-  background: var(--bg-surface);
-  border: 1px solid var(--border-muted);
-  color: var(--text-primary);
-  font-size: 0.95rem;
-  line-height: 1.55;
-  word-break: break-word;
-}
-
-/* Error row */
-.me-chat-msg.error {
-  justify-content: center;
-  max-width: 100%;
-}
-
-.me-chat-msg.error .me-chat-msg__bubble {
-  max-width: 36rem;
-  padding: 10px 14px;
-  border-radius: 8px;
-  background: rgba(248, 81, 73, 0.1);
-  border: 1px solid rgba(248, 81, 73, 0.35);
-  color: var(--text-primary);
-  text-align: center;
-  font-size: 0.9rem;
-  line-height: 1.45;
-}
-
-/* Thinking indicator */
-.me-chat__thinking {
-  font-size: 0.95rem;
-  color: var(--text-secondary);
-  animation: me-chat-thinking 1.4s ease-in-out infinite;
-}
-
-@keyframes me-chat-thinking {
-  0%,
-  100% {
-    opacity: 0.45;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-
-/* Composer dock — fixed to the viewport bottom (chips + composer) */
-.me-chat__dock {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 16px;
-  z-index: 50;
-  width: min(760px, calc(100% - 24px));
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-/* Composer — Copilot-style rounded input with an internal toolbar */
-.me-chat__composer {
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  background: var(--bg-surface);
-  padding: 12px 14px 10px;
-  box-shadow: var(--shadow-lg);
-  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
-}
-
-.me-chat__composer:focus-within {
-  border-color: var(--gh-link);
-  box-shadow: var(--shadow-lg), 0 0 0 3px rgba(56, 139, 253, 0.22);
-}
-
-.me-chat__input {
-  display: block;
-  width: 100%;
-  min-height: 24px;
-  max-height: 180px;
-  resize: none;
-  border: 0;
-  outline: none;
-  background: transparent;
-  color: var(--text-primary);
-  font-family: inherit;
-  font-size: 0.95rem;
-  line-height: 1.5;
-  padding: 4px 2px 2px;
-}
-
-.me-chat__input::placeholder {
-  color: var(--text-tertiary);
-}
-
-/* Internal toolbar: persona tag (left) + send icon (right) */
-.me-chat__toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: 8px;
-}
-
-.me-chat__persona {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  height: 30px;
-  padding: 0 12px 0 8px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-pill);
-  background: var(--bg);
-  color: var(--text-secondary);
-  font-size: 12.5px;
-  font-weight: 500;
-  white-space: nowrap;
-}
-
-.me-chat__persona-avatar {
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  object-fit: cover;
-}
-
-.me-chat__send {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 34px;
-  height: 34px;
-  flex-shrink: 0;
-  border: 0;
-  border-radius: 50%;
-  background: var(--accent);
-  color: var(--bg);
-  cursor: pointer;
-  transition: background var(--transition-fast), transform var(--transition-fast),
-    opacity var(--transition-fast);
-}
-
-.me-chat__send:hover:not(:disabled) {
-  background: var(--accent-hover);
-  transform: translateY(-1px);
-}
-
-.me-chat__send:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-.me-chat__send:focus-visible {
-  outline: 2px solid var(--gh-link);
-  outline-offset: 2px;
-}
-
-.me-chat__send .bi {
-  font-size: 1rem;
-  line-height: 1;
-}
 
 .sr-only {
   position: absolute;
@@ -269,90 +14,437 @@
   border: 0;
 }
 
-/* Message actions (copy + regenerate), revealed on hover like Copilot */
-.me-chat-msg__actions {
+.clone-scroll {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.clone-thread {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 760px;
+  min-height: 100%;
+  padding: 20px 24px 12px;
+  margin: 0 auto;
+}
+
+/* ===== Welcome ===== */
+.clone-welcome {
+  padding: 0 0 20px;
+  margin: auto 0;
+}
+
+.clone-welcome[hidden] {
+  display: none;
+}
+
+.clone-welcome h2 {
+  margin: 20px 0 8px;
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.clone-welcome p {
+  max-width: 56ch;
+  margin: 0 0 24px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.clone-welcome__commands {
+  margin: 0 -12px;
+}
+
+.clone-command {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 12px;
+  align-items: baseline;
+  width: 100%;
+  padding: 8px 12px;
+  font-size: 14px;
+  text-align: left;
+  color: var(--text-secondary);
+  background: transparent;
+  border: 0;
+  border-radius: 9px;
+}
+
+.clone-command b {
+  font: 500 13.5px/1.6 var(--font-mono);
+  color: var(--text-primary);
+}
+
+.clone-welcome .clone-command:hover {
+  background: var(--bg-surface);
+}
+
+.clone-menu .clone-command:hover,
+.clone-command[aria-selected="true"] {
+  background: var(--clone-bubble);
+}
+
+/* ===== Messages ===== */
+.clone-msg {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+.clone-msg:last-child {
+  animation: clone-rise 0.22s ease both;
+}
+
+@keyframes clone-rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.clone-msg.is-user {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  margin: 4px 0 20px;
+}
+
+.clone-msg__bubble {
+  max-width: 80%;
+  padding: 9px 16px;
+  white-space: pre-wrap;
+  background: var(--clone-bubble);
+  border-radius: 14px;
+}
+
+.clone-msg.is-assistant {
+  margin-bottom: 20px;
+}
+
+.clone-msg__thought {
+  margin: 0 0 8px;
+  font-size: 14px;
+  color: var(--text-tertiary);
+}
+
+.clone-msg__body > * {
+  margin: 0 0 12px;
+}
+
+.clone-msg__body h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.clone-msg__body ul,
+.clone-msg__body ol {
+  padding-left: 22px;
+}
+
+.clone-msg__body li {
+  margin-bottom: 6px;
+}
+
+.clone-msg__body strong {
+  font-weight: 600;
+}
+
+.clone-msg__body a {
+  color: var(--gh-link);
+}
+
+.clone-msg__body a:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.clone-msg__body code {
+  padding: 1px 6px;
+  font: 13px/1.5 var(--font-mono);
+  color: var(--clone-clay);
+  background: var(--bg-surface);
+  border-radius: 5px;
+}
+
+.clone-msg__body pre {
+  padding: 12px 14px;
+  overflow-x: auto;
+  background: var(--bg-inset);
+  border: 1px solid var(--border-muted);
+  border-radius: 10px;
+}
+
+.clone-msg__body pre code {
+  padding: 0;
+  color: var(--text-primary);
+  background: none;
+}
+
+.clone-msg__actions {
   display: flex;
   gap: 2px;
-  margin-top: 8px;
-  opacity: 0;
-  transition: opacity var(--transition-fast);
 }
 
-.me-chat-msg:hover .me-chat-msg__actions,
-.me-chat-msg.is-last .me-chat-msg__actions,
-.me-chat-msg__actions:focus-within {
-  opacity: 1;
+.is-assistant .clone-msg__actions {
+  margin-left: -7px;
 }
 
-.me-chat-msg__action {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
+.clone-msg__action {
+  display: grid;
+  place-items: center;
+  width: 30px;
   height: 28px;
-  border: 0;
-  border-radius: 6px;
-  background: transparent;
+  padding: 0;
+  font-size: 14px;
   color: var(--text-tertiary);
-  cursor: pointer;
-  font-size: 15px;
-  transition: color var(--transition-fast), background var(--transition-fast);
+  background: transparent;
+  border: 0;
+  border-radius: 7px;
 }
 
-.me-chat-msg__action:hover {
+.clone-msg__action:hover {
   color: var(--text-primary);
   background: var(--bg-surface-hover);
 }
 
-.me-chat-msg__action.is-copied {
-  color: #2ea043;
+@media (hover: hover) {
+  .is-user .clone-msg__actions {
+    opacity: 0;
+    transition: opacity var(--transition-fast);
+  }
+
+  .is-user:hover .clone-msg__actions,
+  .is-user .clone-msg__actions:focus-within {
+    opacity: 1;
+  }
 }
 
-/* Regenerate applies to the latest reply only */
-.me-chat-msg__regen {
+.clone-msg.is-thinking {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  color: var(--clone-clay);
+}
+
+.clone-msg.is-thinking svg {
+  width: 18px;
+  animation: clone-turn 2.4s linear infinite;
+}
+
+.clone-msg [data-seconds] {
+  font-size: 13px;
+  color: var(--text-tertiary);
+}
+
+@keyframes clone-turn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+.clone-msg.is-failure,
+.clone-msg.is-note {
+  margin-bottom: 20px;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.clone-msg.is-failure button {
+  padding: 3px 10px;
+  margin-left: 10px;
+  color: var(--text-primary);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+}
+
+.clone-msg.is-failure button:hover {
+  background: var(--bg-surface-hover);
+}
+
+/* ===== Composer ===== */
+.clone-dock {
+  position: relative;
+  flex: none;
+  width: 100%;
+  max-width: 760px;
+  padding: 0 24px max(12px, env(safe-area-inset-bottom));
+  margin: 0 auto;
+}
+
+.clone-menu {
+  position: absolute;
+  right: 24px;
+  bottom: calc(100% + 8px);
+  left: 24px;
+  z-index: 5;
+  padding: 6px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+}
+
+.clone-menu[hidden] {
   display: none;
 }
 
-.me-chat-msg.is-last .me-chat-msg__regen {
-  display: inline-flex;
+.clone-composer {
+  padding: 12px 14px 10px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
 }
 
-/* User edit affordance: pencil left of the bubble, revealed on hover */
-.me-chat-msg.user {
-  align-items: center;
-  gap: 4px;
+.clone-composer:focus-within {
+  border-color: var(--text-tertiary);
 }
 
-.me-chat-msg__actions--user {
-  margin-top: 0;
-  align-self: center;
+.clone-composer.is-editing {
+  border-color: var(--clone-clay);
 }
 
-.me-chat-msg.user:hover .me-chat-msg__actions--user,
-.me-chat-msg__actions--user:focus-within {
+.clone-app .clone-composer textarea {
+  display: block;
+  width: 100%;
+  min-height: 26px;
+  padding: 0 4px;
+  overflow-y: auto;
+  font: 15px/26px var(--font-sans);
+  color: var(--text-primary);
+  resize: none;
+  background: transparent;
+  border: 0;
+  outline: none;
+}
+
+.clone-composer textarea::placeholder {
+  color: var(--text-tertiary);
   opacity: 1;
 }
 
-/* Composer highlights while editing a previous message */
-.me-chat__composer.is-editing {
-  border-color: var(--accent);
-  box-shadow: var(--shadow-lg), 0 0 0 3px var(--accent-muted);
+.clone-composer__bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--text-secondary);
 }
 
-/* Light mode: the header, welcome and persona marks are light line-art on a
-   transparent PNG — give them a dark backing so they stay visible on white. */
-[data-theme="light"] .me-chat__welcome-avatar,
-[data-theme="light"] .me-chat__meta-avatar,
-[data-theme="light"] .me-chat__persona-avatar {
-  background: #0d1117;
+.clone-persona {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 6px 0 4px;
+  white-space: nowrap;
+}
+
+.clone-persona i {
+  width: 7px;
+  height: 7px;
+  background: #3fb950;
   border-radius: 50%;
 }
 
+.clone-commands-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 9px;
+  color: var(--text-secondary);
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+}
+
+.clone-commands-btn:hover,
+.clone-commands-btn[aria-expanded="true"] {
+  color: var(--text-primary);
+  background: var(--bg-surface-hover);
+}
+
+.clone-send {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  margin-left: auto;
+  font-size: 17px;
+  color: #fff;
+  background: var(--clone-send);
+  border: 0;
+  border-radius: 9px;
+}
+
+.clone-app .clone-send:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+.clone-disclaimer {
+  margin: 9px 0 0;
+  font-size: 12px;
+  text-align: center;
+  color: var(--text-tertiary);
+}
+
+@media (max-width: 860px) {
+  .clone-thread {
+    padding: 12px 16px;
+  }
+
+  .clone-dock {
+    padding: 0 12px max(12px, env(safe-area-inset-bottom));
+  }
+
+  .clone-menu {
+    right: 12px;
+    left: 12px;
+  }
+
+  .clone-welcome h2 {
+    font-size: 27px;
+  }
+
+  .clone-command {
+    grid-template-columns: 118px 1fr;
+  }
+
+  .clone-msg__bubble {
+    max-width: 88%;
+  }
+
+  /* Below 16px, iPhones zoom the page when the field is focused. */
+  .clone-app .clone-composer textarea {
+    font-size: 16px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .me-chat-msg,
-  .me-chat__thinking,
-  .clone-launcher {
+  .clone-msg:last-child,
+  .clone-msg.is-thinking svg {
     animation: none;
     transition: none;
+  }
+}
+
+@media (max-width: 379.98px) {
+  .clone-persona i ~ span {
+    display: none;
   }
 }

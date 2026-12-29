@@ -180,7 +180,7 @@
       );
       empty.querySelectorAll("[data-suggest]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          window.location.href = btn.getAttribute("data-suggest");
+          window.location.href = resolvePageHref(btn.getAttribute("data-suggest"));
         });
       });
       resultsEl.appendChild(empty);

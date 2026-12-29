@@ -30,16 +30,12 @@
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
   <link rel="preload" href="assets/vendor/typed.js/typed.umd.js" as="script">
   <link rel="preload" href="assets/js/main.js" as="script">
-  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
   <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
-  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
   <link rel="preload" as="style" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"></noscript>
   <link href="assets/css/style.css" rel="stylesheet">
   <link href="assets/css/impact-github.css" rel="stylesheet" media="print" onload="this.media='all'">
-  <link href="assets/css/featured.css" rel="stylesheet" media="print" onload="this.media='all'">
-  <noscript><link href="assets/css/impact-github.css" rel="stylesheet"><link href="assets/css/featured.css" rel="stylesheet"></noscript>
+  <noscript><link href="assets/css/impact-github.css" rel="stylesheet"></noscript>
   <link rel="canonical" href="https://www.samandari.dev/">
   <link rel="alternate" hreflang="en" href="https://www.samandari.dev/">
   <link rel="alternate" hreflang="fr" href="https://www.samandari.dev/">
@@ -52,6 +48,7 @@
   {"@context":"https://schema.org","@type":"WebSite","name":"Samandari","url":"https://www.samandari.dev/","inLanguage":["en","fr"],"author":{"@type":"Person","name":"Jules Cesar Junior Ndayisenga","url":"https://www.samandari.dev/"}}
   </script>
   <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/i18n-pages.js"></script>
   <script>applyI18nHead();</script>
 </head>
 
@@ -59,192 +56,132 @@
   <a href="#main" class="skip-to-content" data-i18n="skip_to_content">Skip to content</a>
 
   <header class="gh-topbar">
-    <div class="gh-topbar-inner">
-      <a href="index.html" class="gh-logo" data-i18n-title="gh_logo_home"><img src="assets/img/icon.png" alt="" data-i18n-alt="img_alt_site_logo" width="32" height="32" loading="eager"></a>
-      <div class="gh-breadcrumb"><span class="gh-crumb-user">Sama-ndari</span></div>
-      <input type="search" class="gh-search" data-i18n-placeholder="gh_search_placeholder" placeholder="Type / to search" aria-label="Open command palette">
+    <div class="gh-topbar-inner container-lg">
+      <a href="index.html" class="gh-logo" data-i18n-title="gh_logo_home"><img src="assets/img/icon.png" alt="" data-i18n-alt="img_alt_site_logo" width="34" height="34" loading="eager"><span class="gh-logo__name">Samandari</span><span class="gh-logo__page" data-i18n="gh_tab_overview">Overview</span></a>
+      <nav class="gh-tabs" id="navbar" data-i18n-aria-label="nav_primary_aria">
+        <div class="gh-tabs-inner">
+          <a href="index.html" class="gh-tab is-active" aria-current="page"><span data-i18n="gh_tab_overview">Overview</span><svg class="gh-tab-pulse" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path class="gh-tab-pulse__mask" d="M0 17H100"/><path d="M0 17H34l5-3 4 3h4l2 3 4-18 4 22 3-7h5l5-4 5 4H100"/></svg></a>
+          <a href="projects.html" class="gh-tab"><span data-i18n="nav_projects">Projects</span></a>
+          <a href="resume.html" class="gh-tab"><span data-i18n="nav_resume">Resume</span></a>
+          <a href="services.html" class="gh-tab"><span data-i18n="nav_services">Services</span></a>
+          <a href="contact.html" class="gh-tab"><span data-i18n="nav_contact">Contact</span></a>
+        </div>
+      </nav>
+      <input type="search" class="gh-search" data-i18n-placeholder="gh_search_placeholder" placeholder="Search" aria-label="Open command palette">
       <div class="gh-topbar-actions">
-        <button class="theme-toggle" id="themeToggle" type="button" data-i18n-title="theme_toggle_title" data-i18n-aria-label="theme_toggle_aria"><i class="bi bi-sun-fill" aria-hidden="true"></i></button>
-        <button class="lang-toggle" id="langToggle" type="button" data-i18n-title="lang_toggle_title">EN</button>
+        <button class="theme-toggle" id="themeToggle" type="button" data-i18n-title="theme_toggle_title" data-i18n-aria-label="theme_toggle_aria"><i class="bi bi-sun" aria-hidden="true"></i><span class="theme-toggle__label"></span></button>
+        <button class="lang-toggle" id="langToggle" type="button" data-i18n-title="lang_toggle_title"><span class="lang-toggle__option" data-lang="fr"><span class="lang-toggle__short">FR</span><span class="lang-toggle__long">Français</span></span><span class="lang-toggle__option" data-lang="en"><span class="lang-toggle__short">EN</span><span class="lang-toggle__long">English</span></span></button>
       </div>
-      <button class="mobile-nav-toggle d-lg-none bi bi-list" type="button" aria-expanded="false" aria-controls="navbar" data-i18n-aria-label="nav_mobile_menu_aria"></button>
+      <button class="mobile-nav-toggle bi bi-list" type="button" aria-expanded="false" aria-controls="navbar" data-i18n-aria-label="nav_mobile_menu_aria"></button>
     </div>
   </header>
 
-  <nav class="gh-tabs" id="navbar" data-i18n-aria-label="nav_primary_aria">
-    <div class="gh-tabs-inner">
-      <a href="index.html" class="gh-tab is-active">
-        <i class="bi bi-book gh-tab-icon" aria-hidden="true"></i>
-        <span data-i18n="gh_tab_overview">Overview</span>
-      </a>
-      <a href="projects.html" class="gh-tab">
-        <i class="bi bi-kanban gh-tab-icon" aria-hidden="true"></i>
-        <span data-i18n="nav_projects">Projects</span>
-      </a>
-      <a href="resume.html" class="gh-tab">
-        <i class="bi bi-file-earmark-text gh-tab-icon" aria-hidden="true"></i>
-        <span data-i18n="nav_resume">Resume</span>
-      </a>
-      <a href="services.html" class="gh-tab">
-        <i class="bi bi-briefcase gh-tab-icon" aria-hidden="true"></i>
-        <span data-i18n="nav_services">Services</span>
-      </a>
-      <a href="contact.html" class="gh-tab">
-        <i class="bi bi-envelope gh-tab-icon" aria-hidden="true"></i>
-        <span data-i18n="nav_contact">Contact</span>
-            </a>
-          </div>
-  </nav>
-
   <div class="gh-app">
-    <main id="main" class="gh-page">
+    <main id="main" class="gh-page home-page">
       <div class="container-lg">
-        <div class="row gh-profile-grid">
-          <aside class="col-12 col-lg-3 gh-sidebar">
-            <div class="gh-sidebar-card">
-              <div class="gh-avatar-wrap">
-                <img src="assets/img/profile-img.webp" class="gh-avatar img-fluid" alt="Jules Cesar Junior Ndayisenga" width="260" height="260" fetchpriority="high" decoding="async">
-                <span class="gh-avatar-tag gh-avatar-tag--flag" data-i18n-aria-label="gh_avatar_flag_aria" role="img"><img class="gh-avatar-tag__img" src="assets/img/flag.webp" alt="" width="40" height="40" loading="lazy" decoding="async"></span>
-            </div>
-              <h2 class="gh-sidebar-name" data-i18n-text="gh_sidebar_display_name">Samandari</h2>
-              <p class="gh-sidebar-handle" data-i18n-text="gh_sidebar_username">Sama-ndari</p>
-              <p class="gh-sidebar-bio" data-i18n="gh_sidebar_bio">I am passionate about creating innovative solutions…</p>
-              <a href="https://github.com/Sama-ndari" class="gh-btn-readme" target="_blank" rel="noopener noreferrer" data-i18n-text="gh_btn_github">GitHub</a>
-              <div class="gh-sidebar-meta">
-                <div><i class="bi bi-reddit me-1"></i><a href="https://www.reddit.com/user/Samandari_/" target="_blank" rel="noopener noreferrer" data-i18n-text="gh_link_reddit">Reddit</a></div>
-                <div><i class="bi bi-linkedin me-1"></i><a href="https://www.linkedin.com/in/sama-ndari/" target="_blank" rel="noopener noreferrer" data-i18n-text="gh_link_linkedin">LinkedIn</a></div>
-                <div><i class="bi bi-robot me-1"></i><a href="https://huggingface.co/samandari" target="_blank" rel="noopener noreferrer" data-i18n-text="gh_link_huggingface">Hugging Face</a></div>
-            </div>
-              <div class="gh-sidebar-section">
-                <h3 data-i18n="gh_achievements_title">Achievements</h3>
-                <div class="gh-achievement-list">
-                  <a href="https://apps.samandari.dev/" class="gh-achievement-app" target="_blank" rel="noopener noreferrer" data-i18n-title="gh_achievement_sama_apps" title="SamaApps">
-                    <div class="gh-achievement-icon-wrap">
-                      <img class="gh-achievement-badge" src="assets/img/portfolio/mobile/og.webp" alt="" data-i18n-alt="img_alt_achievement_esama" loading="lazy" width="56" height="56">
-                      <span class="gh-achievement-count" data-i18n="gh_sama_apps_count">+<span class="sama-apps-catalog-badge">10</span></span>
-            </div>
-                    <span class="gh-achievement-label" data-i18n="gh_achievement_sama_apps">SamaApps</span>
-                  </a>
-                  <a href="https://web.samandari.dev/" class="gh-achievement-app" target="_blank" rel="noopener noreferrer" data-i18n-title="gh_achievement_sama_web" title="SamaWeb">
-                    <div class="gh-achievement-icon-wrap">
-                      <img class="gh-achievement-badge" src="assets/img/portfolio/web/og.webp" alt="" data-i18n-alt="img_alt_achievement_sama_web" loading="lazy" width="56" height="56">
-                      <span class="gh-achievement-count" data-i18n="gh_sama_web_sites">+<span class="sama-web-site-badge">5</span></span>
-            </div>
-                    <span class="gh-achievement-label" data-i18n="gh_achievement_sama_web">SamaWeb</span>
-                  </a>
+        <section class="home-hero">
+          <div>
+            <p class="home-hero__name"><strong data-i18n-text="gh_sidebar_display_name">Samandari</strong> <span data-i18n-text="gh_sidebar_username">Sama-ndari</span></p>
+            <h1><span data-i18n="hero_heading_1">I build AI systems that</span> <span data-i18n="hero_heading_accent">make an impact.</span></h1>
+            <p class="home-hero__bio" data-i18n="gh_sidebar_bio"></p>
+            <div class="home-hero__actions">
+              <a href="projects.html" class="is-primary" data-i18n="gh_cta_projects">View Projects</a>
+              <a href="resume.html" data-i18n="gh_cta_resume">View experience</a>
+              <a href="contact.html" data-i18n="nav_get_in_touch">Get in touch</a>
             </div>
           </div>
-              <div class="gh-sidebar-section">
-                <h3 data-i18n="gh_orgs_title">Organizations</h3>
-                <a href="https://github.com/Ijwi-ry-Ikirundi-AI" target="_blank" rel="noopener noreferrer" class="gh-org-item">
-                  <img src="https://raw.githubusercontent.com/Sama-ndari/kirundi-contribution-app/main/static/icon.png" alt="" data-i18n-alt="img_alt_org_kirundi" class="gh-org-icon" loading="lazy" width="32" height="32">
-                  <span data-i18n="gh_org_ijwi">Ijwi ry'Ikirundi AI</span>
-                </a>
-                <a href="https://waangu.com/" target="_blank" rel="noopener noreferrer" class="gh-org-item">
-                  <span class="gh-org-fallback" aria-hidden="true">A</span>
-                  <span data-i18n="gh_org_asyst">Asyst Ressources Ltd.</span>
-            </a>
-            </div>
-            </div>
-          </aside>
-          <div class="col-12 col-lg-9 gh-main">
-            <div class="gh-readme-panel" data-aos="fade-up">
-              <div class="gh-readme-head">
-                <span class="gh-readme-title"><span>Sama-ndari</span> / <span data-i18n="gh_readme_file">README.md</span></span>
-                <i class="bi bi-pencil text-secondary" aria-hidden="true"></i>
-            </div>
-              <div class="overview-hero-text">
-                <p class="hero-label mb-2"><span class="hero-dot"></span> <span data-i18n="hero_label">AI Engineer</span></p>
-                <h1><span data-i18n="hero_heading_1">I build AI systems that</span><br><span class="hero-accent" data-i18n="hero_heading_accent">make an impact.</span></h1>
-                <p class="text-secondary mb-0 overview-hero-sub">
-                  <strong class="hero-role-line d-inline-block"><span class="hero-role-prefix" data-i18n="hero_role_prefix"></span><span class="hero-role-typed" aria-live="polite"></span></strong><br>
-                  <span data-i18n="hero_desc_body"></span>
-          </p>
-        </div>
+          <div class="home-photo">
+            <img src="assets/img/profile-img.webp" alt="Jules Cesar Junior Ndayisenga" width="300" height="300" fetchpriority="high" decoding="async">
+            <span role="img" data-i18n-aria-label="gh_avatar_flag_aria"><img src="assets/img/flag.webp" alt="" width="52" height="52" decoding="async"></span>
+          </div>
+        </section>
 
-              <div class="gh-blob">
-                <div class="gh-blob-bar">
-                  <div class="gh-blob-path-row"><span class="gh-window-dots" aria-hidden="true"><span class="gh-window-dot gh-window-dot--close"></span><span class="gh-window-dot gh-window-dot--min"></span><span class="gh-window-dot gh-window-dot--zoom"></span></span><strong>Sama-ndari</strong> / portfolio / <span data-i18n="gh_blob_file">developer.json</span></div>
-                  <span class="gh-blob-lang" data-i18n-text="gh_blob_lang_label">JSON</span>
-          </div>
-                <div class="gh-blob-viewer">
-                  <div class="gh-line-gutter" aria-hidden="true">
-                    <span class="gh-line-num">1</span><span class="gh-line-num">2</span><span class="gh-line-num">3</span><span class="gh-line-num">4</span><span class="gh-line-num">5</span><span class="gh-line-num">6</span><span class="gh-line-num">7</span><span class="gh-line-num">8</span>
-        </div>
-                  <div class="gh-code-canvas">
-                    <div><span class="tok-k">const</span> <span class="tok-n"><span data-i18n-text="hero_json_id_variable">developer</span></span> <span class="tok-o">=</span> <span class="tok-o">{</span></div>
-                    <div><span class="tok-p">&nbsp;&nbsp;&nbsp;&nbsp;<span data-i18n-text="hero_json_prop_name">name</span></span><span class="tok-o">:</span> <span class="tok-s">'Jules César Junior NDAYISENGA'</span><span class="tok-o">,</span></div>
-                    <div><span class="tok-p">&nbsp;&nbsp;&nbsp;&nbsp;<span data-i18n-text="hero_json_prop_role">role</span></span><span class="tok-o">:</span> <span class="tok-s">'<span data-i18n-text="hero_json_role_value">AI Engineer &amp; Founder</span>'</span><span class="tok-o">,</span></div>
-                    <div><span class="tok-p">&nbsp;&nbsp;&nbsp;&nbsp;<span data-i18n-text="hero_json_prop_stack">stack</span></span><span class="tok-o">:</span> <span class="tok-o">[</span><span class="tok-s">'Python'</span><span class="tok-o">,</span> <span class="tok-s">'Node.js'</span><span class="tok-o">,</span> <span class="tok-s">'Flutter'</span><span class="tok-o">],</span></div>
-                    <div><span class="tok-p">&nbsp;&nbsp;&nbsp;&nbsp;<span data-i18n-text="hero_json_prop_passion">passion</span></span><span class="tok-o">:</span> <span class="tok-s">'<span data-i18n-text="hero_json_passion_value">Building AI for Africa</span>'</span><span class="tok-o">,</span></div>
-                    <div><span class="tok-p">&nbsp;&nbsp;&nbsp;&nbsp;<span data-i18n-text="hero_json_prop_available">available</span></span><span class="tok-o">:</span> <span class="tok-b"><span data-i18n-text="hero_json_lit_true">true</span></span></div>
-                    <div><span class="tok-o">};</span></div>
-                    <div><span class="tok-c" data-i18n-text="hero_json_footer_comment">// Let's build something great together</span></div>
-              </div>
-            </div>
-          </div>
+        <figure class="home-pulse">
+          <div class="home-pulse__line" id="homePulse"></div>
+          <figcaption>
+            <span><strong data-i18n="home_pulse_care"></strong><span data-i18n="resume_branch_care_period"></span></span>
+            <span><strong data-i18n="home_pulse_code"></strong><span id="homePulseCount"></span></span>
+          </figcaption>
+        </figure>
 
-              <div class="gh-cta-row">
-                <a href="projects.html" class="gh-cta-btn gh-cta-btn--primary text-decoration-none"><span data-i18n="gh_cta_projects">View Projects</span> <i class="bi bi-arrow-right"></i></a>
-                <a href="resume.html" class="gh-cta-btn gh-cta-btn--outline text-decoration-none"><span data-i18n="gh_cta_resume">View experience</span></a>
-                <a href="contact.html" class="gh-cta-btn gh-cta-btn--outline text-decoration-none"><span data-i18n="nav_get_in_touch">Get in touch</span></a>
-            </div>
+        <section class="home-about">
+          <div>
+            <h2 class="hero-role-line"><span class="hero-role-prefix" data-i18n="hero_role_prefix"></span><span class="hero-role-typed" aria-live="off"></span></h2>
+            <p data-i18n="hero_desc_body"></p>
           </div>
-
-            <section class="testimonials gh-testimonials-panel mt-4" data-aos="fade-up" id="testimonials">
-              <div class="px-3 px-md-4 pt-3 pb-2">
-                <h2 class="h5 mb-3" data-i18n="testimonials_title">Testimonials</h2>
-                <div class="testimonials-slider swiper">
-          <div class="swiper-wrapper">
-            <div class="swiper-slide">
-              <div class="testimonial-item">
-                        <img src="assets/img/testimonials/vazkez.webp" class="testimonial-img" alt="" data-i18n-alt="img_alt_testimonial_1" loading="lazy" width="80" height="80">
-                <h3>Arsene IRUMVA</h3>
-                        <h4 data-i18n="testimonial_role_1">Software Engineer</h4>
-                        <p><i class="bi bi-quote quote-icon-left"></i><span data-i18n="testimonial_1"></span><i class="bi bi-quote quote-icon-right"></i></p>
-              </div>
-            </div>
-            <div class="swiper-slide">
-              <div class="testimonial-item">
-                        <img src="assets/img/testimonials/lioba.webp" class="testimonial-img" alt="" data-i18n-alt="img_alt_testimonial_2" loading="lazy" width="80" height="80">
-                <h3>Lioba</h3>
-                        <h4 data-i18n="testimonial_role_2">Software Engineer</h4>
-                        <p><i class="bi bi-quote quote-icon-left"></i><span data-i18n="testimonial_2"></span><i class="bi bi-quote quote-icon-right"></i></p>
-              </div>
-            </div>
-            <div class="swiper-slide">
-              <div class="testimonial-item">
-                        <img src="assets/img/testimonials/bruni.webp" class="testimonial-img" alt="" data-i18n-alt="img_alt_testimonial_3" loading="lazy" width="80" height="80">
-                <h3>Brunel Neree</h3>
-                        <h4 data-i18n="testimonial_role_3">Graphic Designer</h4>
-                        <p><i class="bi bi-quote quote-icon-left"></i><span data-i18n="testimonial_3"></span><i class="bi bi-quote quote-icon-right"></i></p>
-              </div>
-            </div>
-            <div class="swiper-slide">
-              <div class="testimonial-item">
-                        <img src="assets/img/testimonials/fernet.webp" class="testimonial-img" alt="" data-i18n-alt="img_alt_testimonial_4" loading="lazy" width="80" height="80">
-                <h3>Fernet</h3>
-                        <h4 data-i18n="testimonial_role_4">Mobile Developer</h4>
-                        <p><i class="bi bi-quote quote-icon-left"></i><span data-i18n="testimonial_4"></span><i class="bi bi-quote quote-icon-right"></i></p>
-              </div>
-            </div>
-            <div class="swiper-slide">
-              <div class="testimonial-item">
-                        <img src="assets/img/testimonials/Bazagod.webp" class="testimonial-img" alt="" data-i18n-alt="img_alt_testimonial_5" loading="lazy" width="80" height="80">
-                <h3>Bazagod</h3>
-                        <h4 data-i18n="testimonial_role_5">Web Developer</h4>
-                        <p><i class="bi bi-quote quote-icon-left"></i><span data-i18n="testimonial_5"></span><i class="bi bi-quote quote-icon-right"></i></p>
-              </div>
-            </div>
+          <div class="gh-blob">
+            <div class="gh-blob-bar">
+              <div class="gh-blob-path-row"><span class="gh-window-dots" aria-hidden="true"><span class="gh-window-dot gh-window-dot--close"></span><span class="gh-window-dot gh-window-dot--min"></span><span class="gh-window-dot gh-window-dot--zoom"></span></span><strong>Sama-ndari</strong> / portfolio / <span data-i18n="gh_blob_file">developer.json</span></div>
+              <span class="gh-blob-lang" data-i18n-text="gh_blob_lang_label">JSON</span>
+      </div>
+            <div class="gh-blob-viewer">
+              <div class="gh-line-gutter" aria-hidden="true">
+                <span class="gh-line-num">1</span><span class="gh-line-num">2</span><span class="gh-line-num">3</span><span class="gh-line-num">4</span><span class="gh-line-num">5</span><span class="gh-line-num">6</span><span class="gh-line-num">7</span><span class="gh-line-num">8</span>
+    </div>
+              <div class="gh-code-canvas">
+                <div><span class="tok-k">const</span> <span class="tok-n"><span data-i18n-text="hero_json_id_variable">developer</span></span> <span class="tok-o">=</span> <span class="tok-o">{</span></div>
+                <div><span class="tok-p">&nbsp;&nbsp;&nbsp;&nbsp;<span data-i18n-text="hero_json_prop_name">name</span></span><span class="tok-o">:</span> <span class="tok-s">'Jules César Junior NDAYISENGA'</span><span class="tok-o">,</span></div>
+                <div><span class="tok-p">&nbsp;&nbsp;&nbsp;&nbsp;<span data-i18n-text="hero_json_prop_role">role</span></span><span class="tok-o">:</span> <span class="tok-s">'<span data-i18n-text="hero_json_role_value">AI Engineer &amp; Founder</span>'</span><span class="tok-o">,</span></div>
+                <div><span class="tok-p">&nbsp;&nbsp;&nbsp;&nbsp;<span data-i18n-text="hero_json_prop_stack">stack</span></span><span class="tok-o">:</span> <span class="tok-o">[</span><span class="tok-s">'Python'</span><span class="tok-o">,</span> <span class="tok-s">'Node.js'</span><span class="tok-o">,</span> <span class="tok-s">'Flutter'</span><span class="tok-o">],</span></div>
+                <div><span class="tok-p">&nbsp;&nbsp;&nbsp;&nbsp;<span data-i18n-text="hero_json_prop_passion">passion</span></span><span class="tok-o">:</span> <span class="tok-s">'<span data-i18n-text="hero_json_passion_value">Building AI for Africa</span>'</span><span class="tok-o">,</span></div>
+                <div><span class="tok-p">&nbsp;&nbsp;&nbsp;&nbsp;<span data-i18n-text="hero_json_prop_available">available</span></span><span class="tok-o">:</span> <span class="tok-b"><span data-i18n-text="hero_json_lit_true">true</span></span></div>
+                <div><span class="tok-o">};</span></div>
+                <div><span class="tok-c" data-i18n-text="hero_json_footer_comment">// Let's build something great together</span></div>
           </div>
-          <div class="swiper-pagination"></div>
         </div>
       </div>
+        </section>
+
+        <div class="home-columns">
+          <div>
+            <section class="home-section">
+              <div class="home-section__head">
+                <h2 data-i18n="home_pinned_title"></h2>
+                <a href="projects.html" id="homeAllProjects"></a>
+              </div>
+              <div class="home-pins">
+                <article class="home-pin">
+                  <h3><i class="bi bi-journal-bookmark" aria-hidden="true"></i><a href="portfolio/ai/kirundi/details.html">Kirundi_<wbr>Open_<wbr>Speech_<wbr>Dataset</a><span data-i18n="repo_status_flagship"></span></h3>
+                  <strong data-i18n="proj_kirundi_title"></strong>
+                  <p data-i18n="home_pin_kirundi"></p>
+                  <small><i class="repo-lang" data-lang="Python" aria-hidden="true"></i>Python</small>
+                </article>
+                <article class="home-pin">
+                  <h3><i class="bi bi-journal-bookmark" aria-hidden="true"></i><a href="https://www.samandari.dev/kirundi-contribution-app/" target="_blank" rel="noopener noreferrer">kirundi-contribution-app</a><span data-i18n="repo_status_deployed"></span></h3>
+                  <strong data-i18n="proj_contrib_title"></strong>
+                  <p data-i18n="home_pin_contrib"></p>
+                  <small><i class="repo-lang" data-lang="TypeScript" aria-hidden="true"></i>TypeScript</small>
+                </article>
+                <article class="home-pin">
+                  <h3><i class="bi bi-journal-bookmark" aria-hidden="true"></i><a href="https://apps.samandari.dev/app.html?id=velora" target="_blank" rel="noopener noreferrer">Velora Life</a><span data-i18n="repo_status_deployed"></span></h3>
+                  <strong data-i18n="proj_velora_title"></strong>
+                  <p data-i18n="home_pin_velora"></p>
+                  <small><i class="repo-lang" data-lang="Dart" aria-hidden="true"></i>Dart</small>
+                </article>
+                <article class="home-pin">
+                  <h3><i class="bi bi-journal-bookmark" aria-hidden="true"></i><a href="https://marketplace.visualstudio.com/items?itemName=samandari.chatgpt-md-export-vscode" target="_blank" rel="noopener noreferrer">chatgpt-md-export</a><span data-i18n="repo_status_deployed"></span></h3>
+                  <strong data-i18n="home_pin_chatgptmd_title"></strong>
+                  <p data-i18n="home_pin_chatgptmd"></p>
+                  <small><i class="repo-lang" data-lang="TypeScript" aria-hidden="true"></i>TypeScript</small>
+                </article>
+                <article class="home-pin">
+                  <h3><i class="bi bi-journal-bookmark" aria-hidden="true"></i><a href="https://github.com/Sama-ndari/bballcoach" target="_blank" rel="noopener noreferrer">bballcoach</a><span data-i18n="repo_status_research"></span></h3>
+                  <strong data-i18n="proj_bball_title"></strong>
+                  <p data-i18n="home_pin_bball"></p>
+                  <small><i class="repo-lang" data-lang="Python" aria-hidden="true"></i>Python</small>
+                </article>
+                <article class="home-pin">
+                  <h3><i class="bi bi-journal-bookmark" aria-hidden="true"></i><a href="portfolio/ai/personal-ai-clone/details.html">personal-ai-clone</a><span data-i18n="repo_status_learning"></span></h3>
+                  <strong data-i18n="proj_aiclone_title"></strong>
+                  <p data-i18n="home_pin_aiclone"></p>
+                  <small><i class="repo-lang" data-lang="Python" aria-hidden="true"></i>Python</small>
+                </article>
+              </div>
             </section>
 
-            <section id="impact-section" class="impact-github-section mt-4" data-aos="fade-up" aria-labelledby="impactGithubTitle">
+            <section id="impact-section" class="impact-github-section home-section" aria-labelledby="impactGithubTitle">
               <div class="impact-github-block">
-                  <h2 id="impactGithubTitle" class="impact-github-heading text-center mb-3">
+                  <h2 id="impactGithubTitle" class="impact-github-heading">
                     <i class="bi bi-github" aria-hidden="true"></i>
                     <span data-i18n="impact_github">GitHub Activity</span>
                   </h2>
@@ -308,42 +245,86 @@
         </div>
             </section>
 
-      </div>
+            <section class="home-section" id="testimonials">
+              <h2 data-i18n="testimonials_title">Testimonials</h2>
+              <div class="home-quotes">
+                <div class="home-quotes__people" role="tablist" data-i18n-aria-label="testimonials_title">
+                  <button type="button" role="tab" id="quote-tab-1" aria-controls="quote-1" aria-selected="true"><img src="assets/img/testimonials/vazkez.webp" alt="" data-i18n-alt="img_alt_testimonial_1" loading="lazy" width="36" height="36"><span>Arsene IRUMVA<small data-i18n="testimonial_role_1"></small></span></button>
+                  <button type="button" role="tab" id="quote-tab-2" aria-controls="quote-2" aria-selected="false" tabindex="-1"><img src="assets/img/testimonials/lioba.webp" alt="" data-i18n-alt="img_alt_testimonial_2" loading="lazy" width="36" height="36"><span>Lioba<small data-i18n="testimonial_role_2"></small></span></button>
+                  <button type="button" role="tab" id="quote-tab-3" aria-controls="quote-3" aria-selected="false" tabindex="-1"><img src="assets/img/testimonials/bruni.webp" alt="" data-i18n-alt="img_alt_testimonial_3" loading="lazy" width="36" height="36"><span>Brunel Neree<small data-i18n="testimonial_role_3"></small></span></button>
+                  <button type="button" role="tab" id="quote-tab-4" aria-controls="quote-4" aria-selected="false" tabindex="-1"><img src="assets/img/testimonials/fernet.webp" alt="" data-i18n-alt="img_alt_testimonial_4" loading="lazy" width="36" height="36"><span>Fernet<small data-i18n="testimonial_role_4"></small></span></button>
+                  <button type="button" role="tab" id="quote-tab-5" aria-controls="quote-5" aria-selected="false" tabindex="-1"><img src="assets/img/testimonials/Bazagod.webp" alt="" data-i18n-alt="img_alt_testimonial_5" loading="lazy" width="36" height="36"><span>Bazagod<small data-i18n="testimonial_role_5"></small></span></button>
+                </div>
+                <div>
+                  <blockquote role="tabpanel" id="quote-1" aria-labelledby="quote-tab-1" data-i18n="testimonial_1"></blockquote>
+                  <blockquote role="tabpanel" id="quote-2" aria-labelledby="quote-tab-2" data-i18n="testimonial_2" hidden></blockquote>
+                  <blockquote role="tabpanel" id="quote-3" aria-labelledby="quote-tab-3" data-i18n="testimonial_3" hidden></blockquote>
+                  <blockquote role="tabpanel" id="quote-4" aria-labelledby="quote-tab-4" data-i18n="testimonial_4" hidden></blockquote>
+                  <blockquote role="tabpanel" id="quote-5" aria-labelledby="quote-tab-5" data-i18n="testimonial_5" hidden></blockquote>
+                </div>
               </div>
-              </div>
-    </main>
+            </section>
           </div>
 
-  <footer id="footer">
-    <div class="container">
-      <h3 data-i18n="footer_name">Jules Cesar Junior Ndayisenga</h3>
-      <p data-i18n="footer_quote">"The best way to predict the future…"</p>
-      <div class="social-links">
-        <a href="https://x.com/sama_ndari" data-i18n-aria-label="footer_aria_twitter" target="_blank" rel="noopener noreferrer"><i class="bi bi-twitter-x"></i></a>
-        <a href="https://www.reddit.com/user/Samandari_/" data-i18n-aria-label="footer_aria_reddit" target="_blank" rel="noopener noreferrer"><i class="bi bi-reddit"></i></a>
-        <a href="https://wa.me/+25777568903" data-i18n-aria-label="footer_aria_whatsapp" target="_blank" rel="noopener noreferrer"><i class="bi bi-whatsapp"></i></a>
-        <a href="https://www.linkedin.com/in/sama-ndari/" data-i18n-aria-label="footer_aria_linkedin" target="_blank" rel="noopener noreferrer"><i class="bi bi-linkedin"></i></a>
-        <a href="https://huggingface.co/samandari" data-i18n-aria-label="footer_aria_huggingface" target="_blank" rel="noopener noreferrer"><i class="bi bi-robot"></i></a>
-        <a href="https://github.com/Sama-ndari" data-i18n-aria-label="footer_aria_github" target="_blank" rel="noopener noreferrer"><i class="bi bi-github"></i></a>
+          <aside class="home-side" data-sticky-aside>
+            <div class="gh-sidebar-section home-side__links">
+              <h3 data-i18n="home_follow_title"></h3>
+              <a href="https://github.com/Sama-ndari" target="_blank" rel="noopener noreferrer"><i class="bi bi-github" aria-hidden="true"></i><span data-i18n-text="gh_btn_github">GitHub</span></a>
+              <a href="https://www.reddit.com/user/Samandari_/" target="_blank" rel="noopener noreferrer"><i class="bi bi-reddit" aria-hidden="true"></i><span data-i18n-text="gh_link_reddit">Reddit</span></a>
+              <a href="https://www.linkedin.com/in/sama-ndari/" target="_blank" rel="noopener noreferrer"><i class="bi bi-linkedin" aria-hidden="true"></i><span data-i18n-text="gh_link_linkedin">LinkedIn</span></a>
+              <a href="https://huggingface.co/samandari" target="_blank" rel="noopener noreferrer"><i class="bi bi-robot" aria-hidden="true"></i><span data-i18n-text="gh_link_huggingface">Hugging Face</span></a>
+            </div>
+            <div class="gh-sidebar-section">
+              <h3 data-i18n="gh_achievements_title">Achievements</h3>
+              <div class="gh-achievement-list">
+                <a href="https://apps.samandari.dev/" class="gh-achievement-app" target="_blank" rel="noopener noreferrer" data-i18n-title="gh_achievement_sama_apps" title="SamaApps">
+                  <div class="gh-achievement-icon-wrap">
+                    <img class="gh-achievement-badge" src="assets/img/portfolio/mobile/og.webp" alt="" data-i18n-alt="img_alt_achievement_esama" loading="lazy" width="56" height="56">
+                    <span class="gh-achievement-count" data-i18n="gh_sama_apps_count">+<span class="sama-apps-catalog-badge">10</span></span>
+          </div>
+                  <span class="gh-achievement-label" data-i18n="gh_achievement_sama_apps">SamaApps</span>
+                </a>
+                <a href="https://web.samandari.dev/" class="gh-achievement-app" target="_blank" rel="noopener noreferrer" data-i18n-title="gh_achievement_sama_web" title="SamaWeb">
+                  <div class="gh-achievement-icon-wrap">
+                    <img class="gh-achievement-badge" src="assets/img/portfolio/web/og.webp" alt="" data-i18n-alt="img_alt_achievement_sama_web" loading="lazy" width="56" height="56">
+                    <span class="gh-achievement-count" data-i18n="gh_sama_web_sites">+<span class="sama-web-site-badge">5</span></span>
+          </div>
+                  <span class="gh-achievement-label" data-i18n="gh_achievement_sama_web">SamaWeb</span>
+                </a>
+          </div>
+        </div>
+            <div class="gh-sidebar-section">
+              <h3 data-i18n="gh_orgs_title">Organizations</h3>
+              <a href="https://github.com/Ijwi-ry-Ikirundi-AI" target="_blank" rel="noopener noreferrer" class="gh-org-item">
+                <img src="https://raw.githubusercontent.com/Sama-ndari/kirundi-contribution-app/main/static/icon.png" alt="" data-i18n-alt="img_alt_org_kirundi" class="gh-org-icon" loading="lazy" width="32" height="32">
+                <span data-i18n="gh_org_ijwi">Ijwi ry'Ikirundi AI</span>
+              </a>
+              <a href="https://waangu.com/" target="_blank" rel="noopener noreferrer" class="gh-org-item">
+                <span class="gh-org-fallback" aria-hidden="true">A</span>
+                <span data-i18n="gh_org_asyst">Asyst Ressources Ltd.</span>
+          </a>
+          </div>
+          </aside>
+        </div>
       </div>
-      <div class="copyright">&copy;<strong><span id="current_year"></span></strong></div>
-      <div class="credits" data-i18n="footer_designed">Designed by Samandari</div>
-      </div>
-  </footer>
+    </main>
+  </div>
+
 
   <div id="preloader"></div>
   <a href="#" class="back-to-top d-flex align-items-center justify-content-center" data-i18n-aria-label="nav_back_to_top_aria"><i class="bi bi-arrow-up-short" aria-hidden="true"></i></a>
 
   <script defer src="assets/vendor/typed.js/typed.umd.js"></script>
-  <script defer src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
-  <script defer src="assets/vendor/aos/aos.js"></script>
-  <script defer src="assets/vendor/glightbox/js/glightbox.min.js"></script>
-  <script defer src="assets/vendor/swiper/swiper-bundle.min.js"></script>
   <script defer src="assets/js/impact.js"></script>
   <script defer src="assets/js/command-palette.js"></script>
   <script defer src="assets/js/gh-blob-typer.js"></script>
   <script defer src="assets/js/ux-shell.js"></script>
+  <script defer src="assets/js/repo-activity.js"></script>
+  <script defer src="assets/js/site-footer.js"></script>
   <script defer src="assets/js/main.js"></script>
+  <script defer src="assets/js/motion.js"></script>
+  <script defer src="assets/js/home-page.js"></script>
+  <script defer src="assets/js/sticky-aside.js"></script>
   <script defer src="assets/js/clone-launcher.js"></script>
 </body>
 </html>

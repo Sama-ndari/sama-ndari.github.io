@@ -1,0 +1,393 @@
+/* ==========================================================================
+   Site header: one row (logo, pages, search, theme, language).
+   Under 992px the pages, theme and language move into a full-screen menu.
+   ========================================================================== */
+.gh-topbar {
+  --pulse: #f47067;
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 9998;
+  height: var(--navbar-height);
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+[data-theme="light"] .gh-topbar {
+  --pulse: #cf222e;
+}
+
+.gh-topbar-inner {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+/* Project pages are laid out on their own width: the header follows it */
+body:has(> .gh-app > .pj) .gh-topbar-inner {
+  max-width: 1280px;
+  padding-inline: 24px;
+}
+
+.gh-logo {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  flex-shrink: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.gh-logo:hover {
+  color: var(--text-primary);
+}
+
+.gh-logo img {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #0d1117;
+}
+
+.gh-logo__page {
+  display: none;
+}
+
+/* ===== Pages ===== */
+.gh-tabs {
+  align-self: stretch;
+  margin-left: 26px;
+}
+
+.gh-tabs-inner {
+  display: flex;
+  height: 100%;
+}
+
+.gh-tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 15px;
+  font-size: 14.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--text-secondary);
+  transition: color var(--transition-base);
+}
+
+.gh-tab:hover,
+.gh-tab.is-active {
+  color: var(--text-primary);
+}
+
+.gh-tab.is-active {
+  font-weight: 600;
+}
+
+.gh-tab-count {
+  align-self: flex-start;
+  margin-top: 19px;
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-secondary);
+}
+
+/* Heartbeat under the current page: it replaces the header line there */
+.gh-tab-pulse {
+  position: absolute;
+  left: 0;
+  bottom: -14px;
+  width: 100%;
+  height: 30px;
+  overflow: visible;
+  pointer-events: none;
+  animation: pulse-draw 0.7s var(--ease-out, ease-out) both;
+}
+
+.gh-tab-pulse path {
+  fill: none;
+  stroke: var(--pulse);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.gh-tab-pulse .gh-tab-pulse__mask {
+  stroke: var(--bg);
+  stroke-width: 5;
+}
+
+@keyframes pulse-draw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+/* ===== Search, theme, language ===== */
+.gh-search {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 216px;
+  height: 36px;
+  margin-left: auto;
+  padding: 0 7px 0 12px;
+  font-family: inherit;
+  font-size: 13.5px;
+  text-align: left;
+  color: var(--text-secondary);
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color var(--transition-base);
+}
+
+.gh-search:hover {
+  border-color: var(--text-tertiary);
+}
+
+.gh-search-icon {
+  font-size: 14px;
+  line-height: 1;
+}
+
+.gh-search-label {
+  flex: 1;
+}
+
+.gh-search-kbd {
+  padding: 3px 7px;
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.2;
+  color: inherit;
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+}
+
+.gh-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 14px;
+}
+
+.theme-toggle,
+.lang-toggle,
+.mobile-nav-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding: 0;
+  color: var(--text-secondary);
+  background: none;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: color var(--transition-base);
+}
+
+.theme-toggle {
+  width: 36px;
+  font-size: 17px;
+}
+
+.theme-toggle:hover,
+.lang-toggle__option:hover {
+  color: var(--text-primary);
+}
+
+.theme-toggle__label,
+.lang-toggle__long {
+  display: none;
+}
+
+.lang-toggle {
+  gap: 2px;
+  font-size: 13.5px;
+}
+
+.lang-toggle__option {
+  padding: 5px 8px;
+  border-radius: 6px;
+}
+
+.lang-toggle__option.is-active {
+  font-weight: 600;
+  color: var(--text-primary);
+  background: var(--bg-surface-hover);
+}
+
+.gh-topbar :is(a, button):focus-visible {
+  outline: 2px solid var(--gh-link);
+  outline-offset: 2px;
+}
+
+.gh-topbar .gh-tab:focus-visible {
+  outline-offset: -4px;
+  border-radius: 8px;
+}
+
+.mobile-nav-toggle {
+  display: none;
+}
+
+/* ===== Narrow desktop: the search field becomes its icon ===== */
+@media (max-width: 1199.98px) {
+  .gh-search {
+    justify-content: center;
+    width: 36px;
+    padding: 0;
+    font-size: 17px;
+    background: none;
+    border: 0;
+  }
+
+  .gh-search-icon {
+    font-size: 17px;
+  }
+
+  .gh-search-label,
+  .gh-search-kbd {
+    display: none;
+  }
+
+  .gh-topbar-actions {
+    margin-left: 4px;
+  }
+}
+
+/* ===== Phone and tablet ===== */
+@media (max-width: 991.98px) {
+  :root {
+    --navbar-height: 58px;
+  }
+
+  .gh-logo__name,
+  .gh-tabs,
+  .gh-topbar-actions {
+    display: none;
+  }
+
+  .gh-logo__page {
+    display: inline;
+  }
+
+  .gh-search,
+  .mobile-nav-toggle {
+    display: flex;
+    width: 44px;
+    height: 44px;
+    font-size: 20px;
+    color: var(--text-primary);
+  }
+
+  .gh-search-icon {
+    font-size: 19px;
+  }
+
+  .mobile-nav-toggle {
+    margin-right: -10px;
+    font-size: 24px;
+  }
+
+  .mobile-nav-active {
+    overflow: hidden;
+  }
+
+  .mobile-nav-active :is(.clone-launcher, .back-to-top) {
+    display: none;
+  }
+
+  .mobile-nav-active .gh-tabs {
+    position: fixed;
+    inset: var(--navbar-height) 0 0;
+    display: block;
+    margin: 0;
+    padding: 10px 12px 84px;
+    overflow-y: auto;
+    background: var(--bg);
+  }
+
+  .gh-tabs-inner {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .gh-tab {
+    height: 64px;
+    padding: 0;
+    font-size: 23px;
+    letter-spacing: -0.015em;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .gh-tab-count {
+    align-self: center;
+    margin: 0 0 0 auto;
+    font-size: 15px;
+    letter-spacing: 0;
+  }
+
+  .gh-tab-pulse {
+    position: static;
+    width: 74px;
+    margin-left: auto;
+  }
+
+  .gh-tab-count + .gh-tab-pulse,
+  .gh-tab-pulse + .gh-tab-count {
+    margin-left: 14px;
+  }
+
+  .gh-tab-pulse .gh-tab-pulse__mask {
+    display: none;
+  }
+
+  .mobile-nav-active .gh-topbar-actions {
+    position: fixed;
+    inset: auto 0 0;
+    display: flex;
+    justify-content: space-between;
+    margin: 0;
+    padding: 12px 12px max(20px, env(safe-area-inset-bottom));
+    background: var(--bg);
+  }
+
+  .theme-toggle {
+    gap: 10px;
+    width: auto;
+    height: 44px;
+  }
+
+  .theme-toggle__label,
+  .lang-toggle__long {
+    display: inline;
+    font-size: 15px;
+  }
+
+  .lang-toggle__short {
+    display: none;
+  }
+
+  .lang-toggle {
+    height: 44px;
+  }
+
+  .lang-toggle__option {
+    padding: 9px 15px;
+    border-radius: 8px;
+  }
+}

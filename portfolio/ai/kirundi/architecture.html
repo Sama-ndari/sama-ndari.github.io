@@ -23,134 +23,177 @@
     <link href="../../../assets/css/style.css" rel="stylesheet" />
     <script src="../../../assets/js/i18n.js"></script>
     <script>applyI18nHead();</script>
+  <script>if (window.self !== window.top) document.documentElement.classList.add("is-embedded");</script>
   </head>
 
-  <body>
-    <nav class="portfolio-detail-nav" data-i18n-aria-label="nav_secondary_aria">
-      <div class="container">
-        <a href="../../../projects.html" class="portfolio-detail-back"><i class="bi bi-arrow-left" aria-hidden="true"></i><span data-i18n="project_detail_back"></span></a>
+<body>
+  <header class="gh-topbar">
+    <div class="gh-topbar-inner container-lg">
+      <a href="../../../index.html" class="gh-logo" data-i18n-title="gh_logo_home"><img src="../../../assets/img/icon.png" alt="" data-i18n-alt="img_alt_site_logo" width="34" height="34" loading="eager"><span class="gh-logo__name">Samandari</span><span class="gh-logo__page" data-i18n="nav_projects">Projects</span></a>
+      <nav class="gh-tabs" id="navbar" data-i18n-aria-label="nav_primary_aria">
+        <div class="gh-tabs-inner">
+          <a href="../../../index.html" class="gh-tab"><span data-i18n="gh_tab_overview">Overview</span></a>
+          <a href="../../../projects.html" class="gh-tab is-active" aria-current="page"><span data-i18n="nav_projects">Projects</span><svg class="gh-tab-pulse" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path class="gh-tab-pulse__mask" d="M0 17H100"/><path d="M0 17H34l5-3 4 3h4l2 3 4-18 4 22 3-7h5l5-4 5 4H100"/></svg></a>
+          <a href="../../../resume.html" class="gh-tab"><span data-i18n="nav_resume">Resume</span></a>
+          <a href="../../../services.html" class="gh-tab"><span data-i18n="nav_services">Services</span></a>
+          <a href="../../../contact.html" class="gh-tab"><span data-i18n="nav_contact">Contact</span></a>
+        </div>
+      </nav>
+      <input type="search" class="gh-search" data-i18n-placeholder="gh_search_placeholder" placeholder="Search" aria-label="Open command palette">
+      <div class="gh-topbar-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" data-i18n-title="theme_toggle_title" data-i18n-aria-label="theme_toggle_aria"><i class="bi bi-sun" aria-hidden="true"></i><span class="theme-toggle__label"></span></button>
+        <button class="lang-toggle" id="langToggle" type="button" data-i18n-title="lang_toggle_title"><span class="lang-toggle__option" data-lang="fr"><span class="lang-toggle__short">FR</span><span class="lang-toggle__long">Français</span></span><span class="lang-toggle__option" data-lang="en"><span class="lang-toggle__short">EN</span><span class="lang-toggle__long">English</span></span></button>
       </div>
-    </nav>
-    <main id="main">
-      <section id="portfolio-details" class="portfolio-details architecture-page">
-        <div class="container">
-          <div class="row gy-4">
-            <div class="col-lg-12">
-              <div class="portfolio-description">
-                <header class="arch-hero">
-                  <h2 class="arch-hero__title">
-                    <i class="bi bi-diagram-3 arch-hero__icon" aria-hidden="true"></i>
-                    <span data-i18n="kirundi_arch_hero_title"></span>
-                  </h2>
-                  <p class="arch-hero__lead" data-i18n="kirundi_arch_hero_lead"></p>
-                </header>
-
-                <div class="arch-panel arch-panel--flow">
-                  <h3 class="arch-panel__title" data-i18n="kirundi_arch_flow_title"></h3>
-                  <ol class="arch-pipeline">
-                    <li class="arch-pipeline__step">
-                      <span class="arch-pipeline__num" style="--step-accent: #58a6ff">1</span>
-                      <div class="arch-pipeline__body">
-                        <strong class="arch-pipeline__label" data-i18n="kirundi_arch_s1_label"></strong>
-                        <p class="arch-pipeline__text" data-i18n="kirundi_arch_s1_text"></p>
-                        <div class="arch-pipeline__tags">
-                          <span class="arch-tag">GitHub Pages</span>
-                          <span class="arch-tag">JavaScript</span>
-                        </div>
+      <button class="mobile-nav-toggle bi bi-list" type="button" aria-expanded="false" aria-controls="navbar" data-i18n-aria-label="nav_mobile_menu_aria"></button>
+    </div>
+  </header>
+  <div class="gh-app">
+    <main id="main" class="portfolio-details pj architecture-page">
+      <header class="pj-head">
+        <a href="../../../projects.html" target="_top" class="portfolio-detail-back"><i class="bi bi-arrow-left" aria-hidden="true"></i><span data-i18n="project_detail_back"></span></a>
+        <div class="pj-head__row">
+          <span class="pj-head__icon" aria-hidden="true"><i class="bi bi-soundwave"></i></span>
+          <h1 class="pj-head__name"><span class="pj-head__owner">Sama-ndari /</span> kirundi-ai</h1>
+          <span class="pj-head__status" data-i18n="repo_status_flagship"></span>
+          <div class="pj-head__actions">
+            <a href="https://huggingface.co/datasets/Ijwi-ry-Ikirundi-AI/Kirundi_Open_Speech_Dataset" target="_blank" rel="noopener noreferrer" class="gh-cta-btn gh-cta-btn--primary"><i class="bi bi-database" aria-hidden="true"></i><span data-i18n="projects_dataset"></span></a>
+          </div>
+        </div>
+        <nav class="pj-tabs" data-i18n-aria-label="pj_nav_aria">
+          <a href="details.html" class="pj-tab"><i class="bi bi-images" aria-hidden="true"></i><span data-i18n="projects_details"></span></a>
+          <a href="case-study.html" class="pj-tab"><i class="bi bi-journal-text" aria-hidden="true"></i><span data-i18n="projects_case_study"></span></a>
+          <a href="architecture.html" class="pj-tab is-active" aria-current="page"><i class="bi bi-diagram-3" aria-hidden="true"></i><span data-i18n="projects_architecture"></span></a>
+          <a href="fellowship.html" class="pj-tab"><i class="bi bi-award" aria-hidden="true"></i><span data-i18n="projects_fellowship"></span></a>
+        </nav>
+      </header>
+      <div class="pj-grid">
+        <div class="pj-main">
+          <article class="gh-box pj-readme">
+            <div class="gh-box__head"><i class="bi bi-list-ul" aria-hidden="true"></i><span>architecture.md</span></div>
+            <div class="pj-readme__body" id="readme">
+              <h2 data-i18n="kirundi_arch_hero_title"></h2>
+              <p class="pj-readme__meta" data-i18n="kirundi_arch_hero_lead"></p>
+              <div class="arch-panel arch-panel--flow">
+                <h3 class="arch-panel__title" data-i18n="kirundi_arch_flow_title"></h3>
+                <ol class="arch-pipeline">
+                  <li class="arch-pipeline__step" data-cube="core" style="--step: 0; --flow: #58a6ff">
+                    <div class="arch-pipeline__body">
+                      <strong class="arch-pipeline__label"><span class="arch-pipeline__num">1</span><span data-i18n="kirundi_arch_s1_label"></span></strong>
+                      <p class="arch-pipeline__text" data-i18n="kirundi_arch_s1_text"></p>
+                      <div class="arch-pipeline__tags">
+                        <span class="arch-tag">GitHub Pages</span>
+                        <span class="arch-tag">JavaScript</span>
                       </div>
-                    </li>
-                    <li class="arch-pipeline__step">
-                      <span class="arch-pipeline__num" style="--step-accent: #f85149">2</span>
-                      <div class="arch-pipeline__body">
-                        <strong class="arch-pipeline__label" data-i18n="kirundi_arch_s2_label"></strong>
-                        <p class="arch-pipeline__text" data-i18n="kirundi_arch_s2_text"></p>
-                        <div class="arch-pipeline__tags"><span class="arch-tag arch-tag--accent">Google Apps Script</span></div>
-                      </div>
-                    </li>
-                    <li class="arch-pipeline__step">
-                      <span class="arch-pipeline__num" style="--step-accent: #a371f7">3</span>
-                      <div class="arch-pipeline__body">
-                        <strong class="arch-pipeline__label" data-i18n="kirundi_arch_s3_label"></strong>
-                        <p class="arch-pipeline__text" data-i18n="kirundi_arch_s3_text"></p>
-                        <div class="arch-pipeline__tags"><span class="arch-tag">Google Sheets</span></div>
-                      </div>
-                    </li>
-                    <li class="arch-pipeline__step">
-                      <span class="arch-pipeline__num" style="--step-accent: #3fb950">4</span>
-                      <div class="arch-pipeline__body">
-                        <strong class="arch-pipeline__label" data-i18n="kirundi_arch_s4_label"></strong>
-                        <p class="arch-pipeline__text" data-i18n="kirundi_arch_s4_text"></p>
-                        <div class="arch-pipeline__tags">
-                          <span class="arch-tag">Python</span>
-                          <span class="arch-tag">Pandas</span>
-                        </div>
-                      </div>
-                    </li>
-                    <li class="arch-pipeline__step">
-                      <span class="arch-pipeline__num" style="--step-accent: #d29922">5</span>
-                      <div class="arch-pipeline__body">
-                        <strong class="arch-pipeline__label" data-i18n="kirundi_arch_s5_label"></strong>
-                        <p class="arch-pipeline__text" data-i18n="kirundi_arch_s5_text"></p>
-                        <div class="arch-pipeline__tags"><span class="arch-tag">GitHub Actions</span></div>
-                      </div>
-                    </li>
-                    <li class="arch-pipeline__step">
-                      <span class="arch-pipeline__num" style="--step-accent: #f0883e">6</span>
-                      <div class="arch-pipeline__body">
-                        <strong class="arch-pipeline__label" data-i18n="kirundi_arch_s6_label"></strong>
-                        <p class="arch-pipeline__text" data-i18n="kirundi_arch_s6_text"></p>
-                        <div class="arch-pipeline__tags">
-                          <span class="arch-tag">Hugging Face</span>
-                          <span class="arch-tag">Git LFS</span>
-                        </div>
-                      </div>
-                    </li>
-                    <li class="arch-pipeline__step arch-pipeline__step--last">
-                      <span class="arch-pipeline__num" style="--step-accent: #79c0ff">7</span>
-                      <div class="arch-pipeline__body">
-                        <strong class="arch-pipeline__label" data-i18n="kirundi_arch_s7_label"></strong>
-                        <p class="arch-pipeline__text" data-i18n="kirundi_arch_s7_text"></p>
-                        <div class="arch-pipeline__tags"><span class="arch-tag">HF Datasets API</span></div>
-                      </div>
-                    </li>
-                  </ol>
-                </div>
-
-                <div class="row g-3 mb-0">
-                  <div class="col-md-6">
-                    <div class="arch-panel arch-panel--compact">
-                      <h3 class="arch-panel__title arch-panel__title--success"><i class="bi bi-check-circle" aria-hidden="true"></i> <span data-i18n="kirundi_arch_principles_title"></span></h3>
-                      <ul class="arch-list">
-                        <li data-i18n="kirundi_arch_principle_1"></li>
-                        <li data-i18n="kirundi_arch_principle_2"></li>
-                        <li data-i18n="kirundi_arch_principle_3"></li>
-                        <li data-i18n="kirundi_arch_principle_4"></li>
-                      </ul>
                     </div>
-                  </div>
-                  <div class="col-md-6">
-                    <div class="arch-panel arch-panel--compact">
-                      <h3 class="arch-panel__title"><i class="bi bi-stack" aria-hidden="true"></i> <span data-i18n="kirundi_arch_stack_title"></span></h3>
-                      <div class="arch-stack-grid">
-                        <span class="arch-stack-chip">Python</span>
-                        <span class="arch-stack-chip">Pandas</span>
-                        <span class="arch-stack-chip">RegEx</span>
-                        <span class="arch-stack-chip">Hugging Face Hub</span>
-                        <span class="arch-stack-chip">Git LFS</span>
-                        <span class="arch-stack-chip">Google Apps Script</span>
-                        <span class="arch-stack-chip">GitHub Pages</span>
-                        <span class="arch-stack-chip">GitHub Actions</span>
+                  </li>
+                  <li class="arch-pipeline__step" data-cube="layers" style="--step: 1; --flow: #f85149">
+                    <div class="arch-pipeline__body">
+                      <strong class="arch-pipeline__label"><span class="arch-pipeline__num">2</span><span data-i18n="kirundi_arch_s2_label"></span></strong>
+                      <p class="arch-pipeline__text" data-i18n="kirundi_arch_s2_text"></p>
+                      <div class="arch-pipeline__tags"><span class="arch-tag arch-tag--accent">Google Apps Script</span></div>
+                    </div>
+                  </li>
+                  <li class="arch-pipeline__step" data-cube="dots" style="--step: 2; --flow: #a371f7">
+                    <div class="arch-pipeline__body">
+                      <strong class="arch-pipeline__label"><span class="arch-pipeline__num">3</span><span data-i18n="kirundi_arch_s3_label"></span></strong>
+                      <p class="arch-pipeline__text" data-i18n="kirundi_arch_s3_text"></p>
+                      <div class="arch-pipeline__tags"><span class="arch-tag">Google Sheets</span></div>
+                    </div>
+                  </li>
+                  <li class="arch-pipeline__step" data-cube="layers" style="--step: 3; --flow: #3fb950">
+                    <div class="arch-pipeline__body">
+                      <strong class="arch-pipeline__label"><span class="arch-pipeline__num">4</span><span data-i18n="kirundi_arch_s4_label"></span></strong>
+                      <p class="arch-pipeline__text" data-i18n="kirundi_arch_s4_text"></p>
+                      <div class="arch-pipeline__tags">
+                        <span class="arch-tag">Python</span>
+                        <span class="arch-tag">Pandas</span>
                       </div>
+                    </div>
+                  </li>
+                  <li class="arch-pipeline__step" data-cube="core" style="--step: 4; --flow: #d29922">
+                    <div class="arch-pipeline__body">
+                      <strong class="arch-pipeline__label"><span class="arch-pipeline__num">5</span><span data-i18n="kirundi_arch_s5_label"></span></strong>
+                      <p class="arch-pipeline__text" data-i18n="kirundi_arch_s5_text"></p>
+                      <div class="arch-pipeline__tags"><span class="arch-tag">GitHub Actions</span></div>
+                    </div>
+                  </li>
+                  <li class="arch-pipeline__step" data-cube="dots" style="--step: 5; --flow: #f0883e">
+                    <div class="arch-pipeline__body">
+                      <strong class="arch-pipeline__label"><span class="arch-pipeline__num">6</span><span data-i18n="kirundi_arch_s6_label"></span></strong>
+                      <p class="arch-pipeline__text" data-i18n="kirundi_arch_s6_text"></p>
+                      <div class="arch-pipeline__tags">
+                        <span class="arch-tag">Hugging Face</span>
+                        <span class="arch-tag">Git LFS</span>
+                      </div>
+                    </div>
+                  </li>
+                  <li class="arch-pipeline__step arch-pipeline__step--last" data-cube="core" style="--step: 6; --flow: #79c0ff">
+                    <div class="arch-pipeline__body">
+                      <strong class="arch-pipeline__label"><span class="arch-pipeline__num">7</span><span data-i18n="kirundi_arch_s7_label"></span></strong>
+                      <p class="arch-pipeline__text" data-i18n="kirundi_arch_s7_text"></p>
+                      <div class="arch-pipeline__tags"><span class="arch-tag">HF Datasets API</span></div>
+                    </div>
+                  </li>
+                </ol>
+              </div>
+
+              <div class="row g-3 mb-0">
+                <div class="col-md-6">
+                  <div class="arch-panel arch-panel--compact">
+                    <h3 class="arch-panel__title arch-panel__title--success"><i class="bi bi-check-circle" aria-hidden="true"></i> <span data-i18n="kirundi_arch_principles_title"></span></h3>
+                    <ul class="arch-list">
+                      <li data-i18n="kirundi_arch_principle_1"></li>
+                      <li data-i18n="kirundi_arch_principle_2"></li>
+                      <li data-i18n="kirundi_arch_principle_3"></li>
+                      <li data-i18n="kirundi_arch_principle_4"></li>
+                    </ul>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="arch-panel arch-panel--compact">
+                    <h3 class="arch-panel__title"><i class="bi bi-stack" aria-hidden="true"></i> <span data-i18n="kirundi_arch_stack_title"></span></h3>
+                    <div class="arch-stack-grid">
+                      <span class="arch-stack-chip">Python</span>
+                      <span class="arch-stack-chip">Pandas</span>
+                      <span class="arch-stack-chip">RegEx</span>
+                      <span class="arch-stack-chip">Hugging Face Hub</span>
+                      <span class="arch-stack-chip">Git LFS</span>
+                      <span class="arch-stack-chip">Google Apps Script</span>
+                      <span class="arch-stack-chip">GitHub Pages</span>
+                      <span class="arch-stack-chip">GitHub Actions</span>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
-          </div>
+          </article>
         </div>
-      </section>
+        <aside class="pj-aside" data-sticky-aside>
+          <section>
+            <h2 data-i18n="pj_about"></h2>
+            <p data-i18n="proj_kirundi_desc"></p>
+          </section>
+          <section>
+            <h2 data-i18n="kirundi_det_info_h"></h2>
+            <ul class="pj-info">
+              <li data-i18n="kirundi_det_li1"></li>
+              <li data-i18n="kirundi_det_li2"></li>
+              <li data-i18n="kirundi_det_li3"></li>
+              <li data-i18n="kirundi_det_li4"></li>
+              <li data-i18n="kirundi_det_li5"></li>
+            </ul>
+          </section>
+          <section>
+            <h2 data-i18n="pj_related"></h2>
+            <ul class="pj-related">
+              <li><a href="../../../projects.html#proj_contrib_title" target="_top"><i class="bi bi-journal-bookmark" aria-hidden="true"></i><span data-i18n="proj_contrib_title"></span></a></li>
+              <li><a href="../../../projects.html#proj_langid_title" target="_top"><i class="bi bi-journal-bookmark" aria-hidden="true"></i><span data-i18n="proj_langid_title"></span></a></li>
+            </ul>
+          </section>
+        </aside>
+      </div>
     </main>
-
+  </div>
     <a href="#" class="back-to-top d-flex align-items-center justify-content-center" data-i18n-aria-label="nav_back_to_top_aria"><i class="bi bi-arrow-up-short" aria-hidden="true"></i></a>
 
     <script src="../../../assets/vendor/aos/aos.js"></script>
@@ -159,8 +202,14 @@
     <script src="../../../assets/vendor/swiper/swiper-bundle.min.js"></script>
     <script src="../../../assets/vendor/typed.js/typed.umd.js"></script>
     <script src="../../../assets/js/i18n-kirundi.js"></script>
+    <script src="../../../assets/js/i18n-pages.js"></script>
+    <script src="../../../assets/js/command-palette.js"></script>
+    <script src="../../../assets/js/site-footer.js"></script>
     <script src="../../../assets/js/main.js"></script>
-  
+    <script src="../../../assets/js/motion.js"></script>
+    <script src="../../../assets/js/sticky-aside.js"></script>
+    <script src="../../../assets/js/project-page.js"></script>
+
   <script defer src="../../../assets/js/clone-launcher.js"></script>
 </body>
 </html>

@@ -41,128 +41,145 @@
   {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.samandari.dev/"},{"@type":"ListItem","position":2,"name":"Contact","item":"https://www.samandari.dev/contact.html"}]}
   </script>
   <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/i18n-pages.js"></script>
   <script>applyI18nHead();</script>
 </head>
 <body>
   <a href="#main" class="skip-to-content" data-i18n="skip_to_content">Skip to content</a>
   <header class="gh-topbar">
-    <div class="gh-topbar-inner">
-      <a href="index.html" class="gh-logo" data-i18n-title="gh_logo_home"><img src="assets/img/icon.png" alt="" data-i18n-alt="img_alt_site_logo" width="32" height="32" loading="eager"></a>
-      <div class="gh-breadcrumb"><span class="gh-crumb-user">Sama-ndari</span></div>
-      <input type="search" class="gh-search" data-i18n-placeholder="gh_search_placeholder" aria-label="Open command palette">
-      <div class="gh-topbar-actions"><button class="theme-toggle" id="themeToggle" type="button" data-i18n-title="theme_toggle_title" data-i18n-aria-label="theme_toggle_aria"><i class="bi bi-sun-fill" aria-hidden="true"></i></button><button class="lang-toggle" id="langToggle" type="button" data-i18n-title="lang_toggle_title">EN</button></div>
-      <button class="mobile-nav-toggle d-lg-none bi bi-list" type="button" aria-expanded="false" aria-controls="navbar" data-i18n-aria-label="nav_mobile_menu_aria"></button>
+    <div class="gh-topbar-inner container-lg">
+      <a href="index.html" class="gh-logo" data-i18n-title="gh_logo_home"><img src="assets/img/icon.png" alt="" data-i18n-alt="img_alt_site_logo" width="34" height="34" loading="eager"><span class="gh-logo__name">Samandari</span><span class="gh-logo__page" data-i18n="nav_contact">Contact</span></a>
+      <nav class="gh-tabs" id="navbar" data-i18n-aria-label="nav_primary_aria">
+        <div class="gh-tabs-inner">
+          <a href="index.html" class="gh-tab"><span data-i18n="gh_tab_overview">Overview</span></a>
+          <a href="projects.html" class="gh-tab"><span data-i18n="nav_projects">Projects</span></a>
+          <a href="resume.html" class="gh-tab"><span data-i18n="nav_resume">Resume</span></a>
+          <a href="services.html" class="gh-tab"><span data-i18n="nav_services">Services</span></a>
+          <a href="contact.html" class="gh-tab is-active" aria-current="page"><span data-i18n="nav_contact">Contact</span><svg class="gh-tab-pulse" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path class="gh-tab-pulse__mask" d="M0 17H100"/><path d="M0 17H34l5-3 4 3h4l2 3 4-18 4 22 3-7h5l5-4 5 4H100"/></svg></a>
+        </div>
+      </nav>
+      <input type="search" class="gh-search" data-i18n-placeholder="gh_search_placeholder" placeholder="Search" aria-label="Open command palette">
+      <div class="gh-topbar-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" data-i18n-title="theme_toggle_title" data-i18n-aria-label="theme_toggle_aria"><i class="bi bi-sun" aria-hidden="true"></i><span class="theme-toggle__label"></span></button>
+        <button class="lang-toggle" id="langToggle" type="button" data-i18n-title="lang_toggle_title"><span class="lang-toggle__option" data-lang="fr"><span class="lang-toggle__short">FR</span><span class="lang-toggle__long">Français</span></span><span class="lang-toggle__option" data-lang="en"><span class="lang-toggle__short">EN</span><span class="lang-toggle__long">English</span></span></button>
+      </div>
+      <button class="mobile-nav-toggle bi bi-list" type="button" aria-expanded="false" aria-controls="navbar" data-i18n-aria-label="nav_mobile_menu_aria"></button>
     </div>
   </header>
-  <nav class="gh-tabs" id="navbar" data-i18n-aria-label="nav_primary_aria">
-    <div class="gh-tabs-inner">
-      <a href="index.html" class="gh-tab"><i class="bi bi-book gh-tab-icon" aria-hidden="true"></i><span data-i18n="gh_tab_overview"></span></a>
-      <a href="projects.html" class="gh-tab"><i class="bi bi-kanban gh-tab-icon" aria-hidden="true"></i><span data-i18n="nav_projects"></span></a>
-      <a href="resume.html" class="gh-tab"><i class="bi bi-file-earmark-text gh-tab-icon" aria-hidden="true"></i><span data-i18n="nav_resume"></span></a>
-      <a href="services.html" class="gh-tab"><i class="bi bi-briefcase gh-tab-icon" aria-hidden="true"></i><span data-i18n="nav_services"></span></a>
-      <a href="contact.html" class="gh-tab is-active"><i class="bi bi-envelope gh-tab-icon" aria-hidden="true"></i><span data-i18n="nav_contact"></span></a>
-    </div>
-  </nav>
   <div class="gh-app">
     <main id="main" class="gh-page">
       <section id="contact" class="contact gh-contact-page">
         <div class="container-lg" data-aos="fade-up">
           <header class="gh-contact-head">
-            <h1 class="visually-hidden" data-i18n="contact_title">Contact</h1>
-            <p class="gh-contact-lead text-secondary" data-i18n="contact_subtitle"></p>
+            <h1 class="svc-head__title"><span class="visually-hidden"><span data-i18n="contact_title"></span>: </span><span data-i18n="contact_new_title"></span></h1>
+            <p class="gh-contact-lead" data-i18n="contact_subtitle"></p>
           </header>
-          <div class="row g-4">
-            <div class="col-lg-4 order-2 order-lg-1">
+          <div class="row g-4 g-xl-5">
+            <div class="col-lg-8">
+              <div class="gh-box gh-contact-form-panel">
+                <form id="contactForm" action="https://formspree.io/f/manpgkrz" method="POST" class="php-email-form" novalidate>
+                  <fieldset class="ct-service">
+                    <legend data-i18n="contact_type"></legend>
+                    <div class="ct-service__list">
+                      <label class="ct-pick">
+                        <input type="radio" name="service" value="ai" data-subject="services_ai">
+                        <span><i class="bi bi-cpu" aria-hidden="true"></i><span data-i18n="services_ai"></span></span>
+                      </label>
+                      <label class="ct-pick">
+                        <input type="radio" name="service" value="core" data-subject="services_core">
+                        <span><i class="bi bi-layers" aria-hidden="true"></i><span data-i18n="services_core"></span></span>
+                      </label>
+                      <label class="ct-pick">
+                        <input type="radio" name="service" value="mobile" data-subject="services_mobile">
+                        <span><i class="bi bi-phone" aria-hidden="true"></i><span data-i18n="services_mobile"></span></span>
+                      </label>
+                      <label class="ct-pick">
+                        <input type="radio" name="service" value="other">
+                        <span><i class="bi bi-chat-dots" aria-hidden="true"></i><span data-i18n="contact_type_other"></span></span>
+                      </label>
+                    </div>
+                  </fieldset>
+                  <div class="ct-fields">
+                    <div class="form-group">
+                      <label for="name" data-i18n="contact_name_placeholder"></label>
+                      <input type="text" name="name" class="form-control" id="name" required minlength="2" autocomplete="name" aria-required="true">
+                      <div class="ux-field-error" id="name-error" role="alert"></div>
+                    </div>
+                    <div class="form-group">
+                      <label for="email" data-i18n="contact_email_placeholder"></label>
+                      <input type="email" name="email" class="form-control" id="email" required autocomplete="email" aria-required="true">
+                      <div class="ux-field-error" id="email-error" role="alert"></div>
+                    </div>
+                    <div class="form-group ct-fields__wide">
+                      <label for="subject" data-i18n="contact_subject_placeholder"></label>
+                      <input type="text" name="subject" class="form-control" id="subject" required minlength="3" aria-required="true">
+                      <div class="ux-field-error" id="subject-error" role="alert"></div>
+                    </div>
+                    <div class="form-group ct-fields__wide">
+                      <label for="message" data-i18n="contact_message_placeholder"></label>
+                      <textarea class="form-control" name="message" id="message" rows="9" required minlength="10" aria-required="true"></textarea>
+                      <div class="ux-field-error" id="message-error" role="alert"></div>
+                    </div>
+                    <div class="ct-fields__wide" id="form-status" role="alert" aria-live="polite"></div>
+                    <div class="ct-fields__wide ct-submit">
+                      <button type="submit" id="contactSubmit" data-i18n="contact_send"></button>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+            <aside class="col-lg-4" data-sticky-aside>
+              <h2 class="ct-aside-title" data-i18n="contact_direct"></h2>
               <div class="gh-contact-side">
-                <div class="gh-contact-info">
-                  <div class="gh-contact-info__row">
-                    <span class="gh-contact-info__icon" aria-hidden="true"><i class="bi bi-geo-alt"></i></span>
-                    <div class="gh-contact-info__body">
-                      <h4 data-i18n="contact_location"></h4>
-                      <p data-i18n="contact_address_value">Carama, Bujumbura, Burundi</p>
-                    </div>
+                <div class="gh-contact-info__row">
+                  <span class="gh-contact-info__icon" aria-hidden="true"><i class="bi bi-envelope-at"></i></span>
+                  <div class="gh-contact-info__body">
+                    <h3 data-i18n="contact_email"></h3>
+                    <p><a href="mailto:cezaremardini10@gmail.com" data-i18n="resume_li_email"></a></p>
                   </div>
-                  <div class="gh-contact-info__row">
-                    <span class="gh-contact-info__icon" aria-hidden="true"><i class="bi bi-envelope-at"></i></span>
-                    <div class="gh-contact-info__body">
-                      <h4 data-i18n="contact_email"></h4>
-                      <p data-i18n="resume_li_email"></p>
-                    </div>
+                </div>
+                <div class="gh-contact-info__row">
+                  <span class="gh-contact-info__icon" aria-hidden="true"><i class="bi bi-whatsapp"></i></span>
+                  <div class="gh-contact-info__body">
+                    <h3 data-i18n="contact_whatsapp"></h3>
+                    <p><a href="https://wa.me/+25777568903" target="_blank" rel="noopener noreferrer" data-i18n="contact_chat_label"></a></p>
                   </div>
-                  <div class="gh-contact-info__row">
-                    <span class="gh-contact-info__icon" aria-hidden="true"><i class="bi bi-phone"></i></span>
-                    <div class="gh-contact-info__body">
-                      <h4 data-i18n="contact_call"></h4>
-                      <p data-i18n="resume_li_phone"></p> 
-                    </div>
+                </div>
+                <div class="gh-contact-info__row">
+                  <span class="gh-contact-info__icon" aria-hidden="true"><i class="bi bi-translate"></i></span>
+                  <div class="gh-contact-info__body">
+                    <h3 data-i18n="contact_languages"></h3>
+                    <p><span data-i18n="contact_languages_value"></span></p>
+                  </div>
+                </div>
+                <div class="gh-contact-info__row">
+                  <span class="gh-contact-info__icon" aria-hidden="true"><i class="bi bi-geo-alt"></i></span>
+                  <div class="gh-contact-info__body">
+                    <h3 data-i18n="contact_location"></h3>
+                    <p><span data-i18n="contact_address_value"></span></p>
                   </div>
                 </div>
               </div>
               <div class="gh-contact-map">
                 <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d391140.3445205316!2d29.324236828209!3d-3.3614340426919387!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x19e1b1ccf17f7e9b%3A0x8f2f61f9c3d6e0e1!2sBujumbura%2C%20Burundi!5e0!3m2!1sen!2sus!4v1693482072127!5m2!1sen!2sus" loading="lazy" data-i18n-title="contact_maps_title"></iframe>
               </div>
-            </div>
-            <div class="col-lg-8 order-1 order-lg-2">
-              <div class="gh-contact-form-panel">
-                <form id="contactForm" action="https://formspree.io/f/manpgkrz" method="POST" class="php-email-form" novalidate>
-                  <div class="row">
-                    <div class="col-md-6 form-group">
-                      <label for="name" class="visually-hidden" data-i18n="contact_name_placeholder">Your Name</label>
-                      <input type="text" name="name" class="form-control" id="name" data-i18n-placeholder="contact_name_placeholder" required minlength="2" autocomplete="name" aria-required="true">
-                      <div class="ux-field-error" id="name-error" role="alert"></div>
-                    </div>
-                    <div class="col-md-6 form-group mt-3 mt-md-0">
-                      <label for="email" class="visually-hidden" data-i18n="contact_email_placeholder">Your Email</label>
-                      <input type="email" class="form-control" name="email" id="email" data-i18n-placeholder="contact_email_placeholder" required autocomplete="email" aria-required="true">
-                      <div class="ux-field-error" id="email-error" role="alert"></div>
-                    </div>
-                  </div>
-                  <div class="form-group mt-3">
-                    <label for="subject" class="visually-hidden" data-i18n="contact_subject_placeholder">Subject</label>
-                    <input type="text" class="form-control" name="subject" id="subject" data-i18n-placeholder="contact_subject_placeholder" required minlength="3" aria-required="true">
-                    <div class="ux-field-error" id="subject-error" role="alert"></div>
-                  </div>
-                  <div class="form-group mt-3">
-                    <label for="message" class="visually-hidden" data-i18n="contact_message_placeholder">Message</label>
-                    <textarea class="form-control" name="message" id="message" rows="6" data-i18n-placeholder="contact_message_placeholder" required minlength="10" aria-required="true"></textarea>
-                    <div class="ux-field-error" id="message-error" role="alert"></div>
-                  </div>
-                  <div class="my-3"><div id="form-status" role="alert" aria-live="polite"></div></div>
-                  <div class="text-center text-md-start">
-                    <button type="submit" id="contactSubmit" data-i18n="contact_send"></button>
-                  </div>
-                </form>
-              </div>
-            </div>
+            </aside>
           </div>
         </div>
       </section>
     </main>
   </div>
 
-  <footer id="footer">
-    <div class="container">
-      <h3 data-i18n="footer_name">Jules Cesar Junior Ndayisenga</h3>
-      <p data-i18n="footer_quote">"The best way to predict the future…"</p>
-      <div class="social-links">
-        <a href="https://x.com/sama_ndari" data-i18n-aria-label="footer_aria_twitter" target="_blank" rel="noopener noreferrer"><i class="bi bi-twitter-x"></i></a>
-        <a href="https://www.reddit.com/user/Samandari_/" data-i18n-aria-label="footer_aria_reddit" target="_blank" rel="noopener noreferrer"><i class="bi bi-reddit"></i></a>
-        <a href="https://wa.me/+25777568903" data-i18n-aria-label="footer_aria_whatsapp" target="_blank" rel="noopener noreferrer"><i class="bi bi-whatsapp"></i></a>
-        <a href="https://www.linkedin.com/in/sama-ndari/" data-i18n-aria-label="footer_aria_linkedin" target="_blank" rel="noopener noreferrer"><i class="bi bi-linkedin"></i></a>
-        <a href="https://huggingface.co/samandari" data-i18n-aria-label="footer_aria_huggingface" target="_blank" rel="noopener noreferrer"><i class="bi bi-robot"></i></a>
-        <a href="https://github.com/Sama-ndari" data-i18n-aria-label="footer_aria_github" target="_blank" rel="noopener noreferrer"><i class="bi bi-github"></i></a>
-      </div>
-      <div class="copyright">&copy;<strong><span id="current_year"></span></strong></div>
-      <div class="credits" data-i18n="footer_designed">Designed by Samandari</div>
-    </div>
-  </footer>
 
   <script defer src="assets/vendor/aos/aos.js"></script>
   <a href="#" class="back-to-top d-flex align-items-center justify-content-center" data-i18n-aria-label="nav_back_to_top_aria"><i class="bi bi-arrow-up-short" aria-hidden="true"></i></a>
 
   <script defer src="assets/js/command-palette.js"></script>
   <script defer src="assets/js/ux-shell.js"></script>
+  <script defer src="assets/js/site-footer.js"></script>
   <script defer src="assets/js/main.js"></script>
+  <script defer src="assets/js/sticky-aside.js"></script>
+  <script defer src="assets/js/contact-services.js"></script>
 
   <script defer src="assets/js/clone-launcher.js"></script>
 </body>

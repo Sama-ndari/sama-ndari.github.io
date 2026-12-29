@@ -1,0 +1,158 @@
+/* --------------------------------------------------------------------------
+   Contact
+   -------------------------------------------------------------------------- */
+.contact .info {
+  width: 100%;
+}
+
+.contact .info i {
+  font-size: 20px;
+  color: var(--accent);
+  float: left;
+  width: 44px;
+  height: 44px;
+  background: var(--accent-subtle);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: var(--radius-pill);
+  transition: all var(--transition-base);
+  border: 1px solid var(--accent-muted);
+}
+
+.contact .info h4 {
+  padding: 0 0 0 60px;
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  color: var(--text-primary);
+}
+
+.contact .info p {
+  padding: 0 0 0 60px;
+  margin-bottom: 0;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.contact .info .email,
+.contact .info .phone {
+  margin-top: 36px;
+}
+
+.contact .info .email:hover i,
+.contact .info .address:hover i,
+.contact .info .phone:hover i {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.contact .php-email-form {
+  width: 100%;
+}
+
+.contact .php-email-form .form-group {
+  padding-bottom: 8px;
+}
+
+.contact .php-email-form .error-message {
+  display: none;
+  color: var(--text-primary);
+  background: #da3633;
+  text-align: left;
+  padding: 15px;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+}
+
+.contact .php-email-form .sent-message {
+  display: none;
+  color: var(--bg);
+  background: #2ea043;
+  text-align: center;
+  padding: 15px;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+}
+
+.contact .php-email-form .loading {
+  display: none;
+  text-align: center;
+  padding: 15px;
+}
+
+.contact .php-email-form .loading::before {
+  content: "";
+  display: inline-block;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  margin: 0 10px -6px 0;
+  border: 3px solid var(--accent);
+  border-top-color: transparent;
+  animation: animate-preloader 0.8s linear infinite;
+}
+
+.contact .php-email-form input,
+.contact .php-email-form textarea {
+  border-radius: var(--radius-sm);
+  box-shadow: none;
+  font-size: 14px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  padding: 10px 14px;
+  transition: border-color var(--transition-fast);
+}
+
+.contact .php-email-form input::placeholder,
+.contact .php-email-form textarea::placeholder {
+  color: var(--text-tertiary);
+}
+
+.contact .php-email-form input:focus,
+.contact .php-email-form textarea:focus {
+  border-color: var(--accent);
+  outline: none;
+  box-shadow: 0 0 0 3px var(--accent-muted);
+}
+
+.contact .php-email-form input[type="text"],
+.contact .php-email-form input[type="email"] {
+  height: 44px;
+}
+
+.contact .php-email-form textarea {
+  padding: 10px 14px;
+}
+
+.contact .php-email-form button[type="submit"] {
+  background: var(--accent);
+  border: 0;
+  padding: 10px 32px;
+  color: var(--bg);
+  font-weight: 600;
+  transition: all var(--transition-base);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+}
+
+.contact .php-email-form button[type="submit"]:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(232, 151, 108, 0.25);
+}
+
+#form-status {
+  color: var(--accent);
+  text-align: center;
+  padding: 14px;
+  font-weight: 600;
+  background: var(--accent-subtle);
+  border: 1px solid var(--accent-muted);
+  border-radius: var(--radius-sm);
+}
+
+#form-status:empty {
+  display: none;
+}

@@ -1,101 +1,180 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
+<head>
   <style id="sama-gate-boot">html.sama-gate-checking body{visibility:hidden!important}html.sama-gate-blocked body>*:not(#sama-access-gate){display:none!important}</style>
   <script src="../../assets/js/access-gate.js"></script>
-<meta charset="utf-8" />
-    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <title>Samandari | Agentic Systems in Low-Infrastructure Environments</title>
-    <meta name="description" content="Essay: deploying agentic AI when bandwidth and uptime are constrained." />
-    <link href="../../assets/img/favicon.ico" rel="icon" />
-    <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700|Raleway:300,400,500,600,700|Poppins:300,400,500,600,700" rel="stylesheet" />
-    <link href="../../assets/vendor/aos/aos.css" rel="stylesheet" />
-    <link href="../../assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
-    <link href="../../assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet" />
-    <link href="../../assets/css/style.css" rel="stylesheet" />
-    <script src="../../assets/js/i18n.js"></script>
-    <script>applyI18nHead();</script>
-  </head>
-  <body>
-    <main id="main">
-      <p id="thinking-essay-lang-banner" class="thinking-essay-lang-banner container small text-secondary py-2 mb-0 d-none" role="status" aria-live="polite"></p>
-      <section id="portfolio-details" class="portfolio-details">
-        <div class="container">
-          <div class="row gy-4 justify-content-center">
-            <div class="col-lg-8">
-              <div class="portfolio-description">
-
-                <span class="badge bg-primary bg-opacity-10 text-primary mb-3 p-2"><i class="bi bi-robot me-1"></i> Agentic AI</span>
-                <h2 class="fw-bold mb-1">Agentic Systems in Low-Infrastructure Environments</h2>
-                <small class="text-muted d-block mb-4">By Jules Cesar Junior Ndayisenga</small>
-
-                <div style="font-size: 15.5px; line-height: 1.85; color: #333;">
-
-                  <p>
-                    The agentic AI revolution, autonomous systems that plan, reason, and execute 
-                    multi-step tasks, is being built for cloud-native environments with unlimited 
-                    compute, low-latency APIs, and reliable orchestration layers. CrewAI, LangGraph, 
-                    AutoGen: all assume your agent can make dozens of LLM calls per task, maintain 
-                    persistent WebSocket connections, and store state in managed databases.
-                  </p>
-                  <p>
-                    What happens when none of that is available?
-                  </p>
-
-                  <h4 class="fw-bold mt-4 mb-2" style="color: #0563bb;">The Infrastructure Gap</h4>
-                  <p>
-                    In low-infrastructure contexts (rural Africa, offline-first applications, 
-                    resource-constrained edge devices), the fundamental assumptions of agentic 
-                    architectures break down:
-                  </p>
-                  <ul>
-                    <li><strong>Latency tolerance</strong>: a 5-second API round-trip is unusable when your user expects sub-second responses at a checkout counter.</li>
-                    <li><strong>Cost per inference</strong>: GPT-4 calls at $0.03/1K tokens are prohibitive when your target user earns $2/day.</li>
-                    <li><strong>State persistence</strong>: cloud databases require connectivity. Local state needs conflict-free replication strategies.</li>
-                    <li><strong>Failure recovery</strong>: agents that crash mid-task need graceful degradation, not "Error: network timeout."</li>
-                  </ul>
-
-                  <h4 class="fw-bold mt-4 mb-2" style="color: #2e7d32;">Design Patterns That Work</h4>
-                  <p>
-                    Through building multi-agent systems and deploying AI in Burundi, I've identified 
-                    patterns that bridge the gap:
-                  </p>
-                  <ul>
-                    <li><strong>Tiered intelligence</strong>: simple rules handle 80% of decisions locally. The LLM is reserved for the 20% that actually needs reasoning.</li>
-                    <li><strong>Batch-and-sync agents</strong>: instead of real-time orchestration, agents accumulate tasks offline and execute when connectivity appears.</li>
-                    <li><strong>Deterministic fallbacks</strong>: every AI-powered feature has a non-AI fallback. The system never depends entirely on inference.</li>
-                    <li><strong>Compressed context</strong>: instead of sending full conversation history, agents work with pre-summarized state to minimize token usage.</li>
-                  </ul>
-
-                  <h4 class="fw-bold mt-4 mb-2" style="color: #e65100;">The Bigger Picture</h4>
-                  <p>
-                    The agentic future won't reach emerging markets through bigger models and faster 
-                    GPUs. It will arrive through <strong>smarter architectures that respect constraints</strong>. 
-                    The engineers who can make an agent useful on a $100 Android phone with intermittent 
-                    2G connectivity are solving a harder, and ultimately more important, problem than 
-                    those optimizing inference on A100 clusters.
-                  </p>
-                  <p class="fst-italic text-muted mt-4">
-                    The real test of an AI architect isn't what they can build with unlimited resources. 
-                    It's what they can build without them.
-                  </p>
-
-                </div>
-              </div>
-            </div>
-          </div>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Samandari | Agentic Systems in Low-Infrastructure Environments</title>
+  <meta name="description" content="Essay: deploying agentic AI when bandwidth and uptime are constrained.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Samandari | Agentic Systems in Low-Infrastructure Environments">
+  <meta property="og:description" content="Essay: deploying agentic AI when bandwidth and uptime are constrained.">
+  <meta property="og:url" content="https://www.samandari.dev/portfolio/thinking/agentic-low-infra.html">
+  <meta property="og:image" content="https://www.samandari.dev/assets/img/og-preview.webp">
+  <link rel="canonical" href="https://www.samandari.dev/portfolio/thinking/agentic-low-infra.html">
+  <link href="../../assets/img/favicon.ico" rel="icon">
+  <link href="../../assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="../../assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="../../assets/css/style.css" rel="stylesheet">
+  <script src="../../assets/js/i18n.js"></script>
+  <script src="../../assets/js/i18n-pages.js"></script>
+  <script>applyI18nHead();</script>
+</head>
+<body>
+  <a href="#main" class="skip-to-content" data-i18n="skip_to_content">Skip to content</a>
+  <header class="gh-topbar">
+    <div class="gh-topbar-inner container-lg">
+      <a href="../../index.html" class="gh-logo" data-i18n-title="gh_logo_home"><img src="../../assets/img/icon.png" alt="" data-i18n-alt="img_alt_site_logo" width="34" height="34" loading="eager"><span class="gh-logo__name">Samandari</span><span class="gh-logo__page" data-i18n="nav_services">Services</span></a>
+      <nav class="gh-tabs" id="navbar" data-i18n-aria-label="nav_primary_aria">
+        <div class="gh-tabs-inner">
+          <a href="../../index.html" class="gh-tab"><span data-i18n="gh_tab_overview">Overview</span></a>
+          <a href="../../projects.html" class="gh-tab"><span data-i18n="nav_projects">Projects</span></a>
+          <a href="../../resume.html" class="gh-tab"><span data-i18n="nav_resume">Resume</span></a>
+          <a href="../../services.html" class="gh-tab is-active" aria-current="page"><span data-i18n="nav_services">Services</span><svg class="gh-tab-pulse" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path class="gh-tab-pulse__mask" d="M0 17H100"/><path d="M0 17H34l5-3 4 3h4l2 3 4-18 4 22 3-7h5l5-4 5 4H100"/></svg></a>
+          <a href="../../contact.html" class="gh-tab"><span data-i18n="nav_contact">Contact</span></a>
         </div>
-      </section>
+      </nav>
+      <input type="search" class="gh-search" data-i18n-placeholder="gh_search_placeholder" placeholder="Search" aria-label="Open command palette">
+      <div class="gh-topbar-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" data-i18n-title="theme_toggle_title" data-i18n-aria-label="theme_toggle_aria"><i class="bi bi-sun" aria-hidden="true"></i><span class="theme-toggle__label"></span></button>
+        <button class="lang-toggle" id="langToggle" type="button" data-i18n-title="lang_toggle_title"><span class="lang-toggle__option" data-lang="fr"><span class="lang-toggle__short">FR</span><span class="lang-toggle__long">Français</span></span><span class="lang-toggle__option" data-lang="en"><span class="lang-toggle__short">EN</span><span class="lang-toggle__long">English</span></span></button>
+      </div>
+      <button class="mobile-nav-toggle bi bi-list" type="button" aria-expanded="false" aria-controls="navbar" data-i18n-aria-label="nav_mobile_menu_aria"></button>
+    </div>
+  </header>
+
+  <div class="gh-app">
+    <main id="main" class="essay" data-essay-title="thinking_essay2_title">
+      <header class="essay-head">
+        <a href="../../services.html#thinking" class="essay-back"><i class="bi bi-arrow-left" aria-hidden="true"></i><span data-i18n="thinking_title"></span></a>
+        <h1 data-i18n="thinking_essay2_title"></h1>
+        <p class="essay-meta">
+          <img src="../../assets/img/profile-img.webp" alt="" width="36" height="36" decoding="async">
+          <span><strong>Jules Cesar Junior Ndayisenga</strong><span lang="en">2 min read</span><span lang="fr">3 min de lecture</span></span>
+          <span class="badge essay-badge essay-badge--blue" data-i18n="thinking_essay2_badge"></span>
+        </p>
+      </header>
+
+      <div class="essay-grid">
+        <div>
+          <article class="essay-text" lang="en">
+            <p>The agentic AI revolution, autonomous systems that plan, reason, and execute multi-step tasks, is being built for cloud-native environments with unlimited compute, low-latency APIs, and reliable orchestration layers. CrewAI, LangGraph, AutoGen: all assume your agent can make dozens of LLM calls per task, maintain persistent WebSocket connections, and store state in managed databases.</p>
+            <p>What happens when none of that is available?</p>
+            <h2 id="en-1">The Infrastructure Gap</h2>
+            <p>In low-infrastructure contexts (rural Africa, offline-first applications, resource-constrained edge devices), the fundamental assumptions of agentic architectures break down:</p>
+            <ul>
+              <li><strong>Latency tolerance</strong>: a 5-second API round-trip is unusable when your user expects sub-second responses at a checkout counter.</li>
+              <li><strong>Cost per inference</strong>: GPT-4 calls at $0.03/1K tokens are prohibitive when your target user earns $2/day.</li>
+              <li><strong>State persistence</strong>: cloud databases require connectivity. Local state needs conflict-free replication strategies.</li>
+              <li><strong>Failure recovery</strong>: agents that crash mid-task need graceful degradation, not "Error: network timeout."</li>
+            </ul>
+            <h2 id="en-2">Design Patterns That Work</h2>
+            <p>Through building multi-agent systems and deploying AI in Burundi, I've identified patterns that bridge the gap:</p>
+            <ul>
+              <li><strong>Tiered intelligence</strong>: simple rules handle 80% of decisions locally. The LLM is reserved for the 20% that actually needs reasoning.</li>
+              <li><strong>Batch-and-sync agents</strong>: instead of real-time orchestration, agents accumulate tasks offline and execute when connectivity appears.</li>
+              <li><strong>Deterministic fallbacks</strong>: every AI-powered feature has a non-AI fallback. The system never depends entirely on inference.</li>
+              <li><strong>Compressed context</strong>: instead of sending full conversation history, agents work with pre-summarized state to minimize token usage.</li>
+            </ul>
+            <figure class="essay-figure">
+              <div class="essay-split" data-reveal style="--first: 80%">
+                <p><strong>80%</strong>Simple rules, on the device</p>
+                <p><strong>20%</strong>LLM</p>
+              </div>
+              <figcaption>Tiered intelligence: who makes the decision?</figcaption>
+            </figure>
+            <h2 id="en-3">The Bigger Picture</h2>
+            <p>The agentic future won't reach emerging markets through bigger models and faster GPUs. It will arrive through <strong>smarter architectures that respect constraints</strong>. The engineers who can make an agent useful on a $100 Android phone with intermittent 2G connectivity are solving a harder, and ultimately more important, problem than those optimizing inference on A100 clusters.</p>
+            <p class="essay-close">The real test of an AI architect isn't what they can build with unlimited resources. It's what they can build without them.</p>
+          </article>
+          <article class="essay-text" lang="fr">
+            <p>La révolution des agents IA, ces systèmes autonomes qui planifient, raisonnent et exécutent des tâches en plusieurs étapes, se construit pour des environnements cloud avec une puissance de calcul illimitée, des API rapides et des couches d'orchestration fiables. CrewAI, LangGraph, AutoGen : tous supposent que votre agent peut faire des dizaines d'appels à un LLM par tâche, garder des connexions WebSocket ouvertes et stocker son état dans des bases de données gérées.</p>
+            <p>Que se passe-t-il quand rien de tout cela n'est disponible ?</p>
+            <h2 id="fr-1">Le fossé de l'infrastructure</h2>
+            <p>Dans les contextes à faible infrastructure (Afrique rurale, applications hors ligne, petits appareils aux ressources limitées), les hypothèses de base des architectures à agents ne tiennent plus :</p>
+            <ul>
+              <li><strong>Tolérance à la latence</strong> : un aller-retour de 5 secondes vers une API est inutilisable quand l'utilisateur attend une réponse en moins d'une seconde à la caisse.</li>
+              <li><strong>Coût par inférence</strong> : des appels à GPT-4 à 0,03 $ les 1 000 tokens sont hors de portée quand l'utilisateur visé gagne 2 $ par jour.</li>
+              <li><strong>Conservation de l'état</strong> : les bases de données cloud demandent une connexion. Un état local a besoin de stratégies de réplication sans conflit.</li>
+              <li><strong>Reprise après panne</strong> : un agent qui plante au milieu d'une tâche doit se dégrader en douceur, pas afficher « Erreur : délai réseau dépassé ».</li>
+            </ul>
+            <h2 id="fr-2">Des modèles de conception qui marchent</h2>
+            <p>En construisant des systèmes multi-agents et en déployant de l'IA au Burundi, j'ai repéré des modèles qui comblent ce fossé :</p>
+            <ul>
+              <li><strong>Intelligence par niveaux</strong> : des règles simples prennent 80 % des décisions sur place. Le LLM est réservé aux 20 % qui demandent vraiment un raisonnement.</li>
+              <li><strong>Agents par lots, puis synchronisation</strong> : au lieu d'une orchestration en temps réel, les agents accumulent les tâches hors ligne et les exécutent quand la connexion revient.</li>
+              <li><strong>Solutions de repli déterministes</strong> : chaque fonction basée sur l'IA a une version sans IA. Le système ne dépend jamais entièrement de l'inférence.</li>
+              <li><strong>Contexte compressé</strong> : au lieu d'envoyer tout l'historique de la conversation, les agents travaillent avec un état déjà résumé pour consommer moins de tokens.</li>
+            </ul>
+            <figure class="essay-figure">
+              <div class="essay-split" data-reveal style="--first: 80%">
+                <p><strong>80 %</strong>Règles simples, sur place</p>
+                <p><strong>20 %</strong>LLM</p>
+              </div>
+              <figcaption>Intelligence par niveaux : qui prend la décision ?</figcaption>
+            </figure>
+            <h2 id="fr-3">Vue d'ensemble</h2>
+            <p>Le futur des agents n'atteindra pas les marchés émergents avec de plus gros modèles et des GPU plus rapides. Il arrivera avec <strong>des architectures plus intelligentes, qui respectent les contraintes</strong>. Les ingénieurs capables de rendre un agent utile sur un téléphone Android à 100 $ avec une 2G intermittente résolvent un problème plus difficile, et au fond plus important, que ceux qui optimisent l'inférence sur des grappes d'A100.</p>
+            <p class="essay-close">Le vrai test d'un architecte IA n'est pas ce qu'il peut construire avec des ressources illimitées. C'est ce qu'il peut construire sans elles.</p>
+          </article>
+
+          <section class="essay-more">
+            <h2 data-i18n="essay_more"></h2>
+            <a href="offline-first-ai.html" class="essay-row">
+              <i class="bi bi-journal-text essay-row__icon" aria-hidden="true"></i>
+              <span class="essay-row__body">
+                <span class="essay-row__title" data-i18n="thinking_essay1_title"></span>
+                <span class="essay-row__desc" data-i18n="thinking_essay1_desc"></span>
+              </span>
+              <span class="badge essay-badge essay-badge--green" data-i18n="thinking_essay1_badge"></span>
+            </a>
+            <a href="llms-as-infrastructure.html" class="essay-row">
+              <i class="bi bi-journal-text essay-row__icon" aria-hidden="true"></i>
+              <span class="essay-row__body">
+                <span class="essay-row__title" data-i18n="thinking_essay3_title"></span>
+                <span class="essay-row__desc" data-i18n="thinking_essay3_desc"></span>
+              </span>
+              <span class="badge essay-badge essay-badge--orange" data-i18n="thinking_essay3_badge"></span>
+            </a>
+          </section>
+        </div>
+
+        <aside class="essay-toc" data-sticky-aside>
+          <h2 data-i18n="essay_toc"></h2>
+          <nav lang="en" aria-label="In this essay">
+            <ol>
+              <li><a href="#en-1">The Infrastructure Gap</a></li>
+              <li><a href="#en-2">Design Patterns That Work</a></li>
+              <li><a href="#en-3">The Bigger Picture</a></li>
+            </ol>
+          </nav>
+          <nav lang="fr" aria-label="Dans cet essai">
+            <ol>
+              <li><a href="#fr-1">Le fossé de l'infrastructure</a></li>
+              <li><a href="#fr-2">Des modèles de conception qui marchent</a></li>
+              <li><a href="#fr-3">Vue d'ensemble</a></li>
+            </ol>
+          </nav>
+          <a href="../../contact.html" class="essay-reply"><i class="bi bi-envelope" aria-hidden="true"></i><span data-i18n="essay_reply"></span></a>
+        </aside>
+      </div>
     </main>
-    <div id="preloader"></div>
-    <script src="../../assets/js/thinking-essay-i18n.js"></script>
-    <script src="../../assets/vendor/aos/aos.js"></script>
-    <script src="../../assets/vendor/glightbox/js/glightbox.min.js"></script>
+  </div>
+
   <a href="#" class="back-to-top d-flex align-items-center justify-content-center" data-i18n-aria-label="nav_back_to_top_aria"><i class="bi bi-arrow-up-short" aria-hidden="true"></i></a>
 
-    <script src="../../assets/js/main.js"></script>
-  
+  <script defer src="../../assets/js/command-palette.js"></script>
+  <script defer src="../../assets/js/ux-shell.js"></script>
+  <script defer src="../../assets/js/site-footer.js"></script>
+  <script defer src="../../assets/js/main.js"></script>
+  <script defer src="../../assets/js/motion.js"></script>
+  <script defer src="../../assets/js/sticky-aside.js"></script>
+  <script defer src="../../assets/js/essay-page.js"></script>
   <script defer src="../../assets/js/clone-launcher.js"></script>
 </body>
 </html>

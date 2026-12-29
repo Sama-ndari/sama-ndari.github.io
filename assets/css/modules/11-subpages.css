@@ -72,6 +72,11 @@
   color: var(--text-primary);
 }
 
+/* Seven steps need a longer turn than the five of Services */
+.architecture-page .arch-pipeline {
+  --cycle: 10s;
+}
+
 .arch-pipeline {
   list-style: none;
   margin: 0;
@@ -79,37 +84,37 @@
 }
 
 .arch-pipeline__step {
+  position: relative;
   display: flex;
   gap: 1rem;
-  padding: 0 0 1.25rem 0.5rem;
-  position: relative;
+  padding: 0 0 1.5rem;
 }
 
+.arch-pipeline .step-cube {
+  flex-shrink: 0;
+  width: 46px;
+  height: 52px;
+  margin: 0;
+}
+
+/* From the middle of a cube to the middle of the next one */
 .arch-pipeline__step:not(.arch-pipeline__step--last)::before {
-  content: "";
   position: absolute;
-  left: calc(0.5rem + 15px);
-  top: 40px;
-  bottom: 0;
+  top: 26px;
+  bottom: -26px;
+  left: 22px;
   width: 2px;
-  background: var(--border-muted);
-  border-radius: 1px;
+  content: "";
+  background:
+    linear-gradient(180deg, transparent, var(--flow)) no-repeat 0 -40px / 100% 32px,
+    var(--line);
+  animation: step-light-y var(--cycle) linear calc(var(--step) * var(--beat) + 0.3s) infinite;
 }
 
 .arch-pipeline__num {
-  flex-shrink: 0;
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: var(--step-accent, var(--accent));
-  background: var(--bg-inset);
-  border: 1px solid var(--step-accent, var(--border));
+  margin-right: 0.35rem;
+  font-weight: 500;
+  color: var(--text-secondary);
 }
 
 .arch-pipeline__body {

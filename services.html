@@ -42,205 +42,164 @@
   {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.samandari.dev/"},{"@type":"ListItem","position":2,"name":"Services","item":"https://www.samandari.dev/services.html"}]}
   </script>
   <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/i18n-pages.js"></script>
   <script>applyI18nHead();</script>
 </head>
 <body>
   <a href="#main" class="skip-to-content" data-i18n="skip_to_content">Skip to content</a>
   <header class="gh-topbar">
-    <div class="gh-topbar-inner">
-      <a href="index.html" class="gh-logo" data-i18n-title="gh_logo_home"><img src="assets/img/icon.png" alt="" data-i18n-alt="img_alt_site_logo" width="32" height="32" loading="eager"></a>
-      <div class="gh-breadcrumb"><span class="gh-crumb-user">Sama-ndari</span></div>
-      <input type="search" class="gh-search" data-i18n-placeholder="gh_search_placeholder" aria-label="Open command palette">
-      <div class="gh-topbar-actions"><button class="theme-toggle" id="themeToggle" type="button" data-i18n-title="theme_toggle_title" data-i18n-aria-label="theme_toggle_aria"><i class="bi bi-sun-fill" aria-hidden="true"></i></button><button class="lang-toggle" id="langToggle" type="button" data-i18n-title="lang_toggle_title">EN</button></div>
-      <button class="mobile-nav-toggle d-lg-none bi bi-list" type="button" aria-expanded="false" aria-controls="navbar" data-i18n-aria-label="nav_mobile_menu_aria"></button>
+    <div class="gh-topbar-inner container-lg">
+      <a href="index.html" class="gh-logo" data-i18n-title="gh_logo_home"><img src="assets/img/icon.png" alt="" data-i18n-alt="img_alt_site_logo" width="34" height="34" loading="eager"><span class="gh-logo__name">Samandari</span><span class="gh-logo__page" data-i18n="nav_services">Services</span></a>
+      <nav class="gh-tabs" id="navbar" data-i18n-aria-label="nav_primary_aria">
+        <div class="gh-tabs-inner">
+          <a href="index.html" class="gh-tab"><span data-i18n="gh_tab_overview">Overview</span></a>
+          <a href="projects.html" class="gh-tab"><span data-i18n="nav_projects">Projects</span></a>
+          <a href="resume.html" class="gh-tab"><span data-i18n="nav_resume">Resume</span></a>
+          <a href="services.html" class="gh-tab is-active" aria-current="page"><span data-i18n="nav_services">Services</span><svg class="gh-tab-pulse" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path class="gh-tab-pulse__mask" d="M0 17H100"/><path d="M0 17H34l5-3 4 3h4l2 3 4-18 4 22 3-7h5l5-4 5 4H100"/></svg></a>
+          <a href="contact.html" class="gh-tab"><span data-i18n="nav_contact">Contact</span></a>
+        </div>
+      </nav>
+      <input type="search" class="gh-search" data-i18n-placeholder="gh_search_placeholder" placeholder="Search" aria-label="Open command palette">
+      <div class="gh-topbar-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" data-i18n-title="theme_toggle_title" data-i18n-aria-label="theme_toggle_aria"><i class="bi bi-sun" aria-hidden="true"></i><span class="theme-toggle__label"></span></button>
+        <button class="lang-toggle" id="langToggle" type="button" data-i18n-title="lang_toggle_title"><span class="lang-toggle__option" data-lang="fr"><span class="lang-toggle__short">FR</span><span class="lang-toggle__long">Français</span></span><span class="lang-toggle__option" data-lang="en"><span class="lang-toggle__short">EN</span><span class="lang-toggle__long">English</span></span></button>
+      </div>
+      <button class="mobile-nav-toggle bi bi-list" type="button" aria-expanded="false" aria-controls="navbar" data-i18n-aria-label="nav_mobile_menu_aria"></button>
     </div>
   </header>
-  <nav class="gh-tabs" id="navbar" data-i18n-aria-label="nav_primary_aria">
-    <div class="gh-tabs-inner">
-      <a href="index.html" class="gh-tab"><i class="bi bi-book gh-tab-icon" aria-hidden="true"></i><span data-i18n="gh_tab_overview"></span></a>
-      <a href="projects.html" class="gh-tab"><i class="bi bi-kanban gh-tab-icon" aria-hidden="true"></i><span data-i18n="nav_projects"></span></a>
-      <a href="resume.html" class="gh-tab"><i class="bi bi-file-earmark-text gh-tab-icon" aria-hidden="true"></i><span data-i18n="nav_resume"></span></a>
-      <a href="services.html" class="gh-tab is-active"><i class="bi bi-briefcase gh-tab-icon" aria-hidden="true"></i><span data-i18n="nav_services"></span></a>
-      <a href="contact.html" class="gh-tab"><i class="bi bi-envelope gh-tab-icon" aria-hidden="true"></i><span data-i18n="nav_contact"></span></a>
-    </div>
-  </nav>
   <div class="gh-app">
     <main id="main" class="gh-page gh-services-page">
       <div class="container-lg">
-        <div class="row gh-profile-grid">
-          <div class="col-12 col-lg-9 gh-main">
-            <section id="services" class="services services-gh">
-              <div class="container-lg px-0" data-aos="fade-up">
-                <header class="gh-svc-header">
-                  <h1 class="gh-svc-title" data-i18n="services_title"></h1>
-                  <p class="gh-svc-lead" data-i18n="services_subtitle"></p>
-                </header>
-
-                <aside class="gh-svc-notice" aria-labelledby="svc-notice-heading">
-                  <div class="gh-svc-notice-icon" aria-hidden="true"><i class="bi bi-compass"></i></div>
-                  <div class="gh-svc-notice-body">
-                    <h2 id="svc-notice-heading" class="gh-svc-notice-title" data-i18n="services_vision"></h2>
-                    <p class="gh-svc-notice-text mb-0" data-i18n="services_vision_text"></p>
-                  </div>
-                </aside>
-
-                <div class="row g-3">
-                  <div class="col-lg-4 col-md-6 d-flex">
-                    <article class="gh-svc-card gh-svc-card--blue w-100">
-                      <div class="gh-svc-card__icon" aria-hidden="true"><i class="bi bi-cpu"></i></div>
-                      <h3 class="gh-svc-card__title" data-i18n="services_ai"></h3>
-                      <p class="gh-svc-card__desc mb-0" data-i18n="services_ai_desc"></p>
-                    </article>
-                  </div>
-                  <div class="col-lg-4 col-md-6 d-flex">
-                    <article class="gh-svc-card gh-svc-card--orange w-100">
-                      <div class="gh-svc-card__icon" aria-hidden="true"><i class="bi bi-layers"></i></div>
-                      <h3 class="gh-svc-card__title" data-i18n="services_core"></h3>
-                      <p class="gh-svc-card__desc mb-0" data-i18n="services_core_desc"></p>
-                    </article>
-                  </div>
-                  <div class="col-lg-4 col-md-6 d-flex">
-                    <article class="gh-svc-card gh-svc-card--pink w-100">
-                      <div class="gh-svc-card__icon" aria-hidden="true"><i class="bi bi-phone"></i></div>
-                      <h3 class="gh-svc-card__title">
-                        <a href="https://apps.samandari.dev" target="_blank" rel="noopener noreferrer" data-i18n="services_mobile"></a>
-                      </h3>
-                      <p class="gh-svc-card__desc" data-i18n="services_mobile_desc"></p>
-                      <a href="https://apps.samandari.dev" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-accent gh-svc-card__cta"><span data-i18n="services_marketplace"></span></a>
-                    </article>
-                  </div>
-                </div>
-                <div class="gh-svc-more-wrap">
-                  <a href="#thinking" class="gh-svc-more-btn scrollto" data-i18n-title="services_more_title">
-                    <span data-i18n="services_more_btn"></span>
-                    <i class="bi bi-chevron-down gh-svc-more-btn__icon" aria-hidden="true"></i>
-                  </a>
-                </div>
-              </div>
-            </section>
-
-            <section id="thinking" class="thinking thinking-gh mt-4">
-              <div class="container-lg px-0" data-aos="fade-up">
-                <header class="thinking-gh__head">
-                  <h2 class="thinking-gh__title" data-i18n="thinking_title"></h2>
-                  <p class="thinking-gh__subtitle" data-i18n="thinking_subtitle"></p>
-                </header>
-                <div class="row g-3 justify-content-center">
-                  <div class="col-lg-4 col-md-6 d-flex">
-                    <a href="portfolio/thinking/offline-first-ai.html" class="text-decoration-none w-100 d-flex" target="_blank" rel="noopener noreferrer">
-                      <div class="card border-0 h-100 essay-card essay-card--gh w-100">
-                        <div class="card-body p-4">
-                          <span class="badge essay-badge essay-badge--green mb-3 p-2"><span data-i18n="thinking_essay1_badge"></span></span>
-                          <h3 class="essay-card__title mb-2" data-i18n="thinking_essay1_title"></h3>
-                          <p class="small mb-0 essay-card-desc" data-i18n="thinking_essay1_desc"></p>
-                        </div>
-                        <div class="essay-card__footer">
-                          <span class="essay-card__link" data-i18n="thinking_read"></span>
-                        </div>
-                      </div>
-                    </a>
-                  </div>
-                  <div class="col-lg-4 col-md-6 d-flex">
-                    <a href="portfolio/thinking/agentic-low-infra.html" class="text-decoration-none w-100 d-flex" target="_blank" rel="noopener noreferrer">
-                      <div class="card border-0 h-100 essay-card essay-card--gh w-100">
-                        <div class="card-body p-4">
-                          <span class="badge essay-badge essay-badge--blue mb-3 p-2"><span data-i18n="thinking_essay2_badge"></span></span>
-                          <h3 class="essay-card__title mb-2" data-i18n="thinking_essay2_title"></h3>
-                          <p class="small mb-0 essay-card-desc" data-i18n="thinking_essay2_desc"></p>
-                        </div>
-                        <div class="essay-card__footer">
-                          <span class="essay-card__link" data-i18n="thinking_read"></span>
-                        </div>
-                      </div>
-                    </a>
-                  </div>
-                  <div class="col-lg-4 col-md-6 d-flex">
-                    <a href="portfolio/thinking/llms-as-infrastructure.html" class="text-decoration-none w-100 d-flex" target="_blank" rel="noopener noreferrer">
-                      <div class="card border-0 h-100 essay-card essay-card--gh w-100">
-                        <div class="card-body p-4">
-                          <span class="badge essay-badge essay-badge--orange mb-3 p-2"><span data-i18n="thinking_essay3_badge"></span></span>
-                          <h3 class="essay-card__title mb-2" data-i18n="thinking_essay3_title"></h3>
-                          <p class="small mb-0 essay-card-desc" data-i18n="thinking_essay3_desc"></p>
-                        </div>
-                        <div class="essay-card__footer">
-                          <span class="essay-card__link" data-i18n="thinking_read"></span>
-                        </div>
-                      </div>
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </section>
-          </div>
-          <aside class="col-12 col-lg-3 gh-sidebar gh-sidebar--skills-only">
-            <div class="gh-sidebar-card gh-services-about-card">
-              <h2 class="gh-services-about__title" data-i18n="skills_title"></h2>
-              <p class="gh-services-about__intro small text-secondary" data-i18n="skills_subtitle"></p>
-              <div class="gh-repo-topics" role="list">
-                <span class="gh-repo-topic gh-repo-topic--ai" role="listitem" data-i18n="skills_svc_ai_agentic"></span>
-                <span class="gh-repo-topic gh-repo-topic--ai" role="listitem" data-i18n="skills_svc_ai_multi"></span>
-                <span class="gh-repo-topic gh-repo-topic--ai" role="listitem" data-i18n="skills_svc_ai_rag"></span>
-                <span class="gh-repo-topic gh-repo-topic--ai" role="listitem" data-i18n="skills_svc_ai_vector"></span>
-                <span class="gh-repo-topic gh-repo-topic--ai" role="listitem" data-i18n="skills_svc_ai_nlp"></span>
-                <span class="gh-repo-topic gh-repo-topic--ai" role="listitem" data-i18n="skills_svc_ai_hf"></span>
-                <span class="gh-repo-topic gh-repo-topic--be" role="listitem" data-i18n="skills_svc_be_python"></span>
-                <span class="gh-repo-topic gh-repo-topic--be" role="listitem" data-i18n="skills_svc_be_fastapi"></span>
-                <span class="gh-repo-topic gh-repo-topic--be" role="listitem" data-i18n="skills_svc_be_nestjs"></span>
-                <span class="gh-repo-topic gh-repo-topic--be" role="listitem" data-i18n="skills_svc_be_ts"></span>
-                <span class="gh-repo-topic gh-repo-topic--be" role="listitem" data-i18n="skills_svc_be_event"></span>
-                <span class="gh-repo-topic gh-repo-topic--be" role="listitem" data-i18n="skills_svc_be_micro"></span>
-                <span class="gh-repo-topic gh-repo-topic--be" role="listitem" data-i18n="skills_svc_ops_docker"></span>
-                <span class="gh-repo-topic gh-repo-topic--ops" role="listitem" data-i18n="skills_svc_ops_os_lead"></span>
-                <span class="gh-repo-topic gh-repo-topic--ops" role="listitem" data-i18n="skills_svc_ops_flutter"></span>
-                <span class="gh-repo-topic gh-repo-topic--ops" role="listitem" data-i18n="skills_svc_ops_linux"></span>
-              </div>
-              <h3 class="gh-services-about__subhead gh-services-about__subhead--bar" data-i18n="skills_gh_lang_heading"></h3>
-              <div class="gh-repo-lang-bar" role="img" data-i18n-title="skills_graph_aria">
-                <span class="gh-repo-lang-bar__seg gh-repo-lang-bar__seg--ai" style="width: 42%"></span>
-                <span class="gh-repo-lang-bar__seg gh-repo-lang-bar__seg--be" style="width: 35%"></span>
-                <span class="gh-repo-lang-bar__seg gh-repo-lang-bar__seg--ops" style="width: 23%"></span>
-              </div>
-              <ul class="gh-repo-lang-legend list-unstyled small text-secondary mb-0">
-                <li class="gh-repo-lang-legend__row">
-                  <span class="gh-repo-lang-dot gh-repo-lang-dot--ai" aria-hidden="true"></span>
-                  <span data-i18n="skills_ai"></span>
-                  <span class="gh-repo-lang-pct">42.0%</span>
-                </li>
-                <li class="gh-repo-lang-legend__row">
-                  <span class="gh-repo-lang-dot gh-repo-lang-dot--be" aria-hidden="true"></span>
-                  <span data-i18n="skills_backend"></span>
-                  <span class="gh-repo-lang-pct">35.0%</span>
-                </li>
-                <li class="gh-repo-lang-legend__row">
-                  <span class="gh-repo-lang-dot gh-repo-lang-dot--ops" aria-hidden="true"></span>
-                  <span data-i18n="skills_ops"></span>
-                  <span class="gh-repo-lang-pct">23.0%</span>
-                </li>
+        <section id="services" class="svc">
+          <header class="svc-head">
+            <h1 class="svc-head__title" data-i18n="svc_question"></h1>
+            <p class="svc-head__lead" data-i18n="services_subtitle"></p>
+          </header>
+          <div class="svc-pick" id="servicePicker">
+          <p class="svc-pick__hint" data-i18n="svc_pick_hint"></p>
+          <div class="svc-pick__item svc-pick__item--ai">
+            <h2><button type="button" class="svc-pick__choice" id="service-ai" aria-expanded="true" aria-controls="service-ai-panel"><i class="bi bi-cpu" aria-hidden="true"></i><span data-i18n="services_ai"></span><small data-i18n="svc_need_ai"></small></button></h2>
+            <div class="svc-pick__panel" id="service-ai-panel" role="region" aria-labelledby="service-ai">
+              <p class="svc-pick__desc" data-i18n="services_ai_desc"></p>
+              <ul class="svc-chips"><li class="gh-repo-topic gh-repo-topic--ai" data-i18n="skills_svc_ai_agentic"></li><li class="gh-repo-topic gh-repo-topic--ai" data-i18n="skills_svc_ai_multi"></li><li class="gh-repo-topic gh-repo-topic--ai" data-i18n="skills_svc_ai_hf"></li></ul>
+              <ol class="svc-flow">
+                <li data-cube="core"><span class="svc-flow__label"><b data-i18n="svc_flow_request"></b></span></li>
+                <li data-cube="layers"><span class="svc-flow__label"><b data-i18n="svc_flow_manager"></b><small data-i18n="svc_flow_manager_sub"></small></span></li>
+                <li class="svc-flow__team"><ul><li data-cube="dots"><span class="svc-flow__label"><b data-i18n="svc_flow_finance"></b></span></li><li data-cube="dots"><span class="svc-flow__label"><b data-i18n="svc_flow_hr"></b></span></li><li data-cube="dots"><span class="svc-flow__label"><b data-i18n="svc_flow_tech"></b></span></li></ul></li>
+                <li data-cube="core"><span class="svc-flow__label"><b data-i18n="svc_flow_answer"></b></span></li>
+              </ol>
+              <ul class="svc-projects">
+                <li><i class="bi bi-chat-square-text" aria-hidden="true"></i><span><a href="portfolio/ai/ai-interviewer/details.html">Interview-tool</a><span data-i18n="svc_proj_interview"></span></span><small data-i18n="repo_status_deployed"></small></li>
+                <li><i class="bi bi-people" aria-hidden="true"></i><span><a href="https://github.com/Sama-ndari/dev-swarm-autonomous-agency" target="_blank" rel="noopener noreferrer">dev-swarm-autonomous-agency</a><span data-i18n="svc_proj_devswarm"></span></span><small data-i18n="repo_status_learning"></small></li>
+                <li><i class="bi bi-diagram-3" aria-hidden="true"></i><span><a href="https://github.com/Sama-ndari/ai-operations-manager-agent" target="_blank" rel="noopener noreferrer">ai-operations-manager-agent</a><span data-i18n="svc_proj_opsmanager"></span></span><small data-i18n="repo_status_learning"></small></li>
               </ul>
-              <p class="gh-repo-lang-footnote small text-secondary mb-0" data-i18n="skills_gh_bar_caption"></p>
+              <div class="svc-pick__actions">
+                <a href="contact.html?service=ai" class="gh-cta-btn gh-cta-btn--primary" data-i18n="svc_start"></a>
+              </div>
             </div>
-          </aside>
+          </div>
+          <div class="svc-pick__item svc-pick__item--core">
+            <h2><button type="button" class="svc-pick__choice" id="service-core" aria-expanded="false" aria-controls="service-core-panel"><i class="bi bi-layers" aria-hidden="true"></i><span data-i18n="services_core"></span><small data-i18n="svc_need_core"></small></button></h2>
+            <div class="svc-pick__panel" id="service-core-panel" role="region" aria-labelledby="service-core" hidden>
+              <p class="svc-pick__desc" data-i18n="services_core_desc"></p>
+              <ul class="svc-chips"><li class="gh-repo-topic gh-repo-topic--be" data-i18n="skills_svc_be_python"></li><li class="gh-repo-topic gh-repo-topic--be" data-i18n="skills_svc_be_nestjs"></li><li class="gh-repo-topic gh-repo-topic--ai" data-i18n="skills_svc_ai_rag"></li></ul>
+              <ol class="svc-flow svc-flow--line">
+                <li data-cube="layers"><span class="svc-flow__label"><b data-i18n="svc_flow_documents"></b></span></li>
+                <li data-cube="dots"><span class="svc-flow__label"><b>Kafka</b><small data-i18n="svc_flow_kafka"></small></span></li>
+                <li data-cube="core"><span class="svc-flow__label"><b>Milvus</b><small data-i18n="svc_flow_milvus"></small></span></li>
+                <li data-cube="dots"><span class="svc-flow__label"><b>NestJS</b><small data-i18n="svc_flow_nestjs"></small></span></li>
+                <li data-cube="core"><span class="svc-flow__label"><b data-i18n="svc_flow_answer"></b></span></li>
+              </ol>
+              <ul class="svc-projects">
+                <li><i class="bi bi-database" aria-hidden="true"></i><span><a href="https://github.com/Sama-ndari/enterprise-rag-chatbot" target="_blank" rel="noopener noreferrer">enterprise-rag-chatbot</a><span data-i18n="svc_proj_rag"></span></span><small data-i18n="repo_status_learning"></small></li>
+                <li><i class="bi bi-soundwave" aria-hidden="true"></i><span><a href="portfolio/ai/kirundi/details.html">Kirundi_<wbr>Open_<wbr>Speech_<wbr>Dataset</a><span data-i18n="svc_proj_kirundi"></span></span><small data-i18n="repo_status_flagship"></small></li>
+                <li><i class="bi bi-globe2" aria-hidden="true"></i><span><a href="https://www.samandari.dev/kirundi-contribution-app/" target="_blank" rel="noopener noreferrer">kirundi-contribution-app</a><span data-i18n="svc_proj_contrib"></span></span><small data-i18n="repo_status_deployed"></small></li>
+              </ul>
+              <div class="svc-pick__actions">
+                <a href="contact.html?service=core" class="gh-cta-btn gh-cta-btn--primary" data-i18n="svc_start"></a>
+              </div>
+            </div>
+          </div>
+          <div class="svc-pick__item svc-pick__item--mobile">
+            <h2><button type="button" class="svc-pick__choice" id="service-mobile" aria-expanded="false" aria-controls="service-mobile-panel"><i class="bi bi-phone" aria-hidden="true"></i><span data-i18n="services_mobile"></span><small data-i18n="svc_need_mobile"></small></button></h2>
+            <div class="svc-pick__panel" id="service-mobile-panel" role="region" aria-labelledby="service-mobile" hidden>
+              <p class="svc-pick__desc" data-i18n="services_mobile_desc"></p>
+              <ul class="svc-chips"><li class="gh-repo-topic gh-repo-topic--ops" data-i18n="skills_svc_ops_flutter"></li></ul>
+              <div class="svc-shots">
+                <img src="assets/img/portfolio/mobile/velora/velora-dashboard.webp" data-i18n-alt="pj_shot_velora_2" alt="" width="1080" height="2400" loading="lazy" decoding="async">
+                <img src="assets/img/portfolio/mobile/velora/velora-habits.webp" data-i18n-alt="pj_shot_velora_1" alt="" width="1080" height="2400" loading="lazy" decoding="async">
+                <img src="assets/img/portfolio/mobile/esama/esama-pos.webp" data-i18n-alt="pj_shot_esama_2" alt="" width="1080" height="2400" loading="lazy" decoding="async">
+                <img src="assets/img/portfolio/mobile/esama/esama-inventory-list.webp" data-i18n-alt="pj_shot_esama_1" alt="" width="1080" height="2400" loading="lazy" decoding="async">
+              </div>
+              <ul class="svc-projects">
+                <li><img src="assets/img/portfolio/mobile/velora/icon.webp" alt="" width="32" height="32" loading="lazy" decoding="async"><span><a href="portfolio/mobile/velora/case-study.html">Velora Life</a><span data-i18n="svc_proj_velora"></span></span><small data-i18n="repo_status_deployed"></small></li>
+                <li><img src="assets/img/portfolio/mobile/esama/icon.webp" alt="" width="32" height="32" loading="lazy" decoding="async"><span><a href="portfolio/mobile/esama/case-study.html">Esama</a><span data-i18n="svc_proj_esama"></span></span><small data-i18n="repo_status_revenue"></small></li>
+                <li><img src="assets/img/portfolio/mobile/fabwash/fabwash-icon.webp" alt="" width="32" height="32" loading="lazy" decoding="async"><span><a href="https://apps.samandari.dev/app.html?id=fabwash" target="_blank" rel="noopener noreferrer">fabwash</a><span data-i18n="svc_proj_fabwash"></span></span><small data-i18n="repo_status_deployed"></small></li>
+              </ul>
+              <div class="svc-pick__actions">
+                <a href="contact.html?service=mobile" class="gh-cta-btn gh-cta-btn--primary" data-i18n="svc_start"></a>
+                <a href="https://apps.samandari.dev" target="_blank" rel="noopener noreferrer" class="svc-pick__link"><i class="bi bi-shop" aria-hidden="true"></i><span data-i18n="services_marketplace"></span></a>
+              </div>
+            </div>
+          </div>
+          <a href="ai.html" class="svc-pick__choice svc-pick__other"><i class="bi bi-chat-dots" aria-hidden="true"></i><span data-i18n="svc_other"></span><small><span data-i18n="svc_other_desc"></span> <span class="svc-pick__link" data-i18n="svc_other_cta"></span></small></a>
+          </div>
+        </section>
+
+        <section class="svc-skills" aria-labelledby="svc-skills-heading">
+          <h2 id="svc-skills-heading" data-i18n="skills_title"></h2>
+          <p data-i18n="skills_subtitle"></p>
+          <div class="svc-skills__bar">
+            <div class="svc-skills__group svc-skills__group--ai">
+              <h3><span data-i18n="skills_ai"></span> <small>42%</small></h3>
+              <ul><li data-i18n="skills_svc_ai_agentic"></li><li data-i18n="skills_svc_ai_multi"></li><li data-i18n="skills_svc_ai_rag"></li><li data-i18n="skills_svc_ai_vector"></li><li data-i18n="skills_svc_ai_nlp"></li><li data-i18n="skills_svc_ai_hf"></li></ul>
+            </div>
+            <div class="svc-skills__group svc-skills__group--be">
+              <h3><span data-i18n="skills_backend"></span> <small>35%</small></h3>
+              <ul><li data-i18n="skills_svc_be_python"></li><li data-i18n="skills_svc_be_fastapi"></li><li data-i18n="skills_svc_be_nestjs"></li><li data-i18n="skills_svc_be_ts"></li><li data-i18n="skills_svc_be_event"></li><li data-i18n="skills_svc_be_micro"></li><li data-i18n="skills_svc_ops_docker"></li></ul>
+            </div>
+            <div class="svc-skills__group svc-skills__group--ops">
+              <h3><span data-i18n="skills_ops"></span> <small>23%</small></h3>
+              <ul><li data-i18n="skills_svc_ops_os_lead"></li><li data-i18n="skills_svc_ops_flutter"></li><li data-i18n="skills_svc_ops_linux"></li></ul>
+            </div>
+          </div>
+          <p class="svc-skills__note" data-i18n="skills_gh_bar_caption"></p>
+        </section>
+
+        <div class="svc-more">
+          <section aria-labelledby="svc-vision-heading">
+            <h2 id="svc-vision-heading" data-i18n="services_vision"></h2>
+            <p data-i18n="services_vision_text"></p>
+          </section>
+          <section id="thinking">
+            <h2 data-i18n="thinking_title"></h2>
+            <p data-i18n="thinking_subtitle"></p>
+            <div class="svc-essays">
+              <a href="portfolio/thinking/offline-first-ai.html" class="svc-essay">
+                <strong data-i18n="thinking_essay1_title"></strong>
+                <small data-i18n="thinking_essay1_badge"></small>
+                <span data-i18n="thinking_essay1_desc"></span>
+                <span class="svc-essay__more" data-i18n="thinking_read"></span>
+              </a>
+              <a href="portfolio/thinking/agentic-low-infra.html" class="svc-essay">
+                <strong data-i18n="thinking_essay2_title"></strong>
+                <small data-i18n="thinking_essay2_badge"></small>
+                <span data-i18n="thinking_essay2_desc"></span>
+                <span class="svc-essay__more" data-i18n="thinking_read"></span>
+              </a>
+              <a href="portfolio/thinking/llms-as-infrastructure.html" class="svc-essay">
+                <strong data-i18n="thinking_essay3_title"></strong>
+                <small data-i18n="thinking_essay3_badge"></small>
+                <span data-i18n="thinking_essay3_desc"></span>
+                <span class="svc-essay__more" data-i18n="thinking_read"></span>
+              </a>
+            </div>
+          </section>
         </div>
       </div>
     </main>
   </div>
 
-  <footer id="footer">
-    <div class="container">
-      <h3 data-i18n="footer_name">Jules Cesar Junior Ndayisenga</h3>
-      <p data-i18n="footer_quote">"The best way to predict the future…"</p>
-      <div class="social-links">
-        <a href="https://x.com/sama_ndari" data-i18n-aria-label="footer_aria_twitter" target="_blank" rel="noopener noreferrer"><i class="bi bi-twitter-x"></i></a>
-        <a href="https://www.reddit.com/user/Samandari_/" data-i18n-aria-label="footer_aria_reddit" target="_blank" rel="noopener noreferrer"><i class="bi bi-reddit"></i></a>
-        <a href="https://wa.me/+25777568903" data-i18n-aria-label="footer_aria_whatsapp" target="_blank" rel="noopener noreferrer"><i class="bi bi-whatsapp"></i></a>
-        <a href="https://www.linkedin.com/in/sama-ndari/" data-i18n-aria-label="footer_aria_linkedin" target="_blank" rel="noopener noreferrer"><i class="bi bi-linkedin"></i></a>
-        <a href="https://huggingface.co/samandari" data-i18n-aria-label="footer_aria_huggingface" target="_blank" rel="noopener noreferrer"><i class="bi bi-robot"></i></a>
-        <a href="https://github.com/Sama-ndari" data-i18n-aria-label="footer_aria_github" target="_blank" rel="noopener noreferrer"><i class="bi bi-github"></i></a>
-      </div>
-      <div class="copyright">&copy;<strong><span id="current_year"></span></strong></div>
-      <div class="credits" data-i18n="footer_designed">Designed by Samandari</div>
-    </div>
-  </footer>
 
   <script defer src="assets/vendor/aos/aos.js"></script>
   <script defer src="assets/vendor/glightbox/js/glightbox.min.js"></script>
@@ -248,7 +207,10 @@
 
   <script defer src="assets/js/command-palette.js"></script>
   <script defer src="assets/js/ux-shell.js"></script>
+  <script defer src="assets/js/site-footer.js"></script>
   <script defer src="assets/js/main.js"></script>
+  <script defer src="assets/js/motion.js"></script>
+  <script defer src="assets/js/services-page.js"></script>
 
   <script defer src="assets/js/clone-launcher.js"></script>
 </body>

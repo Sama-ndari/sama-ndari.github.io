@@ -127,7 +127,8 @@
     document.addEventListener(
       "touchstart",
       (event) => {
-        if (window.scrollY > 2) return;
+        // Pages with their own scrolling area (the clone chat) keep the gesture.
+        if (window.scrollY > 2 || event.target.closest("[data-own-scroll]")) return;
         startY = event.touches[0].clientY;
         pulling = true;
       },

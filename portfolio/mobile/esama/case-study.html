@@ -21,36 +21,72 @@
     <link href="../../../assets/css/style.css" rel="stylesheet" />
     <script src="../../../assets/js/i18n.js"></script>
     <script>applyI18nHead();</script>
+  <script>if (window.self !== window.top) document.documentElement.classList.add("is-embedded");</script>
   </head>
 
-  <body>
-    <nav class="portfolio-detail-nav" data-i18n-aria-label="nav_secondary_aria">
-      <div class="container">
-        <a href="../../../projects.html" class="portfolio-detail-back"><i class="bi bi-arrow-left" aria-hidden="true"></i><span data-i18n="project_detail_back"></span></a>
+<body>
+  <header class="gh-topbar">
+    <div class="gh-topbar-inner container-lg">
+      <a href="../../../index.html" class="gh-logo" data-i18n-title="gh_logo_home"><img src="../../../assets/img/icon.png" alt="" data-i18n-alt="img_alt_site_logo" width="34" height="34" loading="eager"><span class="gh-logo__name">Samandari</span><span class="gh-logo__page" data-i18n="nav_projects">Projects</span></a>
+      <nav class="gh-tabs" id="navbar" data-i18n-aria-label="nav_primary_aria">
+        <div class="gh-tabs-inner">
+          <a href="../../../index.html" class="gh-tab"><span data-i18n="gh_tab_overview">Overview</span></a>
+          <a href="../../../projects.html" class="gh-tab is-active" aria-current="page"><span data-i18n="nav_projects">Projects</span><svg class="gh-tab-pulse" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path class="gh-tab-pulse__mask" d="M0 17H100"/><path d="M0 17H34l5-3 4 3h4l2 3 4-18 4 22 3-7h5l5-4 5 4H100"/></svg></a>
+          <a href="../../../resume.html" class="gh-tab"><span data-i18n="nav_resume">Resume</span></a>
+          <a href="../../../services.html" class="gh-tab"><span data-i18n="nav_services">Services</span></a>
+          <a href="../../../contact.html" class="gh-tab"><span data-i18n="nav_contact">Contact</span></a>
+        </div>
+      </nav>
+      <input type="search" class="gh-search" data-i18n-placeholder="gh_search_placeholder" placeholder="Search" aria-label="Open command palette">
+      <div class="gh-topbar-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" data-i18n-title="theme_toggle_title" data-i18n-aria-label="theme_toggle_aria"><i class="bi bi-sun" aria-hidden="true"></i><span class="theme-toggle__label"></span></button>
+        <button class="lang-toggle" id="langToggle" type="button" data-i18n-title="lang_toggle_title"><span class="lang-toggle__option" data-lang="fr"><span class="lang-toggle__short">FR</span><span class="lang-toggle__long">Français</span></span><span class="lang-toggle__option" data-lang="en"><span class="lang-toggle__short">EN</span><span class="lang-toggle__long">English</span></span></button>
       </div>
-    </nav>
-    <main id="main">
-      <section id="portfolio-details" class="portfolio-details">
-        <div class="container">
-          <div class="row gy-4">
-
-            <div class="col-lg-12">
-              <div class="portfolio-description">
-
-                <div class="d-flex align-items-center mb-4">
-                  <span class="badge bg-success bg-opacity-10 text-success me-3 p-2" style="font-size: 1.2rem;"><i class="bi bi-currency-dollar"></i></span>
-                  <div>
-                    <h2 class="mb-0" data-i18n="esama_cs_hero_title"></h2>
-                    <small class="text-muted" data-i18n="esama_cs_hero_meta"></small>
-                  </div>
-                </div>
-
-                <h4 class="fw-bold text-danger mb-2" data-i18n="portfolio_cs_problem_title"></h4>
+      <button class="mobile-nav-toggle bi bi-list" type="button" aria-expanded="false" aria-controls="navbar" data-i18n-aria-label="nav_mobile_menu_aria"></button>
+    </div>
+  </header>
+  <div class="gh-app">
+    <main id="main" class="portfolio-details pj">
+      <header class="pj-head">
+        <a href="../../../projects.html" target="_top" class="portfolio-detail-back"><i class="bi bi-arrow-left" aria-hidden="true"></i><span data-i18n="project_detail_back"></span></a>
+        <div class="pj-head__row">
+          <img src="../../../assets/img/portfolio/mobile/esama/icon.webp" width="44" height="44" alt="">
+          <h1 class="pj-head__name"><span class="pj-head__owner">Sama-ndari /</span> Esama</h1>
+          <span class="pj-head__status" data-i18n="repo_status_revenue"></span>
+          <div class="pj-head__actions">
+            <a href="https://play.google.com/store/apps/details?id=dev.samandari.esama" target="_blank" rel="noopener noreferrer" class="gh-cta-btn gh-cta-btn--primary"><i class="bi bi-google-play" aria-hidden="true"></i><span data-i18n="pj_install"></span></a>
+            <a href="https://apps.samandari.dev/app.html?id=esama" target="_blank" rel="noopener noreferrer" class="gh-cta-btn gh-cta-btn--outline"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i><span data-i18n="pj_tab_app"></span></a>
+          </div>
+        </div>
+        <nav class="pj-tabs" data-pj-sections data-i18n-aria-label="pj_sections_aria">
+          <a href="#shots" class="pj-tab"><i class="bi bi-images" aria-hidden="true"></i><span data-i18n="pj_tab_shots"></span></a>
+          <a href="#problem" class="pj-tab"><i class="bi bi-question-circle" aria-hidden="true"></i><span data-i18n="portfolio_cs_problem_title"></span></a>
+          <a href="#solution" class="pj-tab"><i class="bi bi-lightbulb" aria-hidden="true"></i><span data-i18n="portfolio_cs_solution_title"></span></a>
+          <a href="#results" class="pj-tab"><i class="bi bi-graph-up" aria-hidden="true"></i><span data-i18n="portfolio_cs_results_title"></span></a>
+          <a href="#decisions" class="pj-tab"><i class="bi bi-signpost-split" aria-hidden="true"></i><span data-i18n="portfolio_cs_decisions_title"></span></a>
+          <a href="#matters" class="pj-tab"><i class="bi bi-heart" aria-hidden="true"></i><span data-i18n="portfolio_cs_matters_title"></span></a>
+        </nav>
+      </header>
+      <div class="pj-grid">
+        <div class="pj-main">
+          <div class="pj-stage pj-stage--esama" id="shots">
+            <img src="../../../assets/img/portfolio/mobile/esama/esama-inventory-list.webp" width="1080" height="2400" alt="" data-i18n-alt="pj_shot_esama_1">
+            <img src="../../../assets/img/portfolio/mobile/esama/esama-dashboard.webp" width="1080" height="2400" alt="" data-i18n-alt="pj_shot_esama_2">
+            <img src="../../../assets/img/portfolio/mobile/esama/esama-pos.webp" width="1080" height="2400" alt="" data-i18n-alt="pj_shot_esama_3">
+          </div>
+          <article class="gh-box pj-readme">
+            <div class="gh-box__head"><i class="bi bi-list-ul" aria-hidden="true"></i><span>README.md</span></div>
+            <div class="pj-readme__body" id="readme">
+              <h2 data-i18n="esama_cs_hero_title"></h2>
+              <p class="pj-readme__meta" data-i18n="esama_cs_hero_meta"></p>
+              <section class="pj-sec" id="problem">
+                <h3 data-i18n="portfolio_cs_problem_title"></h3>
                 <p data-i18n="esama_cs_problem_p"></p>
-
-                <h4 class="fw-bold mb-2" style="color: #0563bb;" data-i18n="portfolio_cs_solution_title"></h4>
+              </section>
+              <section class="pj-sec" id="solution">
+                <h3 data-i18n="portfolio_cs_solution_title"></h3>
                 <p data-i18n="esama_cs_solution_intro"></p>
-                <ul>
+                <ul class="pj-checks">
                   <li data-i18n="esama_cs_li1"></li>
                   <li data-i18n="esama_cs_li2"></li>
                   <li data-i18n="esama_cs_li3"></li>
@@ -60,37 +96,31 @@
                   <li data-i18n="esama_cs_li7"></li>
                   <li data-i18n="esama_cs_li8"></li>
                 </ul>
-
-                <h4 class="fw-bold text-success mb-3" data-i18n="portfolio_cs_results_title"></h4>
-                <div class="row text-center mb-4 g-3">
-                  <div class="col-6 col-md-3">
-                    <div class="p-3 bg-light rounded">
-                      <h3 class="fw-bold mb-0 esama-user-badge" style="color: #2e7d32;">…</h3>
-                      <small class="text-muted" data-i18n="esama_cs_stat_paying"></small>
-                    </div>
+              </section>
+              <section class="pj-sec" id="results">
+                <h3 data-i18n="portfolio_cs_results_title"></h3>
+                <dl class="pj-stats">
+                  <div>
+                    <dt data-i18n="esama_cs_stat_paying"></dt>
+                    <dd class="esama-user-badge">…</dd>
                   </div>
-                  <div class="col-6 col-md-3">
-                    <div class="p-3 bg-light rounded">
-                      <h3 class="fw-bold mb-0" style="color: #2e7d32;">3</h3>
-                      <small class="text-muted" data-i18n="esama_cs_stat_stores"></small>
-                    </div>
+                  <div>
+                    <dt data-i18n="esama_cs_stat_stores"></dt>
+                    <dd>3</dd>
                   </div>
-                  <div class="col-6 col-md-3">
-                    <div class="p-3 bg-light rounded">
-                      <h3 class="fw-bold mb-0" style="color: #2e7d32;">$0</h3>
-                      <small class="text-muted" data-i18n="esama_cs_stat_server"></small>
-                    </div>
+                  <div>
+                    <dt data-i18n="esama_cs_stat_server"></dt>
+                    <dd>$0</dd>
                   </div>
-                  <div class="col-6 col-md-3">
-                    <div class="p-3 bg-light rounded">
-                      <h3 class="fw-bold mb-0" style="color: #2e7d32;">3</h3>
-                      <small class="text-muted" data-i18n="esama_cs_stat_langs"></small>
-                    </div>
+                  <div>
+                    <dt data-i18n="esama_cs_stat_langs"></dt>
+                    <dd>3</dd>
                   </div>
-                </div>
-
-                <h4 class="fw-bold mb-2" style="color: #6f42c1;" data-i18n="portfolio_cs_decisions_title"></h4>
-                <ul>
+                </dl>
+              </section>
+              <section class="pj-sec" id="decisions">
+                <h3 data-i18n="portfolio_cs_decisions_title"></h3>
+                <ul class="pj-rows">
                   <li data-i18n="esama_cs_dec1"></li>
                   <li data-i18n="esama_cs_dec2"></li>
                   <li data-i18n="esama_cs_dec3"></li>
@@ -98,36 +128,48 @@
                   <li data-i18n="esama_cs_dec5"></li>
                   <li data-i18n="esama_cs_dec6"></li>
                 </ul>
-
-                <h4 class="fw-bold mb-2" style="color: #e65100;" data-i18n="portfolio_cs_matters_title"></h4>
-                <p class="mb-0" data-i18n="esama_cs_matters_p"></p>
-
-                <div class="case-study-tech-panel" aria-labelledby="esama-tech-heading">
-                  <h5 id="esama-tech-heading" class="case-study-tech-panel__heading"><i class="bi bi-stack" aria-hidden="true"></i> <span data-i18n="portfolio_cs_tech_stack_title"></span></h5>
-                  <div class="case-tech-grid">
-                    <span class="case-tech-chip case-tech-chip--flutter">Flutter</span>
-                    <span class="case-tech-chip case-tech-chip--dart">Dart</span>
-                    <span class="case-tech-chip case-tech-chip--data">Hive</span>
-                    <span class="case-tech-chip case-tech-chip--security">AES-256</span>
-                    <span class="case-tech-chip case-tech-chip--state">Provider</span>
-                    <span class="case-tech-chip case-tech-chip--hardware">ESC/POS</span>
-                    <span class="case-tech-chip case-tech-chip--hardware">Bluetooth</span>
-                    <span class="case-tech-chip case-tech-chip--docs">PDF</span>
-                    <span class="case-tech-chip case-tech-chip--gist">GitHub Gist</span>
-                    <span class="case-tech-chip case-tech-chip--viz">fl_chart</span>
-                  </div>
-                </div>
-
-              </div>
+              </section>
+              <section class="pj-sec" id="matters">
+                <h3 data-i18n="portfolio_cs_matters_title"></h3>
+                <p data-i18n="esama_cs_matters_p"></p>
+              </section>
             </div>
-
-          </div>
+          </article>
         </div>
-      </section>
+        <aside class="pj-aside" data-sticky-aside>
+          <section>
+            <h2 data-i18n="pj_about"></h2>
+            <p data-i18n="proj_esama_desc"></p>
+          </section>
+          <section>
+            <h2 data-i18n="portfolio_cs_tech_stack_title"></h2>
+            <div class="case-tech-grid">
+              <span class="case-tech-chip case-tech-chip--flutter">Flutter</span>
+              <span class="case-tech-chip case-tech-chip--dart">Dart</span>
+              <span class="case-tech-chip case-tech-chip--data">Hive</span>
+              <span class="case-tech-chip case-tech-chip--security">AES-256</span>
+              <span class="case-tech-chip case-tech-chip--state">Provider</span>
+              <span class="case-tech-chip case-tech-chip--hardware">ESC/POS</span>
+              <span class="case-tech-chip case-tech-chip--hardware">Bluetooth</span>
+              <span class="case-tech-chip case-tech-chip--docs">PDF</span>
+              <span class="case-tech-chip case-tech-chip--gist">GitHub Gist</span>
+              <span class="case-tech-chip case-tech-chip--viz">fl_chart</span>
+            </div>
+          </section>
+          <section>
+            <h2 data-i18n="pj_related"></h2>
+            <ul class="pj-related">
+              <li><a href="../../../projects.html#proj_velora_title" target="_top"><i class="bi bi-journal-bookmark" aria-hidden="true"></i><span data-i18n="proj_velora_title"></span></a></li>
+              <li><a href="../../../projects.html#proj_fabwash_title" target="_top"><i class="bi bi-journal-bookmark" aria-hidden="true"></i><span data-i18n="proj_fabwash_title"></span></a></li>
+              <li><a href="../../../projects.html#proj_samaapps_title" target="_top"><i class="bi bi-journal-bookmark" aria-hidden="true"></i><span data-i18n="proj_samaapps_title"></span></a></li>
+            </ul>
+          </section>
+        </aside>
+      </div>
     </main>
-
+  </div>
     <div id="preloader"></div>
-    <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+    <a href="#" class="back-to-top d-flex align-items-center justify-content-center" data-i18n-aria-label="nav_back_to_top_aria"><i class="bi bi-arrow-up-short" aria-hidden="true"></i></a>
 
     <script src="../../../assets/vendor/aos/aos.js"></script>
     <script src="../../../assets/vendor/glightbox/js/glightbox.min.js"></script>
@@ -135,8 +177,13 @@
     <script src="../../../assets/vendor/swiper/swiper-bundle.min.js"></script>
     <script src="../../../assets/vendor/typed.js/typed.umd.js"></script>
     <script src="../../../assets/js/i18n-portfolio-details.js"></script>
+    <script src="../../../assets/js/i18n-pages.js"></script>
+    <script src="../../../assets/js/command-palette.js"></script>
+    <script src="../../../assets/js/site-footer.js"></script>
     <script src="../../../assets/js/main.js"></script>
-  
+    <script src="../../../assets/js/sticky-aside.js"></script>
+    <script src="../../../assets/js/project-page.js"></script>
+
   <script defer src="../../../assets/js/clone-launcher.js"></script>
 </body>
 </html>

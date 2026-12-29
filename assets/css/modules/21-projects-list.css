@@ -1,0 +1,492 @@
+/*--------------------------------------------------------------
+# Projects page: GitHub repository list
+--------------------------------------------------------------*/
+
+.repo-page {
+  --repo-btn: #212830;
+  --repo-btn-hover: #262c36;
+  --repo-topic: rgba(56, 139, 253, 0.13);
+  --repo-topic-hover: rgba(56, 139, 253, 0.28);
+  --repo-new: #238636;
+  --repo-new-hover: #2ea043;
+  --graph-low: #0e4429;
+  --graph-mid: #26a641;
+  --graph-high: #39d353;
+  padding: 0;
+}
+
+html[data-theme="light"] .repo-page {
+  --repo-btn: #f6f8fa;
+  --repo-btn-hover: #eff2f5;
+  --repo-topic: #ddf4ff;
+  --repo-topic-hover: #b6e3ff;
+  --repo-new: #1f883d;
+  --repo-new-hover: #1a7f37;
+  --graph-low: #9be9a8;
+  --graph-mid: #40c463;
+  --graph-high: #216e39;
+}
+
+.repo-page button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.repo-page :is(button, a, input):focus-visible {
+  outline: 2px solid var(--gh-link);
+  outline-offset: 2px;
+}
+
+@media (max-width: 991.98px) {
+  .gh-page:has(.repo-page) {
+    padding-top: 0;
+  }
+}
+
+.repo-page__intro {
+  margin: 0 0 16px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+/* ===== Toolbar ===== */
+.repo-toolbar {
+  display: flex;
+  gap: 8px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.repo-search {
+  flex: 1;
+  min-width: 0;
+  height: 32px;
+  padding: 0 12px;
+  font-size: 14px;
+  color: var(--text-primary);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.repo-search::placeholder {
+  color: var(--text-tertiary);
+}
+
+.repo-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 14px;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--text-primary);
+  background: var(--repo-btn);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.repo-btn:hover {
+  background: var(--repo-btn-hover);
+}
+
+.repo-page .bi-caret-down-fill {
+  font-size: 9px;
+  color: var(--text-secondary);
+}
+
+.repo-btn--new {
+  color: #fff;
+  background: var(--repo-new);
+  border-color: transparent;
+}
+
+.repo-btn--new:hover {
+  background: var(--repo-new-hover);
+}
+
+/* ===== Menus ===== */
+.repo-menu-wrap {
+  position: relative;
+}
+
+.repo-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 30;
+  display: none;
+  min-width: 190px;
+  padding: 6px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: var(--shadow-lg);
+}
+
+.repo-menu-wrap.is-open .repo-menu {
+  display: block;
+}
+
+.repo-menu > * {
+  display: block;
+  width: 100%;
+  padding: 7px 10px;
+  font-size: 13px;
+  text-align: left;
+  color: var(--text-primary);
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+}
+
+.repo-menu > :hover {
+  color: var(--text-primary);
+  background: var(--bg-surface-hover);
+}
+
+.repo-menu [aria-pressed]::before {
+  content: "\2713";
+  display: inline-block;
+  width: 20px;
+  visibility: hidden;
+}
+
+.repo-menu [aria-pressed="true"]::before {
+  visibility: visible;
+}
+
+/* ===== Results line ===== */
+.repo-results {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 16px;
+  padding: 14px 0;
+  font-size: 14px;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border);
+}
+
+.repo-results button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  font-size: 13px;
+  color: var(--text-secondary);
+  background: none;
+  border: 0;
+}
+
+.repo-results button:hover {
+  color: var(--gh-link);
+}
+
+.repo-page [hidden] {
+  display: none;
+}
+
+.repo-page .ux-empty {
+  margin-top: 24px;
+}
+
+/* ===== Repository row ===== */
+.repo-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--border);
+  scroll-margin-top: calc(var(--navbar-height) + 20px);
+}
+
+.repo-row.is-highlighted {
+  outline: 2px solid var(--gh-link);
+  outline-offset: 6px;
+  border-radius: 6px;
+}
+
+.repo-row__main {
+  flex: 1;
+  min-width: 0;
+  max-width: 640px;
+}
+
+.repo-row__name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 9px;
+  margin: 0 0 6px;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.repo-row__name a {
+  color: var(--gh-link);
+}
+
+:is(.repo-row__name a, .repo-row__more, .repo-row__links a):hover {
+  text-decoration: underline;
+}
+
+.repo-row__status {
+  padding: 0 8px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  white-space: nowrap;
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+}
+
+.repo-row__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 10px;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.repo-row__title strong {
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.repo-row__title span {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.repo-row__desc {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.repo-row.is-expanded .repo-row__desc {
+  display: block;
+}
+
+.repo-row__desc strong {
+  font-weight: 600;
+  color: inherit;
+}
+
+.repo-row__desc code {
+  padding: 1px 5px;
+  font-size: 0.9em;
+  color: inherit;
+  background: var(--border-muted);
+  border-radius: 4px;
+}
+
+.repo-row__more {
+  padding: 2px 0;
+  font-size: 12px;
+  color: var(--gh-link);
+  background: none;
+  border: 0;
+}
+
+.repo-row__topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 10px;
+}
+
+.repo-row__topics button {
+  padding: 0 10px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 22px;
+  color: var(--gh-link);
+  background: var(--repo-topic);
+  border: 0;
+  border-radius: 20px;
+}
+
+.repo-row__topics button:hover {
+  background: var(--repo-topic-hover);
+}
+
+.repo-row__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+  margin-top: 12px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.repo-row__meta .bi {
+  margin-right: 4px;
+}
+
+.repo-row__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin-top: 12px;
+}
+
+.repo-row__links a {
+  display: inline-flex;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.repo-row__links .bi {
+  color: var(--text-secondary);
+}
+
+/* ===== Star button and activity ===== */
+.repo-row__side {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 22px;
+  width: 155px;
+  padding-top: 14px;
+}
+
+.repo-star,
+.repo-star .repo-menu-wrap {
+  display: flex;
+}
+
+.repo-star__link,
+.repo-star__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 28px;
+  padding: 0 12px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-primary);
+  background: var(--repo-btn);
+  border: 1px solid var(--border);
+  border-radius: 6px 0 0 6px;
+}
+
+.repo-star__more {
+  padding: 0 9px;
+  border-left: 0;
+  border-radius: 0 6px 6px 0;
+}
+
+.repo-star__link:hover,
+.repo-star__more:hover {
+  color: var(--text-primary);
+  background: var(--repo-btn-hover);
+}
+
+.repo-star .bi-star {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.repo-star__count {
+  min-width: 20px;
+  padding: 0 6px;
+  font-size: 12px;
+  line-height: 18px;
+  text-align: center;
+  background: var(--border);
+  border-radius: 999px;
+}
+
+.repo-row__graph svg {
+  display: block;
+  width: 155px;
+  height: 30px;
+}
+
+.repo-row__graph polyline {
+  fill: none;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+/* The curve draws itself when the project comes into the window */
+.repo-row__graph.will-reveal polyline {
+  stroke-dasharray: 1;
+  transition: stroke-dashoffset 1.1s ease-in-out;
+}
+
+.repo-row__graph.will-reveal:not(.is-seen) polyline {
+  stroke-dashoffset: 1;
+}
+
+.repo-row__graph .is-low {
+  stop-color: var(--graph-low);
+}
+
+.repo-row__graph .is-mid {
+  stop-color: var(--graph-mid);
+}
+
+.repo-row__graph .is-high {
+  stop-color: var(--graph-high);
+}
+
+@media (max-width: 767.98px) {
+  .repo-toolbar {
+    flex-wrap: wrap;
+  }
+
+  .repo-search {
+    flex: 1 0 100%;
+  }
+
+  .repo-btn {
+    padding: 0 10px;
+    font-size: 13px;
+  }
+
+  .repo-toolbar .repo-menu {
+    right: auto;
+    left: 0;
+  }
+
+  .repo-row {
+    position: relative;
+  }
+
+  .repo-row__name {
+    padding-right: 104px;
+  }
+
+  .repo-row__side {
+    position: absolute;
+    top: 24px;
+    right: 0;
+    width: auto;
+    padding-top: 0;
+  }
+
+  .repo-star__link [data-i18n],
+  .repo-row__graph {
+    display: none;
+  }
+}
