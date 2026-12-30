@@ -303,7 +303,7 @@ const I18N = {
     repo_sort_name: "Name",
 
     img_alt_site_logo: "Samandari - home",
-    img_alt_achievement_esama: "E-Sama app logo",
+    img_alt_achievement_esama: "ESama app logo",
     img_alt_achievement_yim: "YIMBurundi logo",
     img_alt_achievement_sama_web: "SamaWeb logo",
     img_alt_org_kirundi: "Ijwi ry'Ikirundi AI",
@@ -451,7 +451,7 @@ const I18N = {
     proj_kirundi_desc: '<strong>Problem:</strong> No AI-ready datasets exist for Kirundi, a language spoken by 12M+ people.<br><strong>Architecture:</strong> Python ETL pipeline, Hugging Face Hub, zero-cost contribution platform via GitHub Pages + Google Apps Script.<br><strong>Outcome:</strong> <span class="live-sentences">4,500</span>+ sentences collected, open-source, community-driven.',
 
     proj_esama_cat: "Flutter / SaaS / Paying Users",
-    proj_esama_title: "E-Sama: Boutique & POS Management",
+    proj_esama_title: "ESama: Boutique & POS Management",
     proj_esama_desc: '<strong>Problem:</strong> Local businesses in Burundi lack affordable digital inventory and sales tools.<br><strong>Architecture:</strong> Flutter cross-platform app with offline-first local storage, no server dependency, and real-time analytics.<br><strong>Outcome:</strong> In production with <span id="esama-user-count">20+</span> paying users and growing.',
 
     proj_samaapps_cat: "Mobile / Marketplace / Deployed",
@@ -855,7 +855,7 @@ const I18N = {
     repo_sort_name: "Nom",
 
     img_alt_site_logo: "Samandari - accueil",
-    img_alt_achievement_esama: "Logo de l'app E-Sama",
+    img_alt_achievement_esama: "Logo de l'app ESama",
     img_alt_achievement_yim: "Logo YIMBurundi",
     img_alt_achievement_sama_web: "Logo SamaWeb",
     img_alt_org_kirundi: "Ijwi ry'Ikirundi AI",
@@ -1005,7 +1005,7 @@ const I18N = {
     proj_kirundi_desc: '<strong>Probl\u00e8me :</strong> Aucun dataset pr\u00eat pour l\'IA n\'existe pour le Kirundi, une langue parl\u00e9e par 12M+ personnes.<br><strong>Architecture :</strong> Pipeline ETL Python, Hugging Face Hub, plateforme de contribution \u00e0 co\u00fbt z\u00e9ro via GitHub Pages + Google Apps Script.<br><strong>R\u00e9sultat :</strong> <span class="live-sentences">4 500</span>+ phrases collect\u00e9es, open-source, pilot\u00e9 par la communaut\u00e9.',
 
     proj_esama_cat: "Flutter / SaaS / Utilisateurs Payants",
-    proj_esama_title: "E-Sama : Gestion Boutique & Point de Vente",
+    proj_esama_title: "ESama : Gestion Boutique & Point de Vente",
     proj_esama_desc: '<strong>Probl\u00e8me :</strong> Les entreprises locales au Burundi manquent d\'outils num\u00e9riques abordables pour l\'inventaire et les ventes.<br><strong>Architecture :</strong> Application Flutter cross-platform avec stockage local offline-first, sans d\u00e9pendance serveur, et analytique en temps r\u00e9el.<br><strong>R\u00e9sultat :</strong> En production avec <span id="esama-user-count">20+</span> utilisateurs payants et en croissance.',
 
     proj_samaapps_cat: "Mobile / Marketplace / D\u00e9ploy\u00e9",

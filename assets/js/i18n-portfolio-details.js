@@ -44,7 +44,7 @@
     velora_cs_matters_p:
       "Velora proves that a solo developer can build, monetize, and manage a paid mobile app with <strong>zero infrastructure cost</strong>. No backend server, no Play Store billing, no third-party payment processor. The entire licensing and admin system runs on a free GitHub Gist. The app generates revenue through direct mobile money payments and device-tied activation codes, a model that works especially well in markets where Google Play billing adoption is low.",
 
-    esama_cs_hero_title: "E-Sama POS | Case study",
+    esama_cs_hero_title: "ESama POS | Case study",
     esama_cs_hero_meta: "2024 - Present | Solo developer & product owner",
     esama_cs_problem_p:
       "Small merchants in Burundi manage inventory, sales, and finances entirely on paper or using expensive tools designed for Western markets. Internet connectivity is unreliable and costly. Existing POS solutions require constant server access, making them useless during outages, which happen daily. Merchants needed an <strong>affordable, offline-first</strong> solution that works without any internet dependency.",
@@ -83,7 +83,7 @@
     esama_cs_dec6:
       "<strong>ESC/POS Bluetooth printing</strong>: Direct thermal printer integration via Bluetooth, supporting the affordable receipt printers available in East African markets.",
     esama_cs_matters_p:
-      "E-Sama is not a prototype. It's a <strong>revenue-generating product with real paying users</strong>. It proves that production software can be built for emerging markets with zero infrastructure cost, using creative engineering to overcome connectivity and hardware constraints. The subscription model (Standard / Business / Premium) validates the business viability, and the multi-language support (English, French, Kiswahili) positions it for expansion across East Africa.",
+      "ESama is not a prototype. It's a <strong>revenue-generating product with real paying users</strong>. It proves that production software can be built for emerging markets with zero infrastructure cost, using creative engineering to overcome connectivity and hardware constraints. The subscription model (Standard / Business / Premium) validates the business viability, and the multi-language support (English, French, Kiswahili) positions it for expansion across East Africa.",
 
     burundi_lang_h2: "Burundian language identifier 🇧🇮",
     burundi_lang_intro:
@@ -230,7 +230,7 @@
     velora_cs_matters_p:
       "Velora montre qu\u2019un solo peut livrer une app payante avec <strong>z\u00e9ro co\u00fbt d\u2019infrastructure</strong> : pas de serveur, pas de billing Play, pas de PSP. Licences et admin sur un Gist gratuit. Revenus via mobile money et codes li\u00e9s \u00e0 l\u2019appareil, pertinent l\u00e0 o\u00f9 le billing Play est peu adopt\u00e9.",
 
-    esama_cs_hero_title: "E-Sama POS | \u00c9tude de cas",
+    esama_cs_hero_title: "ESama POS | \u00c9tude de cas",
     esama_cs_hero_meta: "2024 \u2013 Pr\u00e9sent | D\u00e9veloppeur solo & product owner",
     esama_cs_problem_p:
       "Les petits commer\u00e7ants au Burundi g\u00e8rent stocks, ventes et finances sur papier ou avec des outils chers pens\u00e9s pour l\u2019Ouest. La connexion est instable et co\u00fbteuse. Les POS classiques exigent un serveur permanent : inutilisables pendant les coupures quotidiennes. Il fallait une solution <strong>abordable et offline-first</strong> sans d\u00e9pendance Internet.",
@@ -269,7 +269,7 @@
     esama_cs_dec6:
       "<strong>ESC/POS Bluetooth</strong> : imprimantes abordables courantes en Afrique de l\u2019Est.",
     esama_cs_matters_p:
-      "E-Sama n\u2019est pas un prototype : <strong>produit en production avec utilisateurs payants</strong>. Cela montre qu\u2019on peut livrer pour les march\u00e9s \u00e9mergents sans infrastructure, en contournant connectivit\u00e9 et mat\u00e9riel. L\u2019abonnement Standard / Business / Premium valide le mod\u00e8le ; EN / FR / Kiswahili ouvre l\u2019Afrique de l\u2019Est.",
+      "ESama n\u2019est pas un prototype : <strong>produit en production avec utilisateurs payants</strong>. Cela montre qu\u2019on peut livrer pour les march\u00e9s \u00e9mergents sans infrastructure, en contournant connectivit\u00e9 et mat\u00e9riel. L\u2019abonnement Standard / Business / Premium valide le mod\u00e8le ; EN / FR / Kiswahili ouvre l\u2019Afrique de l\u2019Est.",
 
     burundi_lang_h2: "Identifiant de langue burundais \ud83c\udde7\ud83c\uddee",
     burundi_lang_intro:

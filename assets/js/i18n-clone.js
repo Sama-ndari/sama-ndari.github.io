@@ -32,7 +32,7 @@
       "Three projects matter most to me right now:\n\n" +
       "- **Ijwi ry'Ikirundi AI**: an open speech dataset for Kirundi, a language spoken by more than 12 million people.\n" +
       "- **Velora**: a free productivity and wellness app that works offline, built with `Flutter` and `Hive`.\n" +
-      "- **E-Sama**: shop management and point of sale for businesses in Burundi.\n\n" +
+      "- **ESama**: shop management and point of sale for businesses in Burundi.\n\n" +
       "Everything is on the [Projects](projects.html) page.",
     clone_ex_projects_q2: "Why Kirundi?",
     clone_ex_projects_a2:
@@ -86,7 +86,7 @@
       "En ce moment, trois projets comptent le plus pour moi :\n\n" +
       "- **Ijwi ry'Ikirundi AI** : un jeu de données vocal ouvert pour le kirundi, une langue parlée par plus de 12 millions de personnes.\n" +
       "- **Velora** : une application gratuite de productivité et de bien-être, qui marche sans internet. Faite avec `Flutter` et `Hive`.\n" +
-      "- **E-Sama** : la gestion de boutique et le point de vente pour les commerces du Burundi.\n\n" +
+      "- **ESama** : la gestion de boutique et le point de vente pour les commerces du Burundi.\n\n" +
       "Tout est sur la page [Projets](projects.html).",
     clone_ex_projects_q2: "Pourquoi le kirundi ?",
     clone_ex_projects_a2:
