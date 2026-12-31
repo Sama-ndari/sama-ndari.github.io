@@ -92,6 +92,8 @@
       '<strong>Dataset</strong>: <a href="https://huggingface.co/datasets/Ijwi-ry-Ikirundi-AI/Kirundi_Open_Speech_Dataset" target="_blank" rel="noopener noreferrer">Hugging Face dataset</a>',
     kirundi_det_li4:
       '<strong>Contribution app</strong>: <a href="https://www.samandari.dev/kirundi-contribution-app/" target="_blank" rel="noopener noreferrer">Try the app</a>',
+    kirundi_det_li_translator:
+      '<strong>Translator</strong>: <a href="https://ijwi-ry-ikirundi-ai-kirundi-translator.hf.space/" target="_blank" rel="noopener noreferrer">Try it on Hugging Face</a>',
     kirundi_det_li5:
       '<strong>GitHub</strong>: <a href="https://github.com/Ijwi-ry-Ikirundi-AI" target="_blank" rel="noopener noreferrer">Organization</a>',
     kirundi_det_heading: "Kirundi AI ecosystem 🇧🇮",
@@ -210,6 +212,8 @@
       '<strong>Jeu de donn\u00e9es</strong> : <a href="https://huggingface.co/datasets/Ijwi-ry-Ikirundi-AI/Kirundi_Open_Speech_Dataset" target="_blank" rel="noopener noreferrer">Dataset Hugging Face</a>',
     kirundi_det_li4:
       '<strong>App de contribution</strong> : <a href="https://www.samandari.dev/kirundi-contribution-app/" target="_blank" rel="noopener noreferrer">Essayer l\u2019app</a>',
+    kirundi_det_li_translator:
+      '<strong>Traducteur</strong> : <a href="https://ijwi-ry-ikirundi-ai-kirundi-translator.hf.space/" target="_blank" rel="noopener noreferrer">L\u2019essayer sur Hugging Face</a>',
     kirundi_det_li5:
       '<strong>GitHub</strong> : <a href="https://github.com/Ijwi-ry-Ikirundi-AI" target="_blank" rel="noopener noreferrer">Organisation</a>',
     kirundi_det_heading: "\u00c9cosyst\u00e8me IA Kirundi \ud83c\udde7\ud83c\uddee",
