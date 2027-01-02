@@ -11,6 +11,7 @@
 
   const steps = Array.from(list.querySelectorAll("[data-step-type]"));
 
+  const title = document.getElementById("resumeStepsTitle");
   const curveModel = list.querySelector(".path-curve");
 
   /** The branch a step sits on, read from its dot: 1 is care, 2 software, 3 ai. */
@@ -57,6 +58,19 @@
     });
   }
 
+  /** "4 steps on 3 branches", for the steps on screen. */
+  function paintTitle() {
+    const visibleSteps = steps.filter((step) => !step.hidden);
+    if (visibleSteps.length === steps.length) {
+      title.textContent = t("resume_steps");
+      return;
+    }
+    const branchCount = new Set(visibleSteps.map((step) => branchOf(step).lane)).size;
+    title.textContent = t(branchCount === 1 ? "resume_steps_one_branch" : "resume_steps_some")
+      .replace("{steps}", String(visibleSteps.length))
+      .replace("{branches}", String(branchCount));
+  }
+
   function showSteps(type) {
     const showsAll = type === "all";
     list.classList.toggle("is-filtered", !showsAll);
@@ -64,6 +78,7 @@
       step.hidden = !showsAll && step.dataset.stepType !== type;
     });
     redrawBranches(showsAll ? [] : steps.filter((step) => !step.hidden));
+    paintTitle();
     tabs.forEach((tab) => {
       const isCurrent = tab.dataset.stepFilter === type;
       tab.classList.toggle("is-active", isCurrent);
@@ -75,4 +90,7 @@
   tabs.forEach((tab) => {
     tab.addEventListener("click", () => showSteps(tab.dataset.stepFilter));
   });
+
+  // Called by the language button in main.js.
+  window.refreshResumePage = paintTitle;
 })();

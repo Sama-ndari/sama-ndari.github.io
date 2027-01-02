@@ -238,6 +238,7 @@
       applyLiveCatalogBadges();
       if (typeof window.refreshProjectsList === "function") window.refreshProjectsList();
       if (typeof window.refreshHomePage === "function") window.refreshHomePage();
+      if (typeof window.refreshResumePage === "function") window.refreshResumePage();
       if (typeof refreshImpactContributionLocale === "function") {
         refreshImpactContributionLocale();
       }
