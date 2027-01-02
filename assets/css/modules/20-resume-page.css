@@ -172,8 +172,9 @@
   line-height: 1;
 }
 
-.is-filtered .path-line,
-.is-filtered .path-curve {
+/* resume-page.js draws the branches again between the steps that stay */
+.is-filtered .path-line:not(.is-redrawn),
+.is-filtered .path-curve:not(.is-redrawn) {
   display: none;
 }
 
@@ -223,7 +224,7 @@
   border-radius: 999px;
 }
 
-/* The branch is named where it starts; every step names it once the lines are hidden */
+/* The branch is named where it starts; every step names it once some are hidden */
 .path-list:not(.is-filtered) .path-step:not(.is-head) .path-branch {
   position: absolute;
   width: 1px;

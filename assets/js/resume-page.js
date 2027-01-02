@@ -11,13 +11,59 @@
 
   const steps = Array.from(list.querySelectorAll("[data-step-type]"));
 
-  /** The branch lines only make sense when every step is there. */
+  const curveModel = list.querySelector(".path-curve");
+
+  /** The branch a step sits on, read from its dot: 1 is care, 2 software, 3 ai. */
+  function branchOf(step) {
+    const { classList } = step.querySelector(".path-dot");
+    return {
+      lane: [1, 2, 3].find((lane) => classList.contains(`path-line--${lane}`)),
+      color: Array.from(classList).find((name) => name.startsWith("is-")),
+    };
+  }
+
+  function addLine(step, { lane, color }, endings) {
+    const line = document.createElement("i");
+    line.className = ["path-line", "is-redrawn", `path-line--${lane}`, color, ...endings].join(" ");
+    step.querySelector(".path-rail").prepend(line);
+  }
+
+  /** The branch leaves the one on its left, which goes on in the next step. */
+  function addCurve(step, { lane, color }) {
+    const curve = curveModel.cloneNode(true);
+    curve.setAttribute("class", `path-curve is-redrawn path-curve--${lane - 1} ${color}`);
+    step.querySelector(".path-rail").prepend(curve);
+  }
+
+  /**
+   * The lines written in the page link all the steps. With some steps hidden they
+   * would be cut, so the branches are drawn again between the visible ones.
+   */
+  function redrawBranches(visibleSteps) {
+    list.querySelectorAll(".is-redrawn").forEach((piece) => piece.remove());
+
+    const branches = visibleSteps.map(branchOf);
+    branches.forEach((branch, index) => {
+      const above = branches[index - 1];
+      const below = branches[index + 1];
+      const endings = [];
+      if (!above) endings.push("path-line--start");
+      if (!below) endings.push("path-line--end");
+      if (below && below.lane !== branch.lane) {
+        endings.push("path-line--leave");
+        addCurve(visibleSteps[index], branch);
+      }
+      addLine(visibleSteps[index], branch, endings);
+    });
+  }
+
   function showSteps(type) {
     const showsAll = type === "all";
     list.classList.toggle("is-filtered", !showsAll);
     steps.forEach((step) => {
       step.hidden = !showsAll && step.dataset.stepType !== type;
     });
+    redrawBranches(showsAll ? [] : steps.filter((step) => !step.hidden));
     tabs.forEach((tab) => {
       const isCurrent = tab.dataset.stepFilter === type;
       tab.classList.toggle("is-active", isCurrent);
